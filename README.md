@@ -13,8 +13,6 @@ It covers:
 5. calling gateway cells for the `MET -> IPS` boundary,
 6. plotting bell and valley genes.
 
-This stripped version does not include the older CLI report pipeline or bundled
-`P(iPSC)` validation tables.
 
 The remaining notebook and Python helpers keep the WOT manuscript defaults from
 `bmi_concept_pbmc_wot.pdf`: `n_latent = 10`, `n_hidden = 256`,
