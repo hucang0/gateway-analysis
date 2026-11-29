@@ -1,0 +1,28 @@
+# MSE- and Pearson-graph arms of the PBMC marker task, all-cell HVG version (read by graph_common.py). Graph builders,
+# scoring and paired statistics are reused unchanged by the fold-HVG analysis (config.yaml).
+inputs:
+  pbmc_config: "pbmc.yaml"                                           # analysis/config/pbmc.yaml (lambda 4000, row_norm true, 400 epochs, 10D)
+  legacy_train: "dense_train.py"                                     # compute_global_mi, train_bmi_scvi (unchanged)
+  graph_lib: "_lib/core/graphs.py"                                   # lognorm_dense, continuous_graph (unchanged)
+design:   # identical to config_allcell.yaml
+  rare_label: "CD8 T cells"
+  levels: {keep010: 0.10, keep005: 0.05}
+  thin_seeds: {keep010: [1100, 1101, 1102, 1103, 1104], keep005: [1050, 1051, 1052, 1053, 1054]}
+  train_seeds: [0, 1, 2, 3, 4]
+arms:
+  new:
+    mse_dm:      {tier: primary,   similarity: mse,     degree: "per-cell BMI degree of the same draw", weight: "d_i(1)/d_ij"}
+    pearson_dm:  {tier: primary,   similarity: pearson, degree: "per-cell BMI degree of the same draw", weight: "max(r,0)/max_j r"}
+    mse_k32:     {tier: secondary, similarity: mse,     degree: 32, weight: "d_i(1)/d_ij", builder: "graphs.continuous_graph"}
+    pearson_k32: {tier: secondary, similarity: pearson, degree: 32, weight: "max(r,0)/max_j r", builder: "graphs.continuous_graph"}
+  reused_from_allcell: [bmi, scvi, pca10]
+features: "log1p(counts per 1e4) over the training genes of layers['counts'] (library over those genes); graphs.lognorm_dense"
+model: "dense_train.train_bmi_scvi with S as mi_full; row_norm true -> in-minibatch row-sum normalisation (as BMI); lambda 4000; 400 epochs; batch 512; 128 hidden; 1 layer; 10 latent"
+export: {device: cpu, mode: eval, repeat_check: "numpy.array_equal of two eval-mode exports"}
+stats:
+  primary: {metric: T2_marker_f1, resolution: 1.0, comparisons: [["bmi", "mse_dm"], ["bmi", "pearson_dm"]], levels: [keep010, keep005]}
+  comparisons: [["bmi", "mse_dm"], ["bmi", "pearson_dm"], ["mse_dm", "scvi"], ["pearson_dm", "scvi"], ["mse_dm", "pca10"], ["pearson_dm", "pca10"],
+                ["bmi", "mse_k32"], ["bmi", "pearson_k32"], ["mse_k32", "scvi"], ["pearson_k32", "scvi"], ["mse_k32", "pca10"], ["pearson_k32", "pca10"]]
+  bootstrap: {B: 20000, rng: "numpy.random.default_rng(0) per cell", type: "paired percentile over the 25 replicates"}
+  sensitivity: {cluster_bootstrap: {unit: thinning draw, B: 20000, rng: "numpy.random.default_rng(1) per cell"}, sign_count: true}
+  equivalence_margin: 0.05

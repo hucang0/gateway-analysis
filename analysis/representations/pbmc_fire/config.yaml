@@ -1,0 +1,16 @@
+# PBMC neighbourhood analysis: settings read by the FiRE comparator (neighbourhoods.py, fire_bonus.py).
+inputs:
+  thinned_data: "original/binary_mi_2025/pbmc/data/pbmc8k_{tag}.h5ad"   # archive of the original analysis, read-only
+  latents: "P.out('pbmc_neighbourhoods')/latents: <tag>_pca.npz (pca10), <tag>_seed<seed>.npz (scvi, bmi, labels)"
+design:
+  rare_label: "CD8 T cells"
+  label_key: "true_celltype"
+  retention: {keep100: 1.0, keep050: 0.5, keep020: 0.2, keep010: 0.1, keep005: 0.05}
+  seeds: [0, 1, 2, 3, 4]             # training seeds; one thinning draw per level (seed 42 + 1000*f)
+fire:
+  package: "fire-rarecell 1.0 (github.com/princethewinner/FiRE, commit 5e08283)"
+  preprocessing: "utils/preprocess.py of the same commit, loaded from FIRE_PREPROCESS (ranger_preprocess, 1,000 genes)"
+  params: {L: 100, M: 50, H: 1017881, seed: 5489}
+  call: "score >= Q3 + 1.5 IQR"
+  arms: [fire_expr, fire_pca10, fire_scvi, fire_bmi]
+  bootstrap: {B: 20000, rng: "numpy.random.default_rng(0)", type: "paired percentile over seeds"}

@@ -1,0 +1,240 @@
+{
+  "_comment": "Inputs of the gateway-analysis demos. Every file is checked against its SHA-256. Downloaded files are written to data/raw/<dataset>/; the 'frozen' entry lists the files shipped in this repository (data/frozen/).",
+  "release": {
+    "_comment": "GitHub Release of this repository that hosts large inputs (the place to change owner, repository or tag). download.py fills owner and repo into any URL that still contains the OWNER or REPO placeholder.",
+    "owner": "hucang0",
+    "repo": "gateway-analysis",
+    "tag": "v1.0.0"
+  },
+  "datasets": {
+    "pancreas_e15": {
+      "description": "Mouse pancreatic endocrinogenesis, E15.5 (Bastidas-Ponce et al. 2019, Development); 3,696 cells x 27,998 genes, spliced/unspliced layers and published cluster labels (scVelo distribution).",
+      "accession": "GEO GSE132188",
+      "files": [
+        {
+          "name": "endocrinogenesis_day15.h5ad",
+          "url": "https://github.com/theislab/scvelo_notebooks/raw/master/data/Pancreas/endocrinogenesis_day15.h5ad",
+          "bytes": 52477898,
+          "sha256": "9e3e459eca00ba06b496ec80def32941b5b2889918720e3e7aa6ffb811fbe7c6"
+        }
+      ]
+    },
+    "pancreas_e14": {
+      "description": "Mouse pancreas, E14.5 and E15.5 combined atlas with spliced/unspliced layers and the published fine labels (clusters_fig6_broad_final) of Bastidas-Ponce et al. 2019; the E14.5 endocrine-lineage cells (5,385) form the confirmation unit.",
+      "accession": "GEO GSE132188",
+      "files": [
+        {
+          "name": "pancreas_1415.h5ad",
+          "url": "https://github.com/hucang0/gateway-analysis/releases/download/v1.0.0/pancreas_1415.h5ad",
+          "bytes": 1213701222,
+          "sha256": "82d09171d192423fe2382f22991c246ad9302683e664fb85ddc62f1e2ab71024",
+          "note": "Release asset v1.0.0 of this repository: the combined E14.5/E15.5 file of the original analysis with spliced/unspliced layers and the published fine labels; the checksum is verified."
+        }
+      ]
+    },
+    "gastrulation": {
+      "description": "Mouse gastrulation atlas E6.5-E8.5 (Pijuan-Sala et al. 2019, Nature), scVelo distribution with spliced/unspliced layers and published cell-type labels; 89,267 cells x 53,801 genes.",
+      "accession": "ArrayExpress E-MTAB-6967; figshare doi 10.6084/m9.figshare.14627496",
+      "files": [
+        {
+          "name": "gastrulation.h5ad",
+          "url": "https://ndownloader.figshare.com/files/28095525",
+          "bytes": 4690839537,
+          "sha256": "dd8e53a97e99b8fb4cb3053d256b897cc56fd9596301d18e87bf7fb839107b2a",
+          "md5": "aa364e67bb8d77fb0fcd0c1aa54ce20d",
+          "note": "figshare blocks scripted downloads: download in a browser into data/raw/gastrulation/. Size and MD5 are those published by figshare; the SHA-256 was computed from a copy matching both."
+        }
+      ]
+    },
+    "kidney": {
+      "description": "Mouse kidney after ischemia-reperfusion injury, single-nucleus RNA-seq (Kirita et al. 2020, PNAS); sham, 4 h, 12 h, 2 d, 14 d, 6 w, three animals per time point.",
+      "accession": "GEO GSE139107",
+      "files": [
+        {
+          "name": "GSE139107_MouseIRI.metadata.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI.metadata.txt.gz",
+          "bytes": 785612,
+          "sha256": "ac607fa70c7ee0c6b269009893cb0ca06b463b3c846db613d7dec6a2b5ee9a11"
+        },
+        {
+          "name": "GSE139107_MouseIRI_control.dge.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI_control.dge.txt.gz",
+          "bytes": 27596188,
+          "sha256": "626a4a354bd0263cbf68f91cb2de1304e629a7bfa9664aa34cbb899fb3427628"
+        },
+        {
+          "name": "GSE139107_MouseIRI_4hours.dge.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI_4hours.dge.txt.gz",
+          "bytes": 14395839,
+          "sha256": "21ef8eae053a069f2e31a0cdf870aeeabf4a90d83b33d37ce06545bb39486321"
+        },
+        {
+          "name": "GSE139107_MouseIRI_12hours.dge.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI_12hours.dge.txt.gz",
+          "bytes": 20605176,
+          "sha256": "5bb3a2bae56c90fb854e655d13c1ce032f0cdf5c14ab97a06521ef863769f732"
+        },
+        {
+          "name": "GSE139107_MouseIRI_2days.dge.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI_2days.dge.txt.gz",
+          "bytes": 23152113,
+          "sha256": "652b258719afea520a5c44b13f7bb4e4a964b549242e5ec921498c20c23dbdd6"
+        },
+        {
+          "name": "GSE139107_MouseIRI_14days.dge.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI_14days.dge.txt.gz",
+          "bytes": 22422753,
+          "sha256": "a0a249ddb5b646f882ef4e9955821c4e71e40b23ac9df2b8999780889151d6bc"
+        },
+        {
+          "name": "GSE139107_MouseIRI_6weeks.dge.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE139nnn/GSE139107/suppl/GSE139107_MouseIRI_6weeks.dge.txt.gz",
+          "bytes": 24276701,
+          "sha256": "7b80febcc52a936ffa42e8930debed2d793fcfb4d2896de415f2b45a6792c3af"
+        }
+      ]
+    },
+    "wot": {
+      "description": "Waddington-OT reprogramming time course (Schiebinger et al. 2019, Cell): tutorial input bundle (expression matrix, days, cell sets, serum and 2i/LIF cell ids, gene sets).",
+      "accession": "GEO GSE122662",
+      "archive": {
+        "name": "wot_tutorial_input.zip",
+        "google_drive_id": "1E494DhIx5RLy0qv_6eWa9426Bfmq28po",
+        "note": "The archive and the extracted files are both checked against their SHA-256.",
+        "bytes": 1614028414,
+        "sha256": "30ec0a316a57a9866db3525a70d125cd934054c65470b9303d449b8a86913e57"
+      },
+      "files": [
+        {
+          "name": "ExprMatrix.h5ad",
+          "bytes": 1499141954,
+          "sha256": "3f177bebee68c71c478cb42932bf099625541c7d808e3ea96a399f4c9ccde302"
+        },
+        {
+          "name": "ExprMatrix.var.genes.h5ad",
+          "bytes": 97150644,
+          "sha256": "5a991dbf5ba5caed570faafa9aaeb10593934068a2fb0f324190d3a681c7643f"
+        },
+        {
+          "name": "cell_days.txt",
+          "bytes": 8109725,
+          "sha256": "cc3bb29ef90c28e3b3a6c0c971f9b180a27a50f7e77a9619a26cd7f04bb6f1f7"
+        },
+        {
+          "name": "cell_sets.gmt",
+          "bytes": 5078215,
+          "sha256": "644865f0f5a20a98020d4daae1553d8c47dfcdb2aa86e28712cb78a44ec1d986"
+        },
+        {
+          "name": "major_cell_sets.gmt",
+          "bytes": 3802864,
+          "sha256": "06804dc9f4a71b744983793dcc01c946181a4f60ea592e5474dea5a901b10b27"
+        },
+        {
+          "name": "serum_cell_ids.txt",
+          "bytes": 5488285,
+          "sha256": "fd44731c7945e0fb3c1f0cb50b29433e73bc441f46443eb9a66cf832ff4f22e9"
+        },
+        {
+          "name": "2i_cell_ids.txt",
+          "bytes": 5211665,
+          "sha256": "ca4119861794395279d142c9c4b821d2be2176d16e3f83da0e55001ce44fbc86"
+        },
+        {
+          "name": "gene_sets.gmx",
+          "bytes": 1424028,
+          "sha256": "073b317a02d7afb411d8c4d57fe16fee9f54169e2c2b72623a3e71de7e846a41"
+        },
+        {
+          "name": "growth_gs_init.txt",
+          "bytes": 12499885,
+          "sha256": "7211c76d061d8936fd572729ad2203657beca6741596ac6f4d66165a7a74a24f"
+        },
+        {
+          "name": "batches.txt",
+          "bytes": 8270781,
+          "sha256": "13a6852d1345903023cc811e31ec69ee9f312f7015ed460db07a15a8865f84da"
+        }
+      ]
+    },
+    "pbmc": {
+      "description": "Peripheral blood mononuclear cells, 10x Genomics PBMC 8k + PBMC 4k (v2 chemistry) with the cell annotations distributed by scVI (11,990 cells).",
+      "accession": "10x Genomics public datasets (pbmc8k, pbmc4k); annotations from the scVI-data repository",
+      "files": [
+        {
+          "name": "pbmc8k_filtered_gene_bc_matrices.tar.gz",
+          "url": "https://cf.10xgenomics.com/samples/cell-exp/2.1.0/pbmc8k/pbmc8k_filtered_gene_bc_matrices.tar.gz",
+          "bytes": 37558165,
+          "sha256": "8351eff1f33de79befb16e669d969f22198638f544a12b0e8c56c6bc931c5afe"
+        },
+        {
+          "name": "pbmc4k_filtered_gene_bc_matrices.tar.gz",
+          "url": "https://cf.10xgenomics.com/samples/cell-exp/2.1.0/pbmc4k/pbmc4k_filtered_gene_bc_matrices.tar.gz",
+          "bytes": 18423814,
+          "sha256": "097ff873bae645bec5586898ac002ccebbce952d52ac19ea0a35c27c4820df26"
+        },
+        {
+          "name": "gene_info_pbmc.csv",
+          "url": "https://github.com/YosefLab/scVI-data/raw/master/gene_info.csv",
+          "bytes": 908183,
+          "sha256": "cc33ad3226e9750de0f1d9782b9021d6a82224f6dde43005e6d6558eb560f9d5"
+        },
+        {
+          "name": "pbmc_metadata.pickle",
+          "url": "https://github.com/YosefLab/scVI-data/raw/master/pbmc_metadata.pickle",
+          "bytes": 4000144,
+          "sha256": "a7b8b2a5cec508b8f3c080aa28bcc3c6be34ab249bacc4c6b8bc1cec3a966e07"
+        }
+      ]
+    },
+    "frozen": {
+      "description": "Frozen BMI-scVI latents of the paper and the gateway/contact cell sets of every boundary, shipped in this repository (see data/frozen/README.md).",
+      "accession": "this repository",
+      "path": "data/frozen",
+      "files": [
+        {
+          "name": "pancreas_e15.npz",
+          "bytes": 158961,
+          "sha256": "5c22cfc8de0b617a39190cf004506d6004fcb9de6f73667a853742c92d2488da",
+          "description": "E15.5 (3,696 cells): X_bmi_joint, the frozen BMI-scVI latent of the discovery stage (demo 04)."
+        },
+        {
+          "name": "pancreas_e14.npz",
+          "bytes": 435400,
+          "sha256": "9e452ee794c927f1fba8db2e35c7f3ea57a0f1e7cad852f4c5d3e659891eaa41",
+          "description": "E14.5 (5,385 cells): X_bmi_joint (frozen full-gene latent) and gene_excluded (BMI-scVI retrained without the 91 genes frozen at E15.5; gene_excluded_genes) (demo 04)."
+        },
+        {
+          "name": "gastrulation.npz",
+          "bytes": 8560738,
+          "sha256": "37e61d4e57f170bd347e6f5f2522438874f629e95be43056e5b11e0c210f8bad",
+          "description": "Gastrulation (89,267 cells): X_bmi_joint (full data), discovery (BMI-scVI on the 14 discovery embryo pools) and gene_excluded (retrained on the discovery pools without the 159 frozen genes, confirmation pools projected); is_discovery, gene_excluded_genes (demo 03)."
+        },
+        {
+          "name": "kidney.npz",
+          "bytes": 15075252,
+          "sha256": "347679829195f5e68de570803650b490f4263883cfecaabb91d5224b7769c7e5",
+          "description": "Kidney (126,578 nuclei): X_bmi_joint (full data), discovery (BMI-scVI on the 12 discovery animals, confirmation animals projected) and gene_excluded (retrained without the 61 frozen genes); is_discovery, gene_excluded_genes (demo 05)."
+        },
+        {
+          "name": "wot_serum.npz",
+          "bytes": 13436229,
+          "sha256": "3bde3969f1f4e6bf271ca27d5bf32ada0b9dd2b7b019c8b4c56591b29a1971ad",
+          "description": "WOT serum (165,892 cells): X_bmi_joint (frozen full-depth latent) and X_train (BMI-scVI on the training part of the count split) (demo 02)."
+        },
+        {
+          "name": "wot_2i.npz",
+          "bytes": 13542246,
+          "sha256": "1c70fb6fd1e0f87846b44471d1c79f0be9e12bfb3a833809d735d7d8fdc9209c",
+          "description": "WOT 2i/LIF (168,631 cells): X_bmi_joint (frozen full-depth latent) and X_train (BMI-scVI on the training part of the count split) (demo 02)."
+        },
+        {
+          "name": "gateway_sets.tsv.gz",
+          "bytes": 1345246,
+          "sha256": "3eef6a67a669ba7e45b8ee0a27f4e8c653d4a194c8f4f6d383b34a5d62c0e1f2",
+          "description": "Gateway and contact sets of every boundary (atlas, boundary, set_type, cell): frozen full-depth (27 boundaries), count split (WOT), discovery and gene-excluded confirmation (gastrulation, kidney, pancreas E14.5)."
+        }
+      ]
+    }
+  }
+}

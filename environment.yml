@@ -1,9 +1,42 @@
-name: wot-gateway-demo
+# Conda environment used for the analyses (versions as run). R and its packages are needed for
+# the program test (glmGamPoi) and the scran size factors; CuPy is optional (GPU path of the BMI graph).
+#   conda env create -f environment.yml && conda activate gateway
+#   pip install -e .
+name: gateway
 channels:
   - conda-forge
-  - pytorch
+  - bioconda
 dependencies:
   - python=3.10
+  - numpy=2.2.6
+  - scipy=1.15.2
+  - pandas=2.3.3
+  - scikit-learn=1.7.2
+  - statsmodels=0.14.5
+  - h5py=3.13.0
+  - anndata=0.11.4
+  - scanpy=1.11.5
+  - python-igraph=1.0.0
+  - leidenalg=0.11.0
+  - pyyaml=6.0.3
+  - matplotlib=3.10.8
+  - numba=0.62.1
+  - pytest
+  # R side (program test and size factors)
+  - r-base=4.3.3
+  - r-matrix=1.6_5
+  - bioconductor-glmgampoi=1.14.0
+  - bioconductor-edger=4.0.16
+  - bioconductor-scran=1.30.0
+  - r-sctransform=0.4.2
+  # optional reference methods used in the comparisons
+  - bioconductor-slingshot=2.10.0
+  - bioconductor-tradeseq=1.16.0
   - pip
   - pip:
-      - -r requirements.txt
+      - torch==2.9.1          # CUDA build recommended for BMI-scVI training (pick the wheel for your CUDA)
+      - scvi-tools==1.3.3
+      - lightning==2.5.6
+      - cupy-cuda12x==13.6.0  # optional: GPU BMI graph
+      - wot==1.0.8            # optional: recomputing WOT transport maps
+      - gdown                 # optional: WOT tutorial bundle download

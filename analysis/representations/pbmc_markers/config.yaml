@@ -1,0 +1,57 @@
+# PBMC marker task with HVGs selected per thinning draw on the thinned half A only (Extended Data Fig. 3b;
+# Supplementary Fig. S5; Supplementary Table S1; Methods "PBMC benchmark"). Read by lib.py. Only change vs the
+# all-cell HVG version (config_allcell.yaml, config_graphs.yaml): the HVG set.
+inputs:
+  pbmc_config: "pbmc.yaml"                                       # analysis/config/pbmc.yaml (model and BMI blocks), unchanged
+  legacy_train: "dense_train.py"                                 # train_scvi, compute_global_mi, train_bmi_scvi
+  legacy_hvg_call: "normalize_total 1e4, log1p, highly_variable_genes(n_top_genes=2000)"
+  graph_lib: "_lib/core/graphs.py"
+  allcell_reused: ["split_AB.csv", "thinning_draws.csv", "truth_markers_halfB.csv", "config_allcell.yaml",
+                   "common.py", "cluster_markers.py", "split_truth.py (rank_top)", "train_worker.py (eval_export, last_loss, GpuPeak)"]
+  allcell_graphs_reused: ["config_graphs.yaml", "graph_common.py", "build_graphs.py (features, degree_matched, to_dense_knn, save_graph, diagnostics)",
+                          "scoring.py (draw_context, score)", "paired_stats.py (paired_table, reading)"]
+design:   # identical to the all-cell HVG version
+  rare_label: "CD8 T cells"
+  label_key: "true_celltype"
+  split_seed: 20261111
+  levels: {keep010: 0.10, keep005: 0.05}
+  thin_seeds: {keep010: [1100, 1101, 1102, 1103, 1104], keep005: [1050, 1051, 1052, 1053, 1054]}
+  train_seeds: [0, 1, 2, 3, 4]
+hvg:
+  unit: "per thinning draw (10 sets), thinned half A only"
+  call: "scanpy.pp.highly_variable_genes(A, n_top_genes=2000) (flavor seurat, no batch_key) on A = thinned half A .raw.X (log-normalized CP10k over all 3,346 genes)"
+  n_top_genes: 2000
+  gene_order: ".raw order"
+  counts: "integer counts recovered per cell from .raw: expm1(x) * L_i / 1e4, L_i from the cell's stored HVG counts; exact on the stored 2,000 HVGs"
+  old_set: "stored all-cell set (pbmc8k_full.h5ad var_names), used only for code checks"
+arms:
+  tier1: [pca10, scvi, bmi]
+  tier2: [mse_dm, pearson_dm]
+  tier3_optional: [mse_k32, pearson_k32]
+pca: {pipeline: "fold-HVG counts -> normalize_total(1e4) -> log1p -> scale(max_value=10) -> pca(arpack, random_state=0)", n_comps: 10, per: draw}
+graphs: "build_graphs.py unchanged, on fold-HVG features (lognorm_dense, library over the fold HVGs); dm degree from the fold BMI matrix of the same draw"
+export: {device: cpu, mode: eval, repeat_check: "numpy.array_equal of two eval-mode exports"}
+clustering: "cluster_markers.cluster_all / common.matched_cluster unchanged (exact 15-NN; Leiden leidenalg random_state 0; r 1.0 primary, 0.5/1.5 secondary)"
+markers: "cluster_markers.top_markers unchanged (Wilcoxon, .raw all 3,346 genes, top 50); truth = truth_markers_halfB.csv of the all-cell HVG version (half B, all 3,346 genes) unchanged"
+stats:
+  primary: {metric: T2_marker_f1, resolution: 1.0, comparison: ["bmi", "scvi"], levels: [keep010, keep005],
+            reading: "the conclusion holds if the 95% CI excludes 0 with BMI higher at both levels"}
+  comparisons: [["bmi", "scvi"], ["bmi", "pca10"], ["bmi", "mse_dm"], ["bmi", "pearson_dm"],
+                ["mse_dm", "scvi"], ["pearson_dm", "scvi"], ["mse_dm", "pca10"], ["pearson_dm", "pca10"],
+                ["bmi", "mse_k32"], ["bmi", "pearson_k32"], ["mse_k32", "scvi"], ["pearson_k32", "scvi"], ["mse_k32", "pca10"], ["pearson_k32", "pca10"]]
+  bootstrap: {B: 20000, rng: "numpy.random.default_rng(0) per cell", type: "paired percentile over the 25 replicates"}
+  sensitivity: {cluster_bootstrap: {unit: thinning draw, B: 20000, rng: "numpy.random.default_rng(1) per cell"}, sign_count: true}
+  equivalence_margin: 0.05
+compute: {threads: 8, train_workers: 5, gpu_mem_limit_gb: 15, ram_limit_gb: 20, nice: true}
+information_flow:   # which counts each selection step reads
+  - {step: "half A/B split (reused)", reads: "labels only", unit: "full (labels)"}
+  - {step: "CD8 thinning (reused)", reads: "labels only (half A)", unit: "training fold (labels)"}
+  - {step: "HVG set (2,000; one per thinning draw)", reads: "thinned half A log-normalized counts (all 3,346 genes)", unit: "training fold"}
+  - {step: "scVI / BMI-scVI training, cell-cell MI matrix", reads: "thinned half A counts (fold HVGs)", unit: "training fold"}
+  - {step: "MSE / Pearson graphs (BMI degree)", reads: "thinned half A counts (fold HVGs)", unit: "training fold"}
+  - {step: "PCA refit", reads: "thinned half A counts (fold HVGs)", unit: "training fold"}
+  - {step: "kNN graph, Leiden, matched cluster", reads: "half A embedding + half A labels", unit: "training fold"}
+  - {step: "T2 marker prediction", reads: "thinned half A .raw (3,346 genes)", unit: "training fold"}
+  - {step: "T2 marker truth (reused)", reads: "half B .raw + labels", unit: "test fold"}
+software: {scvi-tools: "1.3.3", torch: "2.9.1+cu128", cupy: "13.6.0", scanpy: "1.11.5", leidenalg: "0.11.0", igraph: "1.0.0",
+           anndata: "0.11.4", numpy: "2.2.6", scikit-learn: "1.7.2"}

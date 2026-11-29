@@ -1,0 +1,88 @@
+# Locked analysis profile of gateway analysis (package defaults).
+#
+# Every value below is the setting described in the Methods of the manuscript.
+# The interface-test thresholds were fixed on development simulations before any
+# evaluation simulation or real-data analysis; do not tune them on the data you
+# want to test.
+
+gate1:
+  k: 30                 # exact Euclidean nearest neighbours in the representation, query cell excluded
+  m: 3                  # contact set C = {i : min(c_A(i), c_B(i)) >= m}; cells of any label
+  J_min: 0.5            # balanced coherence J_AB = rho_A + rho_B - 1 must reach J_min ...
+  rho_min: 0.6          # ... with min(rho_A, rho_B) >= rho_min ...
+  n_perm: 200           # ... and exceed the perm_quantile of n_perm label permutations within A u B
+  perm_quantile: 0.99
+  n_min: 5              # connected components of C (kNN graph) with at least n_min cells are kept
+  assort_alpha: 0.01    # A- and B-labelled members ordered along the A-B axis (one-sided Mann-Whitney)
+  third_frac: 0.2       # component with > 20% third-label cells is reported as contact through that state
+  pann_max: null        # no simulated-doublet (pANN) filter
+
+ranking:                # personalised PageRank smoothing of S_gateway; display and ranking only
+  alpha: 0.5
+  steps: 3
+
+localization:
+  n_perm: 999           # subcluster relabelings of A u B
+  resolution: 1.0       # Leiden resolution (doubled until at least min_subclusters)
+  min_subclusters: 10
+  sensitivity_resolutions: [0.5, 2.0]
+  q_max: 0.05           # BH across the boundaries that pass the interface test
+
+split:                  # negative-binomial count splitting (training part / test part)
+  epsilon: 0.5          # share of the counts in the training part
+  theta_lowess_frac: 0.3
+  theta_min: 0.01
+  theta_max: 10000.0
+
+bmi:                    # binary co-detection graph
+  tau_umi: 2            # gene ON in a cell if UMI count >= 2 (count > 1)
+  det_lo: 0.01          # genes detected (>= 1 UMI) in 1-75% of cells, inclusive
+  det_hi: 0.75
+  n_neighbors: 32
+  null_permutations: 50
+  null_percentile: 25.0
+  softmax_temp: 0.25
+  softmax_alpha: 1.0
+  gpu_candidates_factor: 5   # GPU path (> 5,000 cells): best 32 of up to 160 candidates
+
+bmi_scvi:
+  n_latent: 10
+  learning_rate: 0.001
+  max_epochs: 400
+  seed: 42
+  profiles:
+    atlas:   {n_hidden: 256, n_layers: 4, batch_size: 4096, early_stopping_patience: 30}
+    small:   {n_hidden: 128, n_layers: 2, batch_size: 512,  early_stopping_patience: 45}
+  lambda_bmi:
+    wot: 8000
+    pancreas: 1000
+    gastrulation: 1000
+    kidney: 100
+    simulation: 300
+
+gate2:
+  offset: tmm_groups    # log total counts + log edgeR-TMM factor of the cell's group (gateway / A-flank / B-flank)
+  test: glmGamPoi       # NB GLM, quasi-likelihood F test per flank contrast, intersection-union combination
+  fdr: 0.05             # BH within boundary, bell and valley as separate families
+  lfc_min: 0.5          # |log2 FC| >= 0.5 against each flank
+  min_detect_frac: 0.01 # gene detected in >= max(3, 1%) of the fitted cells
+  min_cells: 3
+  max_flank: 5000       # A- and B-annotated cells outside the gateway set, up to 5,000 each (the gastrulation demo excludes the whole contact set, as in the paper)
+  flank_seed: 42
+  covariates: [S, G2M, batch]
+
+boundary_test:
+  n_null: 999           # depth-matched pseudo-boundaries
+  depth_tol: 0.2        # null contact set median library size within 20% of the observed set
+  quantile_range: [0.3, 0.7]
+  q_max: 0.05           # BH across the boundaries that pass the interface test
+
+confirmation:           # frozen genes tested in a held-out unit
+  q_max: 0.1            # BH over the frozen genes, discovery direction
+  n_matched_sets: 1000  # expression-matched gene sets (10 x 10 bins of mean and detection)
+  n_bins: 10
+
+doublets:               # summed A+B doublet model
+  n_simulated: 5000
+  lr_crossing: 2.71     # one-sided 95% profile likelihood-ratio limit
+  grid_step: 0.01

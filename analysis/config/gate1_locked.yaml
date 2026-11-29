@@ -1,0 +1,39 @@
+# Locked interface-test profile (identical to gateway/config/locked_profile.yaml, section gate1). Thresholds were
+# selected on development simulations only and then fixed for every evaluation simulation and real-data
+# analysis (Methods, "Interface test"; Supplementary Note 1).
+gate1:
+  k: 30
+  m: 3
+  J_min: 0.5
+  rho_min: 0.6
+  n_min: 5
+  pann_max: null
+  assort_alpha: 0.01
+  third_frac: 0.2
+  n_perm: 200
+  perm_quantile: 0.99
+# Doublet filter evaluated during calibration; the locked profile uses none.
+doublet_filter:
+  variant: none
+  downsample: true
+  ratio: 0.25
+  k: 30
+  max_sim_doublets: 20000
+# Two alternative interface-test configurations from the first development round, re-evaluated on the evaluation
+# seeds next to the locked profile for comparison (read by gate1_calibration/run.py fresh-eval).
+round1_best_for_transparency:
+  m: 3
+  n_min: 20
+  pann_thr: 0.2
+  variant: spec
+  assort: none
+  J_min: 0.5
+  rho_min: 0.6
+round1_max_detection_for_transparency:
+  m: 3
+  n_min: 5
+  pann_thr: none
+  variant: none
+  assort: none
+  J_min: 0.5
+  rho_min: 0.6

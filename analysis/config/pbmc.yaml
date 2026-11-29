@@ -1,0 +1,37 @@
+bmi:
+  bin_pct: 30.0
+  lambda_bmi: 4000.0
+  mi_alpha: 1.0
+  null_n_perm: 20
+  null_percentile: 90.0
+  row_norm: true
+  softmax_temp: 0.25
+data:
+  seed: 42
+  source: pbmc8k
+  target_celltype: CD8 T cells
+  thinning_fractions:
+  - 1.0
+  - 0.5
+  - 0.2
+  - 0.1
+  - 0.05
+evaluation:
+  cd8_substr: CD8
+  leiden_resolution: 1.0
+  min_cluster_size: 20
+  n_neighbors: 12
+  n_seeds: 5
+  truth_key: true_celltype
+model:
+  accelerator: gpu
+  batch_size: 512
+  epochs: 400
+  n_hidden: 128
+  n_latent: 10
+  n_layers: 1
+plotting:
+  bootstrap_n: 20000
+  bootstrap_seed: 0
+  dpi: 300
+  keep_test: 0.1
