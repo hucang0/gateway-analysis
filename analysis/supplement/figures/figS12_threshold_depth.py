@@ -195,7 +195,7 @@ for j, (d, b, dlab, blab) in enumerate(FULL):
     loC, hiC = band(ax, sub, "J_C_ref", CS, False)
     series(ax, sub.assign(passed=True), "J_C_ref", CS, "D", 0.14)
     series(ax, sub, "J_gw_ref", BLUE, "o", -0.14)
-    frame(ax, j == 0, "Jaccard with frozen set")
+    frame(ax, j == 0, "Jaccard with full-depth set")
     ax.set_title(f"{dlab}\n{blab}", fontsize=FS, color=INK, loc="left", pad=2)
     src("d", f"{dlab} {blab}: retraining band (tau_UMI = 2, three seeds), gateway set", f"{lo:.2f}–{hi:.2f}",
         f"{THR}/gate1_metrics.csv", "J_gw_ref over arms tau2, base_s2, base_s3")
@@ -211,6 +211,7 @@ for j, (d, b, dlab, blab) in enumerate(FULL):
 
 # ---------------------------------------------------------------- (e) pancreas training fold
 letter(fig, 0, 102, "e")
+fig.text(6.0 / (fig.get_size_inches()[0] / MM), 1 - 103.5 / (fig.get_size_inches()[1] / MM), "Pancreas count-split training part", fontsize=FS, fontweight="bold", color=INK, va="center")
 SPL = [("Ngn3 high EP|Pre-endocrine", "Ngn3 high EP–Pre-endocrine"), ("Pre-endocrine|Alpha", "Pre-endocrine–Alpha"),
        ("Pre-endocrine|Beta", "Pre-endocrine–Beta")]
 for j, (b, blab) in enumerate(SPL):
@@ -227,7 +228,7 @@ for j, (b, blab) in enumerate(SPL):
         ax.plot([x - 0.14], [r.J_gw_ref], marker="o", ms=3.0, mfc=BLUE if r.below_null_q05 else SURF, mec=BLUE,
                 mew=0.8, ls="", zorder=4)
     frame(ax, j == 0, "Overlap with τ = 2 reference")
-    ax.set_title(f"Pancreas, training fold\n{blab}", fontsize=FS, color=INK, loc="left", pad=2)
+    ax.set_title(blab.replace("Pre-endocrine", "Pre-endo"), fontsize=FS, color=INK, loc="left", pad=2)
     src("e", f"training fold {blab}: retraining band, gateway set", f"{lo:.2f}–{hi:.2f}", f"{THR}/gate1_metrics.csv",
         "design=pancreas_split; J_gw_ref over tau2, base_s2, base_s3")
     src("e", f"training fold {blab}: retraining band, bell recall", f"{loR:.2f}–{hiR:.2f}", f"{THR}/gene_metrics.csv",
@@ -249,8 +250,8 @@ src("e", "bell-valley reversals over arm x boundary tests", f"{int(rev.direction
     f"{THR}/gene_metrics.csv", "direction_reversals, arms tau1-3, base_s2, base_s3, ds75-25")
 
 # ---------------------------------------------------------------- (f) WOT serum MET-iPSC
-letter(fig, 104, 102, "f")
-WARMS = [("reference", "frozen (published)"), ("tau2", "τ 2, seed 1"), ("base_s2", "τ 2, seed 2"),
+letter(fig, 113, 102, "f")
+WARMS = [("reference", "full-depth (primary)"), ("tau2", "τ 2, seed 1"), ("base_s2", "τ 2, seed 2"),
          ("base_s3", "τ 2, seed 3"), ("tau1", "τ 1"), ("tau3", "τ 3"), ("ds75", "75% depth"),
          ("ds50", "50% depth"), ("ds25", "25% depth"), ("rawumi_tau2", "raw-UMI graph")]
 wg = G1[G1.design == "wot_serum"]

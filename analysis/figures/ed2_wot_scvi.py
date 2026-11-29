@@ -60,7 +60,7 @@ def main():
     lg.scatter([20], [0.5], s=10, c=ZONE, lw=0)
     lg.text(21.6, 0.5, "positive-score zone", fontsize=S.FS_SMALL, va="center", color=S.INK)
     lg.scatter([50], [0.5], s=12, marker="x", c=S.GATEWAY, lw=0.8)
-    lg.text(51.8, 0.5, "gateway cells (original set)", fontsize=S.FS_SMALL, va="center", color=S.INK)
+    lg.text(51.8, 0.5, "gateway cells (top-percentile)", fontsize=S.FS_SMALL, va="center", color=S.INK)
     S.SRC.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(src).to_csv(S.SRC / "ed2_values.csv", index=False)
     print(S.save(fig, "ed2_wot_scvi_vs_bmiscvi"))

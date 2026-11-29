@@ -1,6 +1,6 @@
 # Data
 
-The repository ships the frozen BMI-scVI latents of the paper and the gateway and contact sets of
+The repository ships the trained BMI-scVI latents of the paper and the gateway and contact sets of
 every boundary in [`frozen/`](frozen/README.md) (53 MB). All count data are public: `download.py`
 fetches them and checks every file against the SHA-256 recorded in [`sources.json`](sources.json), and
 the `prepare_<dataset>.py` scripts build the analysis inputs. The one input without a public download
@@ -30,9 +30,9 @@ the unit metadata (sample, stage, embryo pool, animal, day, library). Gene tests
 counts; for WOT the raw UMIs are recovered from the tutorial's log-normalized matrix (back-transform,
 divide by each cell's smallest nonzero value, round).
 
-Frozen representations. The real-data results of the paper use the BMI-scVI latents trained in the
+Trained representations. The real-data results of the paper use the BMI-scVI latents trained in the
 original analysis. They are shipped in [`frozen/`](frozen/README.md): one `<atlas>.npz` per atlas or
-condition (cell barcodes in `obs_names` and float32 latents: the frozen full-depth latent
+condition (cell barcodes in `obs_names` and float32 latents: the full-depth latent
 `X_bmi_joint`, the WOT count-split training-part latent `X_train`, and the discovery and gene-excluded
 latents of the held-out designs), and `gateway_sets.tsv.gz` with the gateway and contact sets of every
 boundary. Demos 02 and 04 use them by default; demos 03 and 05 train their representations unless

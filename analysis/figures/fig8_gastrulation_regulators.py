@@ -239,25 +239,25 @@ def main():
         c = panel_scatter(fig, ax, b, D[b], src)
         counts[b] = c
         assert c["n_other"] == c["n_other_conf"] == len(OTHER_EXPECTED[b])
-        note = (f"{c['n_list_conf']} of {c['n_list']} listed regulators confirmed" if c["n_list"]
-                else "no listed regulator frozen")
+        note = (f"{c['n_list_conf']} of {c['n_list']} listed regulators replicated" if c["n_list"]
+                else "no listed regulator in discovery")
         D[b]["note"] = note
         fig.text((x0 - 5.5) / 180, 1 - 5.4 / H, note, fontsize=S.FS_SMALL, color=S.INK2, va="top", linespacing=1.1)
     assert (counts["PAR_SOM"]["n_list_conf"], counts["PAR_SOM"]["n_list"]) == (8, 9)
     assert (counts["FMH_NC"]["n_list_conf"], counts["FMH_NC"]["n_list"]) == (4, 5)
     assert counts["APS_DE"]["n_list"] == 0
     # legend for a-c (two rows)
-    legend_row(fig, 64.5, [("o", S.INK, S.INK, 20, "listed regulator, confirmed", 32),
-                           ("o", S.SURF, S.INK, 20, "listed regulator, not confirmed", 36),
-                           ("s", OTHER_FACE, S.INK, 17, "other known regulator, confirmed", 55)])
-    legend_row(fig, 68.9, [("o", S.INK2, S.INK2, 6, "other frozen gene, confirmed", 32),
-                           ("o", S.SURF, S.INK2, 6, "other frozen gene, not confirmed", 36),
+    legend_row(fig, 64.5, [("o", S.INK, S.INK, 20, "listed regulator, replicated", 36),
+                           ("o", S.SURF, S.INK, 20, "listed regulator, not replicated", 42),
+                           ("s", OTHER_FACE, S.INK, 17, "other known regulator, replicated", 55)])
+    legend_row(fig, 68.9, [("o", S.INK2, S.INK2, 6, "other discovery gene, replicated", 36),
+                           ("o", S.SURF, S.INK2, 6, "other discovery gene, not replicated", 42),
                            ("o", S.BG_CELLS, S.BG_CELLS, 2, "all genes tested in discovery", 55)])
 
     # (d) cross-boundary dot plot of confirmed regulators --------------------------------------------------
     yd = -1.0   # shift of panel d below the two-row legend
     S.letter(fig, 0.5, 76.5 + yd, "d")
-    fig.text(6 / 180, 1 - (77.1 + yd) / H, "Confirmed regulators across boundaries",
+    fig.text(6 / 180, 1 - (77.1 + yd) / H, "Replicated regulators across boundaries",
              fontsize=S.FS, fontweight="bold", color=S.INK, va="top")
     genes = []
     for b, *_ in BOUNDARIES:
@@ -336,7 +336,7 @@ def main():
     lg2.text(xx + 20.2, 0.5, "listed, valley", fontsize=S.FS_SMALL, va="center", color=S.INK)
     lg2.scatter([xx + 37], [0.5], s=22, marker="s", facecolor=OTHER_FACE, edgecolor=S.INK, lw=0.8)
     lg2.text(xx + 39.2, 0.5, "other known, bell", fontsize=S.FS_SMALL, va="center", color=S.INK)
-    lg2.text(xx + 59, 0.5, "–  not frozen there", fontsize=S.FS_SMALL, va="center", color=S.INK2)
+    lg2.text(xx + 59, 0.5, "–  not in discovery", fontsize=S.FS_SMALL, va="center", color=S.INK2)
 
     S.SRC.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(src).to_csv(S.SRC / "fig8_values.csv", index=False)

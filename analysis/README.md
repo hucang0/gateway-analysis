@@ -34,7 +34,7 @@ Scripts can be started from any folder (`python analysis/<folder>/<script>.py ..
 | Key | Meaning | Default |
 |---|---|---|
 | `work_dir` | outputs of these scripts; analysis `<name>` writes to `work_dir/<name>` and later scripts read from there | `../outputs/analysis` |
-| `original_root` | archive of the original (preprint) analysis: `original/` (count matrices with published labels, trained BMI-scVI models and their embeddings with the frozen latents `X_bmi_joint`, original gateway sets, WOT transport maps), `analysis/` (derived tables of the original figures), `reports/`, `data/`, `results/`; not distributed with the repository | `../original_analysis` |
+| `original_root` | archive of the original (preprint) analysis: `original/` (count matrices with published labels, trained BMI-scVI models and their embeddings with the trained latents `X_bmi_joint`, top-percentile gateway sets, WOT transport maps), `analysis/` (derived tables of the original figures), `reports/`, `data/`, `results/`; not distributed with the repository | `../original_analysis` |
 | `data_dir` | public data from `data/download.py` and `data/prepare_*.py` | `../data` |
 | `figures_dir` | rendered figures (`supp/` for supplementary figures) | `../outputs/figures` |
 | `artwork_dir` | original artwork: the Fig. 1a, b painting `fig_principle.png`, read by `figures/fig1ab_met_fix.py` | `../outputs/artwork` |
@@ -56,10 +56,10 @@ kernels of the BMI graph are shared (`_lib/bmi_model/bmi_cuda.py` imports `gatew
 the same code).
 
 `original_analysis/` holds the code of the original (preprint) analysis behind the earlier results that the paper
-shows again: `pbmc/render_bv_lambda_sweep.py` (λ_BMI sweep, ED Fig. 2; Supplementary Note 8), `pancreas/` (hilltop
-tables and hilltop classifier, Fig. 9a–h and ED Figs. 9 and 10; driver `build_pancreas_derived_tables.py`), `wot/`
-(scVI comparison, technical covariates and matched-control stress tests, ED Figs. 4, 5 and 7) and
-`kidney/kidney_time_matched.py` (time-matched controls, ED Fig. 11). The functions that compute these tables are kept
+shows again: `pbmc/render_bv_lambda_sweep.py` (λ_BMI sweep, ED Fig. 6; Supplementary Note 8), `pancreas/` (hilltop
+tables and hilltop classifier, Fig. 9a–h and the hilltop values in the pancreas Results; driver `build_pancreas_derived_tables.py`), `wot/`
+(scVI comparison, technical covariates and matched-control stress tests; technical covariates are ED Fig. 12) and
+`kidney/kidney_time_matched.py` (time-matched controls, ED Fig. 15). The functions that compute these tables are kept
 unchanged; the parts the paper does not use (other tables, the earlier figure rendering) are left out. The scripts
 read the archive under `original_root` and write to `work_dir/original_analysis/<dataset>/`, where the figure
 scripts read them.
@@ -69,7 +69,7 @@ scripts read them.
 Three kinds of inputs appear in the table below.
 
 * **archive**: files of the original analysis under `original_root` (count matrices with published
-  labels, frozen BMI-scVI embeddings, original gateway sets, the WOT tutorial input and transport maps,
+  labels, trained BMI-scVI embeddings, top-percentile gateway sets, the WOT tutorial input and transport maps,
   derived tables of the original figures; `wot_project/` holds the WOT trajectory inputs and growth prior
   used for the transport maps). The archive is not part of this repository; model folders
   in it are expected under the neutral name `models/bmi_scvi/`.
@@ -101,7 +101,7 @@ Each analysis writes to `work_dir/<name>`; later analyses read from there. Run t
    `doublets` (first `depth.py`) · `enrichment`
 6. `evidence_table/scorecard.py`, then `evidence_table/build_table.py`
 7. `supplement/tables/build_tables.py`, then `figures/run.py` and the `supplement/figures/figS*.py`
-   scripts (Fig. 7 reads the curated-regulator part of Supplementary Table S2, and the table builder
+   scripts (Fig. 7 reads the curated-regulator part of result table R2, and the table builder
    cross-checks Fig. 7's panel source; one of the two must exist first).
 
 The order of the scripts inside each folder is given in its driver (`run.py`) or in the module
@@ -140,48 +140,61 @@ module of `figures/`. Output file names keep the names the scripts were written 
 
 ### Extended Data figures
 
-| Item | Script(s) | Inputs |
+Extended Data Figs. 1–17 are numbered in the paper's order of first citation. Eleven of them are drawn by the scripts in
+`supplement/figures/`, whose file names (`figS<n>_*.py`, outputs `figS<n>_<name>.{pdf,png}` and
+`S<n>_panel_sources.csv`) keep the numbers they were written under; the table gives the paper number.
+
+| Item | Analysis script(s) | Rendering script | Inputs |
+|---|---|---|---|
+| ED Fig. 1 | none (schematic) | `figures/ed_bmi_pipeline.py` `main()` (`fig1_principle_workflow.panel_c`, with `block_matrix` and `mi_bits` from `fig2_bmi_pipeline.py`) | none |
+| ED Fig. 2 | `simulations/` (negative-binomial, dyngen, Gillespie) | `supplement/figures/figS1_simulations.py` | simulated |
+| ED Fig. 3 | `gate1_calibration/run_real.py`, `nulls_and_fate/{gastrulation_nulls,wot_nulls,window_shuffle,fate_vs_daynull}/` | `supplement/figures/figS2_specificity_nulls.py` | atlases |
+| ED Fig. 4 | `benchmark/` | `supplement/figures/figS3_benchmark.py` | simulated |
+| ED Fig. 5 | `representations/graph_comparison/` | `supplement/figures/figS4_graph_comparison.py` | simulated; atlases |
+| ED Fig. 6 | `original_analysis/pbmc/render_bv_lambda_sweep.py` (computes the sweep; 96 fits on one CUDA GPU) | `figures/ed_lambda_sweep.py` `main()` | archive (thinned PBMC data and dense BMI matrices of the original PBMC analysis) |
+| ED Fig. 7 | `demos/01_pbmc_thinning.py` (neighbourhood metrics; see "PBMC neighbourhood numbers"), `representations/pbmc_markers/` | `figures/fig3_pbmc.py` `main()` draws it; `figures/ed_pbmc_thinning.py` copies the output to its Extended Data file name | `pbmc_neighbourhoods`, `pbmc_markers` |
+| ED Fig. 8 | `representations/pbmc_markers/`, `representations/pbmc_fire/`; neighbourhood metrics from `demos/01_pbmc_thinning.py` | `supplement/figures/figS5_pbmc_metrics.py` | `pbmc_neighbourhoods`, `pbmc_markers`, `pbmc_fire` |
+| ED Fig. 9 | `nulls_and_fate/atlas_nulls/localization.py` | `supplement/figures/figS6_localization.py` | atlases |
+| ED Fig. 10 | `representations/scvi_vs_bmiscvi/`, `representations/fate_by_representation/` | `supplement/figures/figS7_scvi_vs_bmiscvi.py` | atlases |
+| ED Fig. 11 | `nulls_and_fate/wot_sameday/`, `fate_vs_daynull/`, `transport_maps/`, `robustness/labels/gate2.py` | `supplement/figures/figS8_wot_sameday.py` | WOT |
+| ED Fig. 12 | `original_analysis/wot/render_ed_confound.py` | `figures/ed3_wot_covariates.py` `main()` | archive (embeddings, top-percentile gateway sets), `original_analysis/wot` |
+| ED Fig. 13 | `doublets/` | `supplement/figures/figS9_doublet_depth.py` | atlases |
+| ED Fig. 14 | `comparators/`, `benchmark/run_wot.py` | `supplement/figures/figS10_comparators.py` | atlases |
+| ED Fig. 15 | `original_analysis/kidney/kidney_time_matched.py` | `figures/ed9_kidney_timematched.py` `main()` | archive, `original_analysis/kidney`, `heldout/atlases` |
+| ED Fig. 16 | `robustness/labels/`, `robustness/parameters/` | `supplement/figures/figS11_labels_params.py` | WOT serum, pancreas E15.5, gastrulation |
+| ED Fig. 17 | `robustness/threshold_depth/`, `representations/graph_comparison/audit_measure.py` | `supplement/figures/figS12_threshold_depth.py` | WOT serum, pancreas E15.5, gastrulation |
+
+`figures/run.py` renders the main figures and ED Figs. 1, 7, 12 and 15 (~2.5 min on a CPU); ED Fig. 6 is drawn by
+`figures/ed_lambda_sweep.py` once the sweep table exists, and each `supplement/figures/figS*.py` script takes a few
+seconds. The Extended Data captions are part of the manuscript and are not shipped.
+
+**Additional figure scripts (analyses described in the text; figures not shown in the paper).**
+`figures/ed2_wot_scvi.py` (WOT transition region with scVI and BMI-scVI), `figures/ed4_wot_perday.py` (per-day WOT
+enrichment of the top-percentile sets), `figures/ed5_wot_controls.py` (matched-control stress tests),
+`figures/ed6_wot_cellrank.py` (WOT gateway cells, CellRank and Palantir), `figures/ed7_pancreas_hilltop_permutation.py`
+and `figures/ed8_pancreas_hilltop.py` (hilltop permutation support and threshold robustness; the values are reported in
+the pancreas Results and Fig. 9). They are kept so that every number the text gives can be redrawn.
+`figures/fig1_principle_workflow.py` and `figures/fig2_simulations.py` draw earlier layouts of Figs. 1 and 2, and
+`figures/ed_graph_comparison.py` draws a standalone layout of the graph comparison (ED Fig. 5). `fig1_overview.py` and
+`fig2_bmi_pipeline.py` are panel libraries; run on their own they draw development figures that are not in the paper.
+`supplement/figures/build_supplement.py` assembles the `figS*` outputs with LaTeX captions (not shipped) into one PDF.
+
+### Result tables
+
+The paper refers to the complete result tables as being in the code repository. They are shipped as
+[`../results/tables/result_tables.xlsx`](../results/tables/result_tables.xlsx) (sheets R1–R7, a README sheet with every
+column defined) and are rebuilt by `supplement/tables/build_tables.py`, which writes one CSV per table part
+(`R<n>_<part>.csv`) and the workbook.
+
+| Table | Content | Source analyses |
 |---|---|---|
-| ED Fig. 1 | `figures/ed_bmi_pipeline.py` `main()` (`fig1_principle_workflow.panel_c`, with `block_matrix` and `mi_bits` from `fig2_bmi_pipeline.py`) | none (schematic) |
-| ED Fig. 2 | `original_analysis/pbmc/render_bv_lambda_sweep.py` (computes the sweep and draws the figure; `--plot-only` redraws it from the cached table) | archive (thinned PBMC data and dense BMI matrices of the original PBMC analysis); 96 fits on one CUDA GPU |
-| ED Fig. 3 | `figures/fig3_pbmc.py` `main()` draws it; `figures/ed_pbmc_thinning.py` copies the output to its Extended Data file name | `pbmc_neighbourhoods` (neighbourhood metrics and latents from `demos/01_pbmc_thinning.py`; see "PBMC neighbourhood numbers"), `pbmc_markers` |
-| ED Fig. 4 | `original_analysis/wot/render_wot_matched_scvi.py` → `figures/ed2_wot_scvi.py` `main()` | archive (embeddings, original gateway sets), `original_analysis/wot` |
-| ED Fig. 5 | `original_analysis/wot/render_ed_confound.py` → `figures/ed3_wot_covariates.py` `main()` | archive (embeddings, original gateway sets), `original_analysis/wot` |
-| ED Fig. 6 | `nulls_and_fate/transport_maps/` → `figures/ed4_wot_perday.py` `main()` | archive, `transport_maps` |
-| ED Fig. 7 | `original_analysis/wot/render_wot_weighted_mixtures.py` (a, c) and `nulls_and_fate/transport_maps/s4_claims.py` (b; summary of a) → `figures/ed5_wot_controls.py` `main()` | archive, `transport_maps`, `original_analysis/wot` |
-| ED Fig. 8 | `comparators/s5_wot_rebuild.py` → `figures/ed6_wot_cellrank.py` `main()` | archive, `transport_maps`; Palantir ~25 min per condition |
-| ED Fig. 9 | `original_analysis/pancreas/build_pancreas_derived_tables.py` → `figures/ed7_pancreas_hilltop_permutation.py` `main()` | archive, `original_analysis/pancreas` |
-| ED Fig. 10 | `original_analysis/pancreas/build_pancreas_derived_tables.py` → `figures/ed8_pancreas_hilltop.py` `main()` | archive, `original_analysis/pancreas` |
-| ED Fig. 11 | `original_analysis/kidney/kidney_time_matched.py` → `figures/ed9_kidney_timematched.py` `main()` | archive, `original_analysis/kidney`, `heldout/atlases` |
-
-All figure scripts together take ~2.5 min on a CPU (`figures/run.py` renders all main and ED figures except ED Fig. 2,
-which `original_analysis/pbmc/render_bv_lambda_sweep.py --plot-only` draws).
-`figures/fig1_principle_workflow.py` and `figures/fig2_simulations.py` also draw earlier layouts of Figs. 1 and 2; `figures/ed_graph_comparison.py` draws the standalone graph-comparison layout (now Supplementary Fig. S4). `fig1_overview.py` and `fig2_bmi_pipeline.py` are panel libraries; run on their own they draw development figures that are not in the paper.
-
-### Supplementary figures and tables
-
-| Item | Analysis script(s) | Rendering script |
-|---|---|---|
-| Fig. S1 simulations | `simulations/` (negative-binomial, dyngen, Gillespie) | `supplement/figures/figS1_simulations.py` |
-| Fig. S2 specificity nulls | `gate1_calibration/run_real.py`, `nulls_and_fate/{gastrulation_nulls,wot_nulls,window_shuffle,fate_vs_daynull}/` | `figS2_specificity_nulls.py` |
-| Fig. S3 benchmark | `benchmark/` | `figS3_benchmark.py` |
-| Fig. S4 graph comparison | `representations/graph_comparison/` | `figS4_graph_comparison.py` |
-| Fig. S5 PBMC metric panel | `representations/pbmc_markers/`, `representations/pbmc_fire/`; neighbourhood metrics from `demos/01_pbmc_thinning.py` (`pbmc_neighbourhoods`) | `figS5_pbmc_metrics.py` |
-| Fig. S6 localization | `nulls_and_fate/atlas_nulls/localization.py` | `figS6_localization.py` |
-| Fig. S7 scVI vs BMI-scVI | `representations/scvi_vs_bmiscvi/`, `representations/fate_by_representation/` | `figS7_scvi_vs_bmiscvi.py` |
-| Fig. S8 WOT same-day | `nulls_and_fate/wot_sameday/`, `fate_vs_daynull/`, `transport_maps/`, `robustness/labels/gate2.py` | `figS8_wot_sameday.py` |
-| Fig. S9 doublet limits, depth | `doublets/` | `figS9_doublet_depth.py` |
-| Fig. S10 comparators | `comparators/`, `benchmark/run_wot.py` | `figS10_comparators.py` |
-| Fig. S11 labels, parameters | `robustness/labels/`, `robustness/parameters/` | `figS11_labels_params.py` |
-| Fig. S12 threshold, depth | `robustness/threshold_depth/`, `representations/graph_comparison/audit_measure.py` | `figS12_threshold_depth.py` |
-| Tables S1–S7 | as for the corresponding figures and Methods sections; Table S3 from `evidence_table` (`scorecard.py`, `build_table.py`), Table S4 from `robustness/parameters/param_table.py`, Table S6 from `enrichment`, Table S7 from `fate_by_representation` | `supplement/tables/build_tables.py` |
-
-Every supplementary figure takes a few seconds; the rendering scripts are numbered as the paper, and each writes
-`figS<n>_<name>.{pdf,png}` and `S<n>_panel_sources.csv`. `supplement/figures/build_supplement.py` assembles the
-PDF from LaTeX captions that are not shipped, pairing `figS<n>_*.pdf` with caption `S<n>.tex`. `build_tables.py`
-writes one CSV per table part and the workbook; its CSV file prefixes, sheet names and table cross-references keep
-the numbering used when the tables were built: `S3_*` is Supplementary Table S1, `S5_*` is S2, `S4_*` is S3, `S1_*`
-is S4 and `S2_*` is S5 (`S6_*` and `S7_*` are unchanged).
+| R1 | PBMC thinning benchmark: all representations, retention levels and resolutions | `demos/01_pbmc_thinning.py`, `representations/pbmc_markers/`, `representations/pbmc_fire/` |
+| R2 | Held-out gene programs: complete per-boundary gene lists, replication, coherence, estimator check | `heldout/`, `nulls_and_fate/atlas_nulls/`, curated regulators in `figures/fig8_gastrulation_regulators.py` |
+| R3 | Evidence profile of the 27 boundaries (the values behind Fig. 11) | `evidence_table/` (`scorecard.py`, `build_table.py`) |
+| R4 | Datasets, cell-state annotations and parameters (the full version of Table 1) | `robustness/parameters/param_table.py`, input inventory |
+| R5 | Information flow of every analysis | curated record (see "Not included") |
+| R6 | Pathway and Gene Ontology enrichment of the gene lists | `enrichment/` |
+| R7 | WOT same-day fate by representation (BMI-scVI vs scVI) | `representations/fate_by_representation/` |
 
 ### Methods and Supplementary Notes
 
@@ -195,16 +208,16 @@ is S4 and `S2_*` is S5 (`S6_*` and `S7_*` are unchanged).
 | Interface test | `_lib/core/score.py`; calibration `gate1_calibration/run.py` (~1.5 h); localization `nulls_and_fate/atlas_nulls/localization.py` (~1.3 h) |
 | Count splitting and held-out designs | `_lib/core/split.py`, `_lib/core/coherence.py`; `heldout/wot/` (~1 h training, ~4 h program test, ~6 h replication and coherence per run), `heldout/gastrulation/`, `nulls_and_fate/atlas_nulls/pancreas_rep.py`, `kidney.py` |
 | Program test | `_lib/core/de.py`, `_lib/core/de_glmgampoi.R` |
-| Boundary-level test and specificity nulls | `nulls_and_fate/gastrulation_nulls/` (~8.5 h, 6 workers), `nulls_and_fate/wot_nulls/` (original procedure ~5 h, two-stage-workflow nulls 1–7 h per null type and condition), `nulls_and_fate/atlas_nulls/` (pancreas split ~2 h per dataset); adjustment across the 23 boundaries in `evidence_table/build_table.py` |
+| Boundary-level test and specificity nulls | `nulls_and_fate/gastrulation_nulls/` (~8.5 h, 6 workers), `nulls_and_fate/wot_nulls/` (fixed-percentile baseline ~5 h, two-stage-workflow nulls 1–7 h per null type and condition), `nulls_and_fate/atlas_nulls/` (pancreas split ~2 h per dataset); adjustment across the 23 boundaries in `evidence_table/build_table.py` |
 | Summed-doublet model and depth diagnostics | `doublets/` (~15 min, CPU) |
 | Label and parameter sensitivity | `robustness/labels/` (0.8–4.6 h per atlas), `robustness/parameters/` |
-| WOT same-day comparisons | `nulls_and_fate/wot_sameday/`, `nulls_and_fate/fate_vs_daynull/` (~1 min), `nulls_and_fate/transport_maps/s4_claims.py`; original matched-control analysis also `original_analysis/wot/render_wot_weighted_mixtures.py`; kidney time-matched controls `original_analysis/kidney/kidney_time_matched.py` |
+| WOT same-day comparisons | `nulls_and_fate/wot_sameday/`, `nulls_and_fate/fate_vs_daynull/` (~1 min), `nulls_and_fate/transport_maps/s4_claims.py`; matched-control analysis of the top-percentile sets also `original_analysis/wot/render_wot_weighted_mixtures.py`; kidney time-matched controls `original_analysis/kidney/kidney_time_matched.py` |
 | Classifiers | `heldout/wot_classifier/` (WOT); pancreas hilltop classifier in `original_analysis/pancreas/pancreas_figures.py` |
 | Hilltop analyses | `original_analysis/pancreas/` (tables; driver `build_pancreas_derived_tables.py`) |
 | Reference methods; benchmark | `comparators/` (CellRank 6–65 min per atlas; tradeSeq ~13 h in total), `representations/pbmc_fire/` (FiRE, < 1 min), `benchmark/` |
 | PBMC benchmark | `demos/01_pbmc_thinning.py` (neighbourhood metrics), `representations/pbmc_markers/` (marker task and graph arms as run) |
 | Regulator classification in gastrulation | curated list in `figures/fig8_gastrulation_regulators.py` and `supplement/tables/build_tables.py` |
-| Technical confound analysis | `original_analysis/wot/render_ed_confound.py` (WOT original gateway sets) |
+| Technical confound analysis | `original_analysis/wot/render_ed_confound.py` (WOT top-percentile gateway sets) |
 | Curated stress and apoptosis/senescence gene sets | `original_analysis/wot/render_wot_weighted_mixtures.py` (WOT), `original_analysis/kidney/kidney_time_matched.py` (kidney) |
 | Pathway and Gene Ontology enrichment | `enrichment/enrich.py` (< 1 min) |
 | Supplementary Note 1 | `gate1_calibration/`, `simulations/`, `nulls_and_fate/window_shuffle/` (~2 min) |
@@ -213,29 +226,29 @@ is S4 and `S2_*` is S5 (`S6_*` and `S7_*` are unchanged).
 | Supplementary Note 4 | `representations/scvi_vs_bmiscvi/` (about one day; WOT gene tests 2–13 h per arm), `representations/fate_by_representation/` (~2 min) |
 | Supplementary Note 5 | `comparators/s5_wot_rebuild.py`, `comparators/s2_cellrank.py`, `benchmark/run_wot.py` (~1.5 h) |
 | Supplementary Note 6 | `_lib/core/score.py` (`ppr_rank`) |
-| Supplementary Note 8 | `original_analysis/pbmc/render_bv_lambda_sweep.py` (ED Fig. 2) |
+| Supplementary Note 8 | `original_analysis/pbmc/render_bv_lambda_sweep.py` (sweep), `figures/ed_lambda_sweep.py` (ED Fig. 6) |
 
 ## Not included
 
-* **PBMC neighbourhood numbers** (ED Fig. 3, Fig. S5, Table S1: kNN recall, contamination, distance
+* **PBMC neighbourhood numbers** (ED Figs. 7 and 8, result table R1: kNN recall, contamination, distance
   ratios, neighbour composition, classifier PR-AUC) come from `demos/01_pbmc_thinning.py` (part 1), which
   is not repeated here. The figure and table scripts read them under the file names of the original run
   (`pbmc_neighbourhoods/`: `metrics_summary_by_level.csv`, `paired_differences.csv`,
   `rho_distance_ratio.csv.gz`, `neighbor_composition_k30.csv`, `latents/`), which differ from the demo's
   output names.
-* **Curated documentation tables with no script**: Table S5 (information flow: for each analysis, the
-  data used for the representation, cell selection and testing) and the input inventory behind Table S4
+* **Curated documentation tables with no script**: result table R5 (information flow: for each analysis, the
+  data used for the representation, cell selection and testing) and the input inventory behind result table R4 and Table 1
   (`inputs/inventory.json`: cells, genes, label columns and count layers of each input) are curated
   documentation tables assembled from the run records of the analyses; no script for them is part of this
   repository. `build_tables.py` reads them as inputs (`labels/infoflow_table.csv`, `inputs/inventory.json`).
-* **Gastrulation replication with scVI-selected cells** (Fig. S7, Supplementary Note 4): its two halves
+* **Gastrulation replication with scVI-selected cells** (ED Fig. 10, Supplementary Note 4): its two halves
   are computed by `representations/scvi_vs_bmiscvi/gastr_confirm.py` (scVI, `replication_scvi_seed42.csv`)
   and `heldout/gastrulation/` (BMI-scVI, `replication.csv`); the step that joined them into
   `scvi_vs_bmiscvi/gate2/gastrulation_replication_bmi_vs_scvi.csv` (rates, Wilson and Newcombe intervals)
   was not scripted.
 * **Evidence-table inputs of unreported analyses**: `evidence_table/build_table.py` also reads outputs of
   analyses that the paper does not report (velocity occupancy, a signature transfer test, an earlier
-  non-nested classifier) and the run summaries of several analyses for consistency checks, so it documents
+  classifier variant with nuisance fits on all cells) and the run summaries of several analyses for consistency checks, so it documents
   how the table was assembled but does not rerun from this folder alone; on the stored outputs it
   reproduces the stored table. Likewise `representations/fate_by_representation/comparability.py` reads the input record of
   `scvi_vs_bmiscvi` (`manifest.json`), `representations/pbmc_markers/stats.py` compares with the earlier

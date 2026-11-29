@@ -35,8 +35,8 @@ g1s = pd.read_csv(D / "v2gates/sim_gate_summary.csv")
 g1r = pd.read_csv(D / "v2gates/real_gate1.csv")
 
 ARMS = ["PCA", "scVI", "MSE", "Pearson", "BMI", "BMI_tau1"]
-LAB = {"PCA": "PCA", "scVI": "scVI", "MSE": "MSE\ngraph", "Pearson": "Pearson\ngraph", "BMI": "BMI\nτ 2",
-       "BMI_tau1": "BMI\nτ 1"}
+LAB = {"PCA": "PCA", "scVI": "scVI", "MSE": "MSE", "Pearson": "Pearson", "BMI": "BMI τ2",
+       "BMI_tau1": "BMI τ1"}
 LAB1 = {"PCA": "PCA", "scVI": "scVI", "MSE": "MSE graph", "Pearson": "Pearson graph", "BMI": "BMI-scVI (τ 2)",
         "BMI_tau1": "BMI-scVI (τ 1)"}
 # one colour per representation, identical in every method-coloured figure (style.py M_*)
@@ -158,8 +158,8 @@ for j, (ds, dl) in enumerate(dsets):
             ax.text(j, y, "–", ha="center", va="center", fontsize=FS_SMALL, color=MUTED)
             continue
         r = r.iloc[0]
-        ax.text(j, y + 0.13, f"{int(r.lam):,}", ha="center", va="center", fontsize=FS_SMALL, color=INK)
-        ax.text(j, y - 0.23, f"{r.dR * 100:+.2f}%".replace("-", "−"), ha="center", va="center", fontsize=FS_SMALL, color=INK2)
+        ax.text(j, y + 0.14, f"{int(r.lam):,}", ha="center", va="center", fontsize=FS_SMALL, color=INK)
+        ax.text(j, y - 0.22, f"{r.dR * 100:+.2f}%".replace("-", "−"), ha="center", va="center", fontsize=5.3, color=MUTED)
         grid_vals = lam[(lam.dataset == ds) & (lam.arm == a)].sort_values("lam")
         rec("d", f"selected lambda, {dl.replace(chr(10), ' ')}, {LAB1[a]}",
             f"{int(r.lam)}; dR {r.dR:.5f}; P {r.P:.5f} (scVI P0 {r.P_scVI:.5f})", "lambda_search.csv",
@@ -207,7 +207,7 @@ txt(138, Y3 + 0.3, "Real data: gateway cells per seed", fontweight="bold")
 rarms = ["PCA", "scVI", "MSE", "Pearson", "BMI"]
 y = Y3 + 6.0
 for ds, dl in [("wot_serum", "WOT serum, MET–iPSC"), ("gastrulation_aps_de", "Gastrulation, APS–DE subset")]:
-    txt(138, y, dl, fontsize=FS_SMALL, color=INK, fontweight="bold")
+    txt(138, y, dl.replace(", ", ": "), fontsize=FS_SMALL, color=INK, fontweight="bold")
     y += 3.6
     for a in rarms:
         d = g1r[(g1r.dataset == ds) & (g1r.arm == a)].sort_values("seed")

@@ -6,9 +6,9 @@ Setup: Linux workstation with one CUDA GPU (96 GB; every run used < 20 GB), each
 CPU threads plus at most 2 R sessions; Python 3.10.19, R 4.3.3, glmGamPoi 1.14.0, scvi-tools 1.3.3,
 torch 2.9.1 (`environment.yml`). `$DATA` and `$OUT` stand for local scratch folders. On this machine
 the real-data inputs were the prepared files of the original analyses (counts, published labels and,
-where stated, the frozen BMI-scVI latents), linked into `$DATA/prepared/`; each prepare script was run
-separately and its output compared with those files. The frozen latents and cell sets are now shipped
-in `data/frozen/`; the section [Frozen latents and cell sets](#frozen-latents-and-cell-sets) describes
+where stated, the trained BMI-scVI latents), linked into `$DATA/prepared/`; each prepare script was run
+separately and its output compared with those files. The shipped latents and cell sets are now shipped
+in `data/frozen/`; the section [Shipped latents and cell sets](#shipped-latents-and-cell-sets) describes
 how they were exported and checked, and the runs marked "repository files only" used a copy of the
 repository with nothing but its tracked files plus the prepared inputs built from the public downloads.
 
@@ -24,7 +24,7 @@ coherence, disconnected states have no contact, third-state flag, localization),
 (parts add up, uncorrelated on homogeneous NB data, binomial thinning is not), the program test (IUT/BH/lfc
 rules, TMM factors, score test and the glmGamPoi wrapper recover planted bell/valley genes), nulls
 (pseudo-boundary depth matching, p-value, p = 1 for a missing budget, permutations, remote sets),
-held-out confirmation, the summed-doublet model, the simulator, the dense PBMC BMI variant, and the
+held-out replication, the summed-doublet model, the simulator, the dense PBMC BMI variant, and the
 fate/classifier helpers. `tests/test_frozen.py` checks the shipped files in `data/frozen/` (SHA-256 against
 `data/sources.json`, latent shapes and dtype, the paper's set sizes, every set inside its own unit and
 inside its contact set).
@@ -57,7 +57,7 @@ python data/prepare_pancreas.py --data-dir $DATA                       # 3 s
 * `prepare_pbmc.py` (20 s): 11,990 × 3,346; cells, labels, batch, genes and counts identical to the
   original input; the 2,000 all-cell HVGs equal the original genes.
 
-## Frozen latents and cell sets
+## Shipped latents and cell sets
 
 `data/frozen/` (52.6 MB, 7 files, each below 16 MB; listed with SHA-256 in `data/sources.json`) was
 exported from the outputs of the original analysis: `obsm['X_bmi_joint']` of the six trained embeddings
@@ -74,11 +74,11 @@ the original analysis:
 
 | Sets | Boundaries | Result |
 |---|---|---|
-| frozen full-depth (`X_bmi_joint`) | 27 (23 with an interface) | gateway and contact sets identical cell for cell; pass/fail, contact and gateway counts as in the paper |
+| full-depth (`X_bmi_joint`) | 27 (23 with an interface) | gateway and contact sets identical cell for cell; pass/fail, contact and gateway counts as in the paper |
 | WOT count split (`X_train`) | 2 | 81 / 423 gateway cells; gateway and contact sets identical |
-| gastrulation discovery / gene-excluded confirmation | 4 + 4 | 589, 343, 243, 165 / 483, 271, 92, 270; gateway and contact sets identical |
-| kidney discovery / gene-excluded confirmation | 7 + 7 | 2,161 ... 1,001 / 2,300 ... 1,610; gateway sets identical |
-| pancreas E14.5 gene-excluded confirmation | 3 | 224, 180, 219, as recorded by the original analysis |
+| gastrulation discovery / gene-excluded replication | 4 + 4 | 589, 343, 243, 165 / 483, 271, 92, 270; gateway and contact sets identical |
+| kidney discovery / gene-excluded replication | 7 + 7 | 2,161 ... 1,001 / 2,300 ... 1,610; gateway sets identical |
+| pancreas E14.5 gene-excluded replication | 3 | 224, 180, 219, as recorded by the original analysis |
 
 The demos then reproduced the paper's results from these files with nothing but the repository and
 the prepared inputs (demos 02 and 04 below; demos 03 and 05 with `--frozen-latents`).
@@ -123,7 +123,7 @@ python demos/02_wot_reprogramming.py ... --condition 2i --stages gate1 split fat
 python demos/02_wot_reprogramming.py ... --stages classifier --quick-classifier-null 2            # 8 min
 ```
 
-The frozen full-depth latent and the training-part latent were those of the original analysis, now
+The full-depth latent and the training-part latent were those of the original analysis, now
 shipped as `X_bmi_joint` and `X_train` in `data/frozen/wot_<cond>.npz` and read by default (these runs
 passed them with `--frozen-latent` / `--train-latent`; the training-part latent skips the GPU
 retraining).
@@ -135,14 +135,14 @@ python demos/02_wot_reprogramming.py --data-dir $DATA --out-dir $OUT/02s --quick
 python demos/02_wot_reprogramming.py --data-dir $DATA --out-dir $OUT/02i --quick --condition 2i --stages gate1 split      # 1 min 27 s, 13.3 GB RAM
 ```
 
-Frozen full-depth MET|IPS sets of 66 (serum; contact 68, J = 0.995) and 243 cells (2i/LIF); count-split
+Full-depth MET|IPS sets of 66 (serum; contact 68, J = 0.995) and 243 cells (2i/LIF); count-split
 sets of 81 (39 IPS-, 31 MET-, 8 epithelial-labelled) and 423 cells (contact 424, third-state flag);
 localization (199 relabelings) p = 0.005 in both, contact ratio 0.0185 / 0.0094; identical to the runs
 with the latent options.
 
 | Quantity | This run | Paper |
 |---|---|---|
-| Frozen full-depth MET\|iPSC set, serum / 2i/LIF | 66 / 243 cells | 66 / 243 |
+| Full-depth MET\|iPSC set, serum / 2i/LIF | 66 / 243 cells | 66 / 243 |
 | Contact ratio, serum / 2i/LIF | 0.0185 / 0.0094 | 0.018 / 0.009 |
 | Count-split set, serum / 2i/LIF | 81 / 423 cells | 81 / 423 |
 | Program test on the test part, serum (glmGamPoi) | bell *Fthl17a, Car2, Phlda2*; valley *Msrb1, Gsto1, Tubb2b, Id2* | 3 bell (*Phlda2, Car2, Fthl17a*) + 4 valley |
@@ -165,7 +165,7 @@ python demos/02_wot_reprogramming.py ... --condition 2i ...   # 9 min 20 s, peak
 
 The retrained training-part representations reproduced the count-split sets exactly: 81 cells in
 serum (39 iPSC-, 31 MET-, 8 epithelial-labelled, ...) and 423 cells in 2i/LIF (flagged as contact
-through a third state), with the frozen full-depth sets of 66 and 243 cells and localization
+through a third state), with the full-depth sets of 66 and 243 cells and localization
 p = 0.004 and 0.001 (199 relabelings).
 
 ## Demo 03: gastrulation embryo pools
@@ -176,22 +176,22 @@ python demos/03_gastrulation_embryo_pools.py --data-dir $DATA --out-dir $OUT/03 
 ```
 
 End-to-end run (`--stage all`, no cached latents: the discovery representation and the
-gene-excluded confirmation representation were both trained by the demo): 27 min 51 s wall, one GPU,
+gene-excluded replication representation were both trained by the demo): 27 min 51 s wall, one GPU,
 1 thread + 2 R sessions, peak RAM 10.9 GB. Before that, each stage was also run separately with the
 latents of the original analysis (identical results; the retrained latents were bit-identical to them,
 projections within 9e-8).
 
 | Quantity | This run | Paper |
 |---|---|---|
-| Embryo-pool split | 14 discovery pools (42,476 cells), 10 confirmation pools (46,791 cells) | 14 / 42,476 and 10 / 46,791 |
+| Embryo-pool split | 14 discovery pools (42,476 cells), 10 replication pools (46,791 cells) | 14 / 42,476 and 10 / 46,791 |
 | Discovery gateway cells (APS\|DE, PAR\|SOM, FMH\|NC, HAE\|MIX) | 589, 343, 243, 165 | — |
-| Frozen bell + valley genes | 4 + 0, 119 + 22, 10 + 1, 4 + 0; union 159 | 159 frozen genes |
-| Confirmation gateway cells | 483, 271, 92, 270 | — |
-| **Bell genes confirmed in held-out pools** | **2/4 (not above the matched null), 87/119, 9/10, 3/4** | **2 of 4 (not above null), 87 of 119, 9 of 10, 3 of 4** |
-| Valley genes confirmed | 18/22 (PAR\|SOM), 1/1 (FMH\|NC) | 18 of 22, 1 of 1 |
-| Listed regulators confirmed (49-entry list of the Methods), paraxial-somitic | 8 of the 9 frozen: Tcf15, Meox1, Foxc2, Dmrt2, Pax3, Meox2, Tbx18; Ccnd2 (valley); Foxc1 not confirmed | 8 of 9, same genes |
-| Listed regulators confirmed, neural crest | 4 of the 5 frozen: Wnt1, Msx1, Sox9, Pax3; Dlx5 not confirmed | 4 of 5, same genes |
-| Other known regulators confirmed (not on the list, not counted) | Ripply2, Fgf18, Cer1, Aldh1a2 (paraxial-somitic); Nog, Wnt3a, Edn3 (neural crest) | same genes |
+| Discovery bell + valley genes | 4 + 0, 119 + 22, 10 + 1, 4 + 0; union 159 | 159 discovery genes |
+| Replication gateway cells | 483, 271, 92, 270 | — |
+| **Bell genes replicated in held-out pools** | **2/4 (not above the matched null), 87/119, 9/10, 3/4** | **2 of 4 (not above null), 87 of 119, 9 of 10, 3 of 4** |
+| Valley genes replicated | 18/22 (PAR\|SOM), 1/1 (FMH\|NC) | 18 of 22, 1 of 1 |
+| Listed regulators replicated (49-entry list of the Methods), paraxial-somitic | 8 of the 9 discovery genes: Tcf15, Meox1, Foxc2, Dmrt2, Pax3, Meox2, Tbx18; Ccnd2 (valley); Foxc1 not replicated | 8 of 9, same genes |
+| Listed regulators replicated, neural crest | 4 of the 5 discovery genes: Wnt1, Msx1, Sox9, Pax3; Dlx5 not replicated | 4 of 5, same genes |
+| Other known regulators replicated (not on the list, not counted) | Ripply2, Fgf18, Cer1, Aldh1a2 (paraxial-somitic); Nog, Wnt3a, Edn3 (neural crest) | same genes |
 | Program coherence in held-out gateway cells (bell; with covariates) | p = 0.029, 0.001, 0.001, 0.016 | — |
 
 Boundary-level test: only smoke-tested (`--stage boundary --n-null 3`); the observed T (1, 119, 8, 4)
@@ -205,9 +205,9 @@ python demos/03_gastrulation_embryo_pools.py --data-dir $DATA --out-dir $OUT/03f
 ```
 
 Both representations were read from `data/frozen/gastrulation.npz` (the gene-excluded one after checking
-that its 159 excluded genes equal the run's frozen union). Every number of the table was reproduced:
-discovery gateway cells 589, 343, 243, 165; frozen 4 + 0, 119 + 22, 10 + 1, 4 + 0 (159 genes);
-confirmation gateway cells 483, 271, 92, 270; bell genes confirmed 2/4, 87/119, 9/10, 3/4, valley 18/22
+that its 159 excluded genes equal the run's discovery-gene union). Every number of the table was reproduced:
+discovery gateway cells 589, 343, 243, 165; discovery 4 + 0, 119 + 22, 10 + 1, 4 + 0 (159 genes);
+replication gateway cells 483, 271, 92, 270; bell genes replicated 2/4, 87/119, 9/10, 3/4, valley 18/22
 and 1/1; the same curated regulators; coherence p = 0.029, 0.001, 0.001, 0.016.
 
 ## Demo 04: pancreas E15.5 → E14.5 (full runs)
@@ -234,14 +234,14 @@ and `confirmation_genes.csv` as run a):
 |---|---|---|
 | E15.5 interface test, Ductal \| Ngn3 low EP | no interface | no interface |
 | E15.5 gateway cells: hub entry / alpha exit / beta exit / Alpha–Epsilon / Alpha–Beta | 86 / 159 / 162 / 98 / 171 | 86 / 159 / 162 / 98 / 171 |
-| Frozen E15.5 lists (bell + valley) at the three shared boundaries | 16 + 7, 45 + 21, 3 + 2; union 91 genes, 88 present at E14.5 | 16 bell and 7 valley (hub entry), 45 bell (alpha exit), 3 bell (beta exit) |
+| Discovery E15.5 lists (bell + valley) at the three shared boundaries | 16 + 7, 45 + 21, 3 + 2; union 91 genes, 88 present at E14.5 | 16 bell and 7 valley (hub entry), 45 bell (alpha exit), 3 bell (beta exit) |
 | E14.5 gene-excluded gateway sets | 224, 180, 219 cells (Jaccard with a full-gene E14.5 latent 0.68, 0.66, 0.65) | — |
-| **Bell genes confirmed at E14.5** | **12/16, 34/45, 3/3** | **12/16, 34/45, 3/3** |
+| **Bell genes replicated at E14.5** | **12/16, 34/45, 3/3** | **12/16, 34/45, 3/3** |
 | Matched-gene null, 99th percentile | 0.19, 0.089, 0.33 (mean 0.030 at hub entry) | 19% and 9% (mean 3% at hub entry) |
-| Valley genes confirmed | 5/7, 14/21, 2/2 | 5 of 7 (hub entry) |
-| Confirmed hub-entry bell genes | *Cck, Tox3, Spint1, Gspt1, Klhdc2, Sms, Jund, Tmem184c, 1110012L19Rik, Cyth2, Tes, Ctsf* | including *Cck* |
-| Confirmed alpha-exit bell genes (selection) | *Gch1, Glud1, Arx, Id2, Entpd3, Lrpprc*, ... (34) | *Gch1, Glud1, Arx, Id2, Entpd3* |
-| Confirmed beta-exit bell genes | *Pam, Id2, Lrpprc* | *Pam, Id2, Lrpprc* |
+| Valley genes replicated | 5/7, 14/21, 2/2 | 5 of 7 (hub entry) |
+| Replicated hub-entry bell genes | *Cck, Tox3, Spint1, Gspt1, Klhdc2, Sms, Jund, Tmem184c, 1110012L19Rik, Cyth2, Tes, Ctsf* | including *Cck* |
+| Replicated alpha-exit bell genes (selection) | *Gch1, Glud1, Arx, Id2, Entpd3, Lrpprc*, ... (34) | *Gch1, Glud1, Arx, Id2, Entpd3* |
+| Replicated beta-exit bell genes | *Pam, Id2, Lrpprc* | *Pam, Id2, Lrpprc* |
 
 BMI-scVI training (E15.5 in run c, E14.5 gene-excluded in runs a-c and e; 400 epochs, seed 42) was
 deterministic on this GPU and library versions: the retrained gene-excluded E14.5 latent is
@@ -264,9 +264,9 @@ bit-identical, projected cells within 2.4e-7).
 | Quantity | This run | Paper |
 |---|---|---|
 | Discovery gateway cells: PTS3\|NewPT1, PTS2\|PTS1, PTS2\|NewPT1, PTS1\|NewPT1, PTS2\|NewPT2, PC1\|PC2, DCT\|DCT-CNT | 2,161; 5,356; no interface (J = 0.482); 2,578; 2,992; 1,683; 1,001 | not reported in the paper; same as the analysis record |
-| Frozen bell + valley genes | 25 + 4, 9, –, 22 + 5, 1, 3, 0; union 61 | 61 frozen genes |
-| Confirmation gateway cells (held-out animals) | 2,300; 9,605; 7,154; 2,987; 4,990; 2,020; 1,610 | — |
-| **Bell genes confirmed** | **22/25 (PTS3\|NewPT1), 8/9 (PTS2\|PTS1), 22/22 (PTS1\|NewPT1)**, all above the matched-gene 99th percentile; PTS2\|NewPT2 1/1 and PC1\|PC2 1/3, not above | 22/25, 8/9, 22/22; PC1\|PC2 not replicated |
+| Discovery bell + valley genes | 25 + 4, 9, –, 22 + 5, 1, 3, 0; union 61 | 61 discovery genes |
+| Replication gateway cells (held-out animals) | 2,300; 9,605; 7,154; 2,987; 4,990; 2,020; 1,610 | — |
+| **Bell genes replicated** | **22/25 (PTS3\|NewPT1), 8/9 (PTS2\|PTS1), 22/22 (PTS1\|NewPT1)**, all above the matched-gene 99th percentile; PTS2\|NewPT2 1/1 and PC1\|PC2 1/3, not above | 22/25, 8/9, 22/22; PC1\|PC2 not replicated |
 
 Boundary-level test: only smoke-tested (`--stage boundary --n-null 3`); the observed T
 (16, 1, 0, 2, 0, 0, 0) equals that of the original analysis.
@@ -279,8 +279,8 @@ python demos/05_kidney_animals.py --data-dir $DATA --out-dir $OUT/05f --stage di
 ```
 
 gave the discovery gateway cells of the table (2,161; 5,356; none; 2,578; 2,992; 1,683; 1,001). The
-confirmation representation, loaded by the demo's own code from the shipped `gene_excluded` latent (its 61
-excluded genes equal the frozen union of the full run), gave the confirmation gateway cells 2,300;
+replication representation, loaded by the demo's own code from the shipped `gene_excluded` latent (its 61
+excluded genes equal the discovery-gene union of the full run), gave the replication gateway cells 2,300;
 9,605; 7,154; 2,987; 4,990; 2,020; 1,610. The glmGamPoi stages were not repeated with `--frozen-latents`;
 with these latents they are the stage-wise runs above.
 
@@ -347,7 +347,7 @@ A fresh copy of the complete folder, installed into an environment built from `e
 every demo and data script prints `--help`; `download.py --verify-only frozen` verifies all shipped files.
 Demo 00 and demo 06 `--quick` gave the values above. For demo 04, the E15.5 file was downloaded from its
 public URL and the combined E14.5/E15.5 file (the release asset) was placed manually and verified by
-checksum; with the shipped latents and no other options the run took 173 s and confirmed 12/16, 34/45
+checksum; with the shipped latents and no other options the run took 173 s and replicated 12/16, 34/45
 and 3/3 bell genes at E14.5.
 
 ## Content scan
@@ -357,7 +357,7 @@ character and a list of internal project terms, including the string arrays insi
 and the decompressed cell-set table. The only hits are Python decorators (`@dataclass`,
 `@classmethod`, `@property`, `@lru_cache`, `@pytest.fixture`), the matrix-product operator and the
 repository's public GitHub address. The repository holds 332 files (as tracked by git), 55 MB in total, of which
-`data/frozen/` (the frozen latents and cell sets) is 52.6 MB and `analysis/` (265 files) 2.4 MB.
+`data/frozen/` (the shipped latents and cell sets) is 52.6 MB and `analysis/` (265 files) 2.4 MB.
 
 ## Not run
 
@@ -397,9 +397,8 @@ reporting and drawing steps were rerun on the stored inputs and outputs of the o
 (main, Extended Data and supplementary figures pixel-identical except the gene-label placement of Fig. 8, the pancreas figure drawn by `figures/fig9_pancreas.py`;
 supplementary table CSVs; the boundary table behind Fig. 11; the doublet-limit report; label,
 parameter, comparator and enrichment summaries), as were the WOT window shuffles, the day-structured
-fate nulls, the 2i/LIF transport-map statistics and the lineage-feasibility counts. The scripts of the original (preprint) analysis that compute the tables behind ED Figs. 2, 4, 5, 7 (a, c) and
-9–11 and Fig. 9a–h are in `analysis/original_analysis/{pbmc,pancreas,wot,kidney}/`; they read the archive of the
-original analysis (not distributed) and write the tables that the scripts in `analysis/figures/` draw (ED Fig. 2
-is drawn by `render_bv_lambda_sweep.py` itself). Not separately scripted in the repository: the
-run that wrote the PBMC neighbourhood files read by ED Fig. 3 (re-implemented in Demo 01) and the
-bookkeeping that compiled Supplementary Table S5.
+fate nulls, the 2i/LIF transport-map statistics and the lineage-feasibility counts. The scripts of the original (preprint) analysis that compute the tables behind ED Figs. 6, 12 and 15, Fig. 9a–h and the additional WOT and hilltop figure scripts listed
+in `analysis/README.md` are in `analysis/original_analysis/{pbmc,pancreas,wot,kidney}/`; they read the archive of the
+original analysis (not distributed) and write the tables that the scripts in `analysis/figures/` draw (ED Fig. 6 is drawn by `analysis/figures/ed_lambda_sweep.py` from the sweep table that
+`render_bv_lambda_sweep.py` writes). Not separately scripted in the repository: the
+run that wrote the PBMC neighbourhood files read by ED Figs. 7 and 8 (re-implemented in Demo 01) and the bookkeeping that compiled result table R5 (information flow).

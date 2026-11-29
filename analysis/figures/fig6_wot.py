@@ -148,7 +148,7 @@ def main():
 
     # ---------------- (c) nested classifier ---------------------------------------------------------------
     S.letter(fig, 0, 66, "c")
-    fig.text(6 / 180, 1 - 66.6 / 138, "Nested held-out classifier", fontsize=S.FS, fontweight="bold", color=S.INK,
+    fig.text(6 / 180, 1 - 66.6 / 138, "Held-out 5-fold CV classifier", fontsize=S.FS, fontweight="bold", color=S.INK,
              va="top")
     for k, (c, cl) in enumerate(COND):
         js = json.load(open(NC / f"nested_{c}.json"))
@@ -196,7 +196,7 @@ def main():
 
     # ---------------- (d) legacy matched-control comparison -----------------------------------------------
     S.letter(fig, 118, 66, "d")
-    fig.text(124 / 180, 1 - 66.6 / 138, "Original percentile-selected sets", fontsize=S.FS, fontweight="bold",
+    fig.text(124 / 180, 1 - 66.6 / 138, "Top-percentile gateway sets", fontsize=S.FS, fontweight="bold",
              color=S.INK, va="top")
     rows = []
     for c, cl, f, n in (("serum", "Serum", "matched_controls_serum_hist.csv", 83),

@@ -75,11 +75,11 @@ The locked defaults (interface test: k = 30, m = 3, J_min = 0.5, ρ_min = 0.6, n
 | `gateway.split` | negative-binomial count splitting, regularized overdispersion |
 | `gateway.gate2` (+ `r/glmgampoi.R`) | glmGamPoi gene test, intersection–union test, BH, boundary statistic, fixed-overdispersion score test |
 | `gateway.nulls` | depth-matched pseudo-boundaries, boundary-level test, BH across boundaries, remote sets, label permutations |
-| `gateway.heldout` | frozen-gene confirmation in a held-out unit, expression-matched gene null, program coherence |
+| `gateway.heldout` | discovery-gene replication in a held-out unit, expression-matched gene null, program coherence |
 | `gateway.doublets` | summed A+B doublet model (upper limit of the doublet fraction of a gateway set) |
 | `gateway.simulate` | negative-binomial generator, scenarios S1–S8 |
 | `gateway.graphs`, `gateway.bmi_scvi` | BMI graph (GPU/CPU) and BMI-scVI (model, training recipe, encoder) |
-| `gateway.fate`, `gateway.classifier`, `gateway.nbglm` | transport-map fate, same-library matched comparison, nested cross-validated classifier |
+| `gateway.fate`, `gateway.classifier`, `gateway.nbglm` | transport-map fate, same-library matched comparison, 5-fold cross-validated classifier |
 | `gateway.embed`, `gateway.cellcycle`, `gateway.io` | PCA/scVI baselines, S and G2/M scores, h5ad readers |
 
 ## Data
@@ -91,16 +91,20 @@ The combined E14.5/E15.5 pancreas file (1.2 GB) is downloaded from this reposito
 [`v1.0.0`](https://github.com/hucang0/gateway-analysis/releases/tag/v1.0.0). See
 [`data/README.md`](data/README.md).
 
-The frozen BMI-scVI latents on which the paper's real-data results were computed, and the gateway
+The trained BMI-scVI latents on which the paper's real-data results were computed, and the gateway
 and contact sets of every boundary, are part of the repository:
 [`data/frozen/`](data/frozen/README.md) (53 MB; one `<atlas>.npz` per atlas or condition with cell
 barcodes and float32 latents, and `gateway_sets.tsv.gz`). With them the demos reproduce the paper's
 sets and counts without retraining BMI-scVI.
 
+The complete result tables that the paper refers to (per-boundary gene lists, the evidence profile behind Fig. 11,
+the PBMC and benchmark metrics, enrichment, information flow, and the full version of Table 1) are in
+[`results/tables/result_tables.xlsx`](results/tables/result_tables.xlsx) (tables R1–R7; [`analysis/README.md`](analysis/README.md#result-tables) lists their sources).
+
 ## Demos
 
 Every demo takes `--data-dir` and `--out-dir`, writes a summary JSON (`summary*.json`), and has a `--quick` mode where
-a full run takes hours. Demos 02 and 04 use the frozen latents in `data/frozen/` by default (options such as
+a full run takes hours. Demos 02 and 04 use the shipped latents in `data/frozen/` by default (options such as
 `--frozen-latent`, `--train-latent` and `--e15-latent` override them, `--retrain-split`, `--retrain-e15` and
 `--retrain-e14` train instead, `--no-frozen` ignores the folder); demos 03 and 05 train their representations
 unless `--frozen-latents` is given and use the shipped latents in `--quick`.
@@ -109,10 +113,10 @@ unless `--frozen-latents` is given and use the shipped latents in `--quick`.
 |---|---|---|---|
 | Simulation (one interface) | `demos/00_quickstart_simulation.py` | interface found, gateway cells are transition cells, bell/valley calls with a low false-discovery proportion, program named; `--null` (smooth continuum): no program | 1.5 min / 20 s on a laptop CPU, R required |
 | PBMC thinning | `demos/01_pbmc_thinning.py` | CD8 kNN recall at 10% retention 0.74 (BMI-scVI), 0.48 (scVI), 0.66 (PCA); held-out marker F1, BMI-scVI − scVI +0.11 (10%) and +0.16 (5%); vs PCA not resolved | full ~2 h on one GPU; `--quick` ~5 min |
-| WOT reprogramming (serum, 2i/LIF) | `demos/02_wot_reprogramming.py` | frozen full-depth MET\|iPSC sets of 66 / 243 cells; count-split sets of 81 / 423; serum held-out calls 3 bell + 4 valley; same-library F_iPSC log-OR 2.71 / 1.90; nested classifier AUROC 0.86 / 0.87 | full, per condition: no training with the shipped latents (`--retrain-split`: ~10 min of BMI-scVI training on one GPU, 32 GB RAM), ~1 h of glmGamPoi program-test fits with 2 R sessions and ~10–15 CPU hours of classifier nulls; `--quick` ~1–2 h on 2 cores (glmGamPoi with ~78 library levels dominates), ~20 GB RAM |
-| Gastrulation embryo pools | `demos/03_gastrulation_embryo_pools.py` | 14 discovery / 10 confirmation pools, 159 frozen genes; bell genes confirmed in held-out pools 87/119 (paraxial–somitic), 9/10 (neural crest), 3/4, 2/4 | ~30 min on one GPU with 1 thread + 2 R sessions, 11 GB RAM; `--frozen-latents`: no training, no GPU (`--boundary-test`: many CPU hours); `--quick` seconds to minutes |
-| Pancreas E15.5 → E14.5 | `demos/04_pancreas_cross_stage.py` | E15.5 gateway cells 86 / 159 / 162 (hub entry, alpha and beta exits); bell genes confirmed at E14.5 12/16, 34/45, 3/3 | 3 min with 2 threads + 2 R sessions, 4 GB RAM, no GPU (shipped latents); `--retrain-e14` / `--retrain-e15`: 4–5 min on one GPU |
-| Kidney injury, held-out animals | `demos/05_kidney_animals.py` | discovery gateway cells 2,161 / 5,356 / none / 2,578 / 2,992 / 1,683 / 1,001 (analysis record; not reported in the paper); 61 frozen genes; bell genes confirmed 22/25, 8/9, 22/22 (PC1\|PC2 1/3) | ~1.5 h on one GPU with 1 thread + 2 R sessions (glmGamPoi fits dominate), 21 GB RAM; `--frozen-latents`: no training, no GPU (`--boundary-test`: many CPU hours); `--quick` seconds to minutes |
+| WOT reprogramming (serum, 2i/LIF) | `demos/02_wot_reprogramming.py` | full-depth MET\|iPSC sets of 66 / 243 cells; count-split sets of 81 / 423; serum held-out calls 3 bell + 4 valley; same-library F_iPSC log-OR 2.71 / 1.90; 5-fold cross-validated classifier AUROC 0.86 / 0.87 | full, per condition: no training with the shipped latents (`--retrain-split`: ~10 min of BMI-scVI training on one GPU, 32 GB RAM), ~1 h of glmGamPoi program-test fits with 2 R sessions and ~10–15 CPU hours of classifier nulls; `--quick` ~1–2 h on 2 cores (glmGamPoi with ~78 library levels dominates), ~20 GB RAM |
+| Gastrulation embryo pools | `demos/03_gastrulation_embryo_pools.py` | 14 discovery / 10 replication pools, 159 discovery genes; bell genes replicated in held-out pools 87/119 (paraxial–somitic), 9/10 (neural crest), 3/4, 2/4 | ~30 min on one GPU with 1 thread + 2 R sessions, 11 GB RAM; `--frozen-latents`: no training, no GPU (`--boundary-test`: many CPU hours); `--quick` seconds to minutes |
+| Pancreas E15.5 → E14.5 | `demos/04_pancreas_cross_stage.py` | E15.5 gateway cells 86 / 159 / 162 (hub entry, alpha and beta exits); bell genes replicated at E14.5 12/16, 34/45, 3/3 | 3 min with 2 threads + 2 R sessions, 4 GB RAM, no GPU (shipped latents); `--retrain-e14` / `--retrain-e15`: 4–5 min on one GPU |
+| Kidney injury, held-out animals | `demos/05_kidney_animals.py` | discovery gateway cells 2,161 / 5,356 / none / 2,578 / 2,992 / 1,683 / 1,001 (analysis record; not reported in the paper); 61 discovery genes; bell genes replicated 22/25, 8/9, 22/22 (PC1\|PC2 1/3) | ~1.5 h on one GPU with 1 thread + 2 R sessions (glmGamPoi fits dominate), 21 GB RAM; `--frozen-latents`: no training, no GPU (`--boundary-test`: many CPU hours); `--quick` seconds to minutes |
 | Simulation benchmarks | `demos/06_simulation_benchmarks.py` | null scenarios S2–S5: program in ≤ 4.5% of datasets; S1 with ≥ 100 transition cells: detected in every dataset, 72–99% peak-gene recall; 30 cells: 13–27% detected | default (reduced replicates, 125 datasets) 2 h 41 min on 3 cores; `--quick` 4 min; `--full`: days on 8 cores |
 
 What was run to check these demos, and what was not, is listed in [`VERIFICATION.md`](VERIFICATION.md).
@@ -123,7 +127,7 @@ The scripts behind the paper's other results and figures (simulation studies, be
 
 Cang H, Sun S. Gateway analysis reveals transient molecular programs at cell-fate transitions.
 bioRxiv (2026), https://doi.org/10.64898/2026.03.12.711328 (manuscript under revision).
-Code, frozen latents and cell sets:
+Code, trained latents and cell sets:
 <https://github.com/hucang0/gateway-analysis>.
 
 ## License

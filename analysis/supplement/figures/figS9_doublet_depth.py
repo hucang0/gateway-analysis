@@ -138,7 +138,7 @@ def main():
             vv = max(v, lo)
             axB.scatter(vv, yc + off, s=11, marker="o", facecolor=fc, edgecolor=INK, lw=0.6, zorder=4)
             if v < lo:
-                axB.text(lo - 0.003, yc + off, f"{v:.3f}".rstrip("0") if v < 0.1 else f"{v:.3f}", fontsize=FS_SMALL,
+                axB.text(lo - 0.015, yc + off, f"{v:.3f}".rstrip("0") if v < 0.1 else f"{v:.3f}", fontsize=5.6,
                          va="center", ha="right", color=MUTED)
         add("b", f"{r.dataset} {r.pair}: lowest coverage, reported limit", round(r.cov_out, 3), COV,
             "min over f_true of coverage_outward")

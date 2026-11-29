@@ -100,7 +100,7 @@ def panel_bcd(fig, B, src):
     lg.set_xlim(0, 40)
     lg.set_ylim(0, 1)
     lg.scatter([1.5], [0.5], marker="x", s=10, c=S.GATEWAY, lw=0.7)
-    lg.text(3.2, 0.5, "frozen full-depth gateway set", fontsize=S.FS_SMALL, va="center")
+    lg.text(3.2, 0.5, "full-depth gateway set", fontsize=S.FS_SMALL, va="center")
 
 
 def quadrant(fig, ax, tag, src, letter_):
@@ -175,7 +175,7 @@ def panels_eh(fig, src, y0):
                 r = g.loc[gene]
                 ax.scatter([j], [i], s=24, marker="o" if r.direction == "bell" else "v",
                            facecolor=S.INK if r.confirmed_family else S.SURF, edgecolor=S.INK, lw=0.8, zorder=3)
-                state = "confirmed" if r.confirmed_family else "frozen, not confirmed"
+                state = "confirmed" if r.confirmed_family else "discovery, not replicated"
             else:
                 ax.text(j, i, "–", ha="center", va="center", fontsize=S.FS_SMALL, color=S.MUTED)
                 state = "not frozen"
@@ -197,9 +197,9 @@ def panels_eh(fig, src, y0):
     lg2.scatter([1], [0.5], s=4, c="#d6d5cf", lw=0)
     lg2.text(2.5, 0.5, "all tested genes", fontsize=S.FS_SMALL, va="center")
     lg2.scatter([27], [0.5], s=10, c=S.INK, lw=0)
-    lg2.text(28.5, 0.5, "confirmed at E14.5", fontsize=S.FS_SMALL, va="center")
+    lg2.text(28.5, 0.5, "replicated at E14.5", fontsize=S.FS_SMALL, va="center")
     lg2.scatter([54], [0.5], s=10, facecolor=S.SURF, edgecolor=S.INK, lw=0.7)
-    lg2.text(55.5, 0.5, "frozen, not confirmed", fontsize=S.FS_SMALL, va="center")
+    lg2.text(55.5, 0.5, "discovery, not replicated", fontsize=S.FS_SMALL, va="center")
 
 
 def gch1_panel(fig, B, ax, tag, endpoint, src, letter_):
@@ -264,7 +264,7 @@ def main():
         ax = S.ax_mm(fig, x0, y0 + 8, 42, 36)
         gch1_panel(fig, B, ax, tag, endpoint, src, letter_)
     S.letter(fig, 122, y0, "k")
-    txt(fig, 128, y0 + 0.6, "Original operating point", fontweight="bold")
+    txt(fig, 128, y0 + 0.6, "Top-percentile set (95th)", fontweight="bold")
     ax = S.ax_mm(fig, 140, y0 + 8, 26, 34)
     im = panel_k(fig, B, ax, src)
     cax = S.ax_mm(fig, 168, y0 + 8, 2.0, 20)

@@ -329,7 +329,7 @@ def stage_boundary():
         gw_d = np.load(OUT / f"disc_gateway_{t}.npy")
         f_c = OUT / f"conf_fit_{t}.csv.gz"
         if gw_d.size == 0 or not f_c.exists():
-            rows.append({"pair": f"{a}|{b}", "T_obs": 0, "p_boundary": 1.0, "note": "no discovery or confirmation set"})
+            rows.append({"pair": f"{a}|{b}", "T_obs": 0, "p_boundary": 1.0, "note": "no discovery or replication set"})
             continue
         gw_c = np.load(OUT / f"conf_gateway_{t}.npy")
         fd = gate2.FixedFit.from_fit_table(pd.read_csv(OUT / f"disc_fit_{t}.csv.gz"), var)

@@ -214,7 +214,7 @@ def panel_d(fig, src, y0):
 
 def panel_e(fig, src, y0):
     S.letter(fig, 104, y0, "e")
-    text_fig(fig, 110, y0 + 0.6, "Confirmation of frozen bell lists", fontweight="bold")
+    text_fig(fig, 110, y0 + 0.6, "Replication of discovery bell lists", fontweight="bold")
     rep = pd.read_csv(KID / "replication_kidney_strict.csv")
     rep = rep[rep.family == "bell"].set_index("pair")
     ax = S.ax_mm(fig, 130, y0 + 11, 38, 26)
@@ -240,7 +240,7 @@ def panel_e(fig, src, y0):
     ax.spines["left"].set_visible(False)
     ax.set_xlim(-0.02, 1.03)
     ax.set_xticks([0, 0.5, 1.0], ["0", "0.5", "1"])
-    ax.set_xlabel("Share confirmed", labelpad=1)
+    ax.set_xlabel("Share replicated", labelpad=1)
     S.xgrid(ax)
     lg = S.ax_mm(fig, 106, y0 + 5.2, 74, 3.5)
     lg.axis("off")
@@ -289,16 +289,16 @@ def panel_f(fig, src, y0):
         ax.spines[s].set_visible(False)
     ax.set_axisbelow(True)
     ax.grid(color=S.GRID, lw=0.4)
-    lg = S.ax_mm(fig, 106, y0 + 36, 74, 3.5)
+    lg = S.ax_mm(fig, 104, y0 + 36, 76, 3.5)
     lg.axis("off")
-    lg.set_xlim(0, 74)
+    lg.set_xlim(0, 76)
     lg.set_ylim(0, 1)
     lg.scatter([1], [0.5], s=14, color=S.INK, lw=0)
-    lg.text(2.4, 0.5, "confirmed", fontsize=S.FS_SMALL, va="center", color=S.INK)
-    lg.scatter([18], [0.5], s=14, facecolor=S.SURF, edgecolor=S.INK, linewidth=0.7)
-    lg.text(19.4, 0.5, "frozen, not confirmed", fontsize=S.FS_SMALL, va="center", color=S.INK)
-    lg.scatter([46], [0.5], s=3, color=S.MUTED, lw=0)
-    lg.text(47.4, 0.5, "not frozen", fontsize=S.FS_SMALL, va="center", color=S.INK)
+    lg.text(2.4, 0.5, "replicated", fontsize=S.FS_SMALL, va="center", color=S.INK)
+    lg.scatter([17.5], [0.5], s=14, facecolor=S.SURF, edgecolor=S.INK, linewidth=0.7)
+    lg.text(18.9, 0.5, "discovery, not replicated", fontsize=S.FS_SMALL, va="center", color=S.INK)
+    lg.scatter([52], [0.5], s=3, color=S.MUTED, lw=0)
+    lg.text(53.4, 0.5, "not in discovery", fontsize=S.FS_SMALL, va="center", color=S.INK)
 
 
 def main():

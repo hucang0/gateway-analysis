@@ -104,11 +104,11 @@ def build_rows(d: pd.DataFrame) -> pd.DataFrame:
                 if str(r.ho_pass_P) == "False":
                     dagger = "†"
             elif pd.notna(r.ho_frozen_bell) and r.ho_frozen_bell == 0:
-                txt = "0 frozen"
+                txt = "0 discovery"
             elif pd.notna(r.ho_split_bell):
                 txt = f"{int(r.ho_split_bell)} split"
             else:
-                txt = "none frozen"
+                txt = "no discovery"
             n_pos = (r.ho_confirmed_bell if (pd.notna(r.ho_confirmed_bell) and r.atlas != "WOT serum")
                      else (r.ho_split_bell if pd.notna(r.ho_split_bell) else 0))
             assert (call == "pass") == (n_pos >= 1), (r.atlas, r.pair_short, call, n_pos)

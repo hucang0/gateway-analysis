@@ -201,15 +201,15 @@ def panel_c(fig, ytop):
             "mh_log_or(_lo,_hi), n_sets (test=A1_F_iPSC, gateway_label=MET, pool=MET)"
 
     rows = [
-        ("Same phase, nearest depth decile (primary)", lambda c: a1row(c, "primary", "MET", "nonIPS_pos", "criterion")),
-        ("Nearest on S, G2/M and depth (post hoc)",
+        ("Phase + depth decile (primary)", lambda c: a1row(c, "primary", "MET", "nonIPS_pos", "criterion")),
+        ("Continuous S, G2/M, depth",
          lambda c: a1row(c, "primary", "MET", "nonIPS_pos", "posthoc_nn_S_G2M_logL")),
-        ("Logistic model, library fixed effects (post hoc)", adjrow),
-        ("MET-labeled gateway cells only", labrow),
+        ("Logistic (library fixed effects)", adjrow),
+        ("MET-labeled gateway only", labrow),
         ("Count-split set", lambda c: a1row(c, "countsplit", "MET", "nonIPS_pos", "sensitivity")),
-        ("Original percentile-selected set", lambda c: a1row(c, "historical", "MET", "nonIPS_pos", "sensitivity")),
-        ("Top decile among all cells of the day", lambda c: a1row(c, "primary", "MET", "all_cells_day", "sensitivity")),
-        ("Against same-library iPSC cells", lambda c: a1row(c, "primary", "IPS", "nonIPS_pos", "descriptive_IPS")),
+        ("Top-percentile set", lambda c: a1row(c, "historical", "MET", "nonIPS_pos", "sensitivity")),
+        ("Top decile (all day cells)", lambda c: a1row(c, "primary", "MET", "all_cells_day", "sensitivity")),
+        ("vs same-library iPSC", lambda c: a1row(c, "primary", "IPS", "nonIPS_pos", "descriptive_IPS")),
     ]
     rh = 3.8
     lab_x = 1.0
@@ -224,8 +224,8 @@ def panel_c(fig, ytop):
             if i % 2 == 0:
                 ax.axhspan(i - 0.5, i + 0.5, color=NEUTRAL, lw=0, zorder=0)
             est, lo, hi, ntxt, sf, fld = fn(cond)
-            # primary row gateway blue; original percentile-selected set in the original-procedure colour
-            col = INK2 if i == len(rows) - 1 else (GATEWAY if i == 0 else M_ORIGINAL if lb.startswith("Original")
+            # primary row gateway blue; top-percentile set in the fixed-percentile baseline colour
+            col = INK2 if i == len(rows) - 1 else (GATEWAY if i == 0 else M_ORIGINAL if lb.startswith("Top-percentile")
                                                    else INK)
             lo_d, hi_d = max(lo, xl[0]), min(hi, xl[1])
             ax.plot([lo_d, hi_d], [i, i], color=col, lw=0.8, zorder=2)
@@ -289,7 +289,7 @@ def panel_d(fig, ytop):
         ax.set_title(COND[cond], fontsize=FS, loc="left", pad=2, color=INK, fontweight="bold")
         add("d", f"{cond}: strategies with CI above 0", int((t.log_or_ci_lo > 0).sum()), sf, "log_or_ci_lo > 0")
     letter(fig, 0, ytop - 7.0, "d")
-    tx(fig, 4.0, ytop - 5.8, "Original sets vs matched controls", fontsize=FS, va="top")
+    tx(fig, 4.0, ytop - 5.8, "Top-percentile sets vs matched controls", fontsize=FS, va="top")
 
 
 def main():

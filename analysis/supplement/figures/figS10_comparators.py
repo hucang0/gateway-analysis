@@ -229,7 +229,7 @@ def main():
     ax.set_xticklabels(["0", "0.5", "1"])
     ax.set_xlabel("Share of top-|G| entropy cells", labelpad=1)
     S.letter(fig, 33, 1.0, "a")
-    fig.text(36 / W, 1 - 4.2 / H, "CellRank top-|G| cells:\nlabel", fontsize=FS, color=S.INK, va="top")
+    fig.text(36 / W, 1 - 4.2 / H, "Top-|G| CellRank\nlabels", fontsize=FS, color=S.INK, va="top")
     # legend for (a)
     lx = 35
     for i, (col, t) in enumerate([(S.FLANK_A, "A"), (S.FLANK_B, "B"), (S.OTHER, "other / unlabeled")]):
@@ -261,7 +261,7 @@ def main():
 
     recall_panel(66, "b", "rec", "rec_rand", "All transient cells", "recall_of_G_primary",
                  "cmp_cr_recall_random")
-    recall_panel(93, "c", "rec_ab", "rec_ab_rand", "A- or B-labeled\ntransient cells", "recall_of_G_AB_only",
+    recall_panel(93, "c", "rec_ab", "rec_ab_rand", "A/B-labeled\ntransient cells", "recall_of_G_AB_only",
                  "cmp_cr_recall_AB_random")
     # legend for (b,c)
     axl_bc = S.ax_mm(fig, 71, y1 + 6.3, 50, 3)
@@ -289,7 +289,7 @@ def main():
     ax.minorticks_off()
     ax.set_xlabel("Interior peaks (count + 1, log)", labelpad=1)
     S.letter(fig, xd - 2.5, 1.0, "d")
-    fig.text((xd + 1) / W, 1 - 4.2 / H, "Slingshot + tradeSeq:\ninterior peaks", fontsize=FS, color=S.INK, va="top")
+    fig.text((xd + 1) / W, 1 - 4.2 / H, "tradeSeq\ninterior peaks", fontsize=FS, color=S.INK, va="top")
 
     # (e) gateway bell genes called interior peaks
     xe = 150
@@ -363,11 +363,11 @@ def main():
     S.letter(fig, 79, ys2 - 2.5, "g")
     fig.text(83 / W, 1 - (ys2 - 2.0) / H, "Overlap", fontsize=FS, color=S.INK, va="top",
              fontweight="bold")
-    SETS = [("gateway", "Gateway cells (BMI-scVI)", S.GATEWAY),
-            ("palantir_H", "Palantir, original design", DARK),
-            ("cellrank_H", "CellRank, pseudotime + connectivity", S.M_CELLRANK),
-            ("cellrank_RT_MET_IPS", "CellRank real-time, MET vs iPSC", S.M_CELLRANK),
-            ("cellrank_RT_IPS_Stromal", "CellRank real-time, iPSC vs stromal†", S.M_CELLRANK)]
+    SETS = [("gateway", "Gateway (BMI-scVI)", S.GATEWAY),
+            ("palantir_H", "Palantir (standard)", DARK),
+            ("cellrank_H", "CellRank (pt + conn.)", S.M_CELLRANK),
+            ("cellrank_RT_MET_IPS", "CellRank RT (MET–iPSC)", S.M_CELLRANK),
+            ("cellrank_RT_IPS_Stromal", "CellRank RT (iPSC–stromal)†", S.M_CELLRANK)]
     pitch2 = 3.6
     yc_ = ys2 + 3.5
     for cond, cname in (("serum", "Serum"), ("2i", "2i/LIF")):
@@ -436,9 +436,9 @@ def main():
     axl.set_xlim(0, 100)
     axl.set_ylim(0, 3)
     axl.scatter([1.2], [1.5], s=11, facecolor=DARK, edgecolor=DARK, lw=0.7)
-    axl.text(2.8, 1.5, "original set size", fontsize=FSS, color=S.INK2, va="center")
+    axl.text(2.8, 1.5, "top-percentile size", fontsize=FSS, color=S.INK2, va="center")
     axl.scatter([24], [1.5], s=11, facecolor="white", edgecolor=DARK, lw=0.7)
-    axl.text(25.6, 1.5, "frozen full-depth set size", fontsize=FSS, color=S.INK2, va="center")
+    axl.text(25.6, 1.5, "full-depth set size", fontsize=FSS, color=S.INK2, va="center")
 
     # (h,i) WOT serum real-time kernel toward day-18 iPSC
     t1 = pd.read_csv(C16 / "t1_wot_cells.csv.gz")
@@ -493,7 +493,7 @@ def main():
             axh.set_yticklabels([])
         ov = jsv["top66_vs_v2"]["overlap"]
         lab_txt = ", ".join(f"{v} {k.replace('IPS', 'iPSC')}" for k, v in labs.items())
-        fig.text((x0 + 0.5) / W, 1 - (ys2 + 50.3) / H, f"shared with gateway cells: {ov}", fontsize=FSS,
+        fig.text((x0 + 0.5) / W, 1 - (ys2 + 50.3) / H, f"shared w/ gateway: {ov}", fontsize=FSS,
                  color=S.INK2, va="top")
         src(letter, f"WOT serum real-time kernel {var}: top-66 entropy cells among MET and iPSC cells, labels",
             lab_txt, C16 / "t1_wot_summary.json", f"{var}.top66_labels")

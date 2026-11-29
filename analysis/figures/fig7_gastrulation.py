@@ -223,11 +223,11 @@ def main():
         ax.set_ylabel("Held-out pools", labelpad=1)
         nb, nbc = int((dirn == "bell").sum()), int((isc & (dirn == "bell")).sum())
         nv, nvc = int((dirn == "valley").sum()), int((isc & (dirn == "valley")).sum())
-        ax.set_title(f"{nbc} of {nb} bell genes confirmed", fontsize=S.FS_SMALL, color=S.INK, loc="left", pad=2)
+        ax.set_title(f"{nbc} of {nb} bell genes replicated", fontsize=S.FS_SMALL, color=S.INK, loc="left", pad=2)
         if key == "APS_DE":  # marker key (was in the footer)
             from matplotlib.lines import Line2D
             hd = [Line2D([], [], ls="", marker="o", ms=3.2, mfc=fc, mec=S.INK, mew=0.6) for fc in (S.INK, S.SURF)]
-            ax.legend(hd, ["confirmed", "not confirmed"], loc="upper left", fontsize=S.FS_SMALL, handletextpad=0.2,
+            ax.legend(hd, ["replicated", "not replicated"], loc="upper left", fontsize=S.FS_SMALL, handletextpad=0.2,
                       borderaxespad=0.3, labelspacing=0.3)
         if len(fr) <= 12:
             label_points(ax, [(gn, xd_d[i], yc[i]) for i, gn in enumerate(fr.index) if tested[i]], lim_lo, lim_hi)
@@ -254,7 +254,7 @@ def main():
         ax.set_ylim(lo2, hi2)
         ax.set_xlabel(f"vs {sa} (A), held-out", labelpad=1)
         ax.set_ylabel(f"vs {sb} (B), held-out", labelpad=1)
-        ax.set_title("Confirmed genes against each flank", fontsize=S.FS_SMALL, color=S.INK, loc="left", pad=2)
+        ax.set_title("Replicated genes against each flank", fontsize=S.FS_SMALL, color=S.INK, loc="left", pad=2)
         if len(cg) <= 12:
             label_points(ax, [(gn, xa[i], ya[i]) for i, gn in enumerate(cg)], lo2, hi2)
         for gi, gn in enumerate(cg):

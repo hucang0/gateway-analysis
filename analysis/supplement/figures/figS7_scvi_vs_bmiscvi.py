@@ -366,7 +366,7 @@ def panel_k(fig, y0):
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     xgrid(ax)
-    ax.set_xlabel("Bell genes confirmed in held-out embryo pools", labelpad=1)
+    ax.set_xlabel("Bell genes replicated in held-out embryo pools", labelpad=1)
     label(ax, "Gastrulation held-out replication", x=0.5, ha="center")
 
 

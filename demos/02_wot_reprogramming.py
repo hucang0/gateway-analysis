@@ -97,7 +97,7 @@ ap.add_argument("--threads", type=int, default=2)
 ap.add_argument("--seed", type=int, default=0, help="seed of interface-test permutations and the classifier folds")
 ap.add_argument("--stages", nargs="*", default=["gate1", "split", "gate2", "boundary", "fate", "classifier"])
 ap.add_argument("--frozen-latent", action="append", default=[], metavar="COND=PATH",
-                help="frozen full-depth latent (default: X_bmi_joint of data/frozen/wot_<cond>.npz)")
+                help="full-depth latent (default: X_bmi_joint of data/frozen/wot_<cond>.npz)")
 ap.add_argument("--train-latent", action="append", default=[], metavar="COND=PATH",
                 help="training-part latent (default: X_train of data/frozen/wot_<cond>.npz)")
 ap.add_argument("--retrain-split", action="store_true",

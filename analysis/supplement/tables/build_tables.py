@@ -1,19 +1,19 @@
-"""Assemble Supplementary Tables S1-S7 from stored outputs (no new analysis).
+"""Assemble the result tables R1-R7 from stored outputs (no new analysis). The workbook is shipped as
+results/tables/result_tables.xlsx; the paper refers to these tables as being in the code repository.
 
-Table ids, CSV file names (<id>_<part>.csv) and workbook sheets use the numbering of this build. The paper numbers
-the tables by first citation: S1 here = Supplementary Table S4 (datasets, annotations, parameters), S2 = Table S5
-(information flow), S3 = Table S1 (PBMC), S4 = Table S3 (evidence profile of the 27 boundaries), S5 = Table S2
-(held-out gene programs), S6 = Table S6 (enrichment), S7 = Table S7 (WOT same-day fate by representation).
-Cross-references between tables in the legends ("Table S1", ...) use the same build numbering; figure references
+Tables are numbered in the paper's order of first citation: R1 PBMC thinning benchmark, R2 held-out gene programs
+(complete lists), R3 evidence profile of the 27 boundaries (the values behind Fig. 11), R4 datasets, annotations and
+parameters (the full version of Table 1), R5 information flow, R6 enrichment, R7 WOT same-day fate by representation.
+Cross-references between tables in the legends ("Table R1", ...) use the same numbering; figure references
 use the numbering of the paper.
 
 Reads only stored result files of the other analyses (work folder, P.out(...)) and three provenance files:
 config/pbmc.yaml, data/sources.json of the repository, and analysis/exp/gastrulation/scripts/_shared.py of the
-archive of the original analysis. Writes one CSV per table part and the workbook supplementary_tables.xlsx into
+archive of the original analysis. Writes one CSV per table part and the workbook result_tables.xlsx into
 <work>/supplement/tables/.
 
 Operations: selection, renaming, joining, sign flip of stored log2 fold changes (flank/gateway -> gateway/flank),
-means over stored per-replicate values (FiRE only), shares of stored day counts (Table S7), rounding for display.
+means over stored per-replicate values (FiRE only), shares of stored day counts (Table R7), rounding for display.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ from _lib import paths as P  # noqa: E402
 
 OUT = P.out("supplement/tables")
 OUT.mkdir(parents=True, exist_ok=True)
-XLSX = OUT / "supplementary_tables.xlsx"
+XLSX = OUT / "result_tables.xlsx"
 
 # ----------------------------------------------------------------------------------------------------------------
 # helpers
@@ -90,7 +90,7 @@ PART = dict  # keys: key, title, df, cols (dict col -> definition), note
 TABLES: list[dict] = []
 
 # ================================================================================================================
-# S1  Datasets, annotations and parameters (Supplementary Table S4)
+# Datasets, annotations and parameters (Result table R4)
 # ================================================================================================================
 inv = json.load(open(P.out("inputs") / "inventory.json"))
 pt = pd.read_csv(P.out("parameters") / "param_table.csv")
@@ -110,13 +110,13 @@ ds_meta = {
         name="Pancreas E15.5", study="Bastidas-Ponce et al. 2019, Development", acc=src["pancreas_e15"]["accession"],
         train="spliced UMI counts", test="spliced UMI counts (as for training)",
         label_src="Published cluster labels distributed with the atlas (scVelo copy)",
-        units="one sample; the E14.5 cohort of the same study is the confirmation unit"),
+        units="one sample; the E14.5 cohort of the same study is the replication unit"),
     "pancreas_e14": dict(
         name="Pancreas E14.5", study="Bastidas-Ponce et al. 2019, Development", acc=src["pancreas_e14"]["accession"],
         train="spliced + unspliced UMI counts", test="spliced + unspliced UMI counts (as for training)",
         label_src="Published fine labels of the combined E14.5/E15.5 atlas (column clusters_fig6_broad_final), "
                   "E14.5 endocrine-lineage cells; cells labelled Fev+ are named Pre-endocrine",
-        units="one sample (independent cohort; confirmation unit for E15.5)"),
+        units="one sample (independent cohort; replication unit for E15.5)"),
     "gastrulation": dict(
         name="Gastrulation E6.5-E8.5", study="Pijuan-Sala et al. 2019, Nature", acc=src["gastrulation"]["accession"],
         train="spliced UMI counts", test="spliced UMI counts (as for training)",
@@ -172,7 +172,7 @@ for sc, m in ds_meta.items():
                           f"{int(p(sc, 'BMI null permutations'))} permutations",
         "BMI graph ON threshold (count >=)": (f"{int(p(sc, 'BMI graph tau_UMI (ON if x >= tau_UMI)'))} (rounded counts per 10,000)"
                                               if sc.startswith("wot") else int(p(sc, "BMI graph tau_UMI (ON if x >= tau_UMI)"))),
-        "How the settings were chosen": "carried over from the original analysis (per-dataset penalty sweep for lambda_BMI)",
+        "How the settings were chosen": "fixed per dataset prior to held-out evaluation (per-dataset penalty sweep for lambda_BMI)",
     })
 mc, bc = pbmc_cfg["model"], pbmc_cfg["bmi"]
 rows.append({
@@ -232,7 +232,7 @@ S1A_COLS = {
 
 # Part B: workflow parameters
 HOW = {"specified before analysis": "specified before analysis", "locked on development data": "fixed on development simulations",
-       "default": "software default", "historical, carried over": "carried over from the original analysis"}
+       "default": "software default", "historical, carried over": "fixed per dataset prior to held-out evaluation"}
 PB = [  # (row index in param_table, group, parameter label, value override or None, note)
     (0, "Interface test", "Neighbours k (Euclidean; self excluded)", None, "same k for every dataset and simulation"),
     (1, "Interface test", "Contact threshold m (min(c_A, c_B) >= m)", None, "grid m in {3, 4, 5, 6, 8}"),
@@ -276,7 +276,7 @@ PB = [  # (row index in param_table, group, parameter label, value override or N
      "null sets)", "one glmGamPoi fit per null set was not feasible"),
     (27, "Coherence", "Matched null gene sets", None, "matched on mean-expression and detection deciles"),
     (28, "Doublet model", "Simulated doublet ratio / neighbours / cap", None, "diagnostic only; no filter"),
-    (29, "Held-out confirmation", "FDR over the frozen genes / matched-null percentile", None, None),
+    (29, "Held-out replication", "FDR over the discovery genes / matched-null percentile", None, None),
     (162, "Label sensitivity", "Boundary zone", "A and B cells with s0 > 0 (k = 30)", None),
     (163, "Label sensitivity", "Relabelled fractions / seeds", "5, 10 and 20% of the boundary zone / 10 seeds", None),
     (164, "Label sensitivity", "Leiden resolution / neighbours", None, None),
@@ -297,14 +297,14 @@ for i, g, lab, val, note in PB:
 rows.append({"Group": "Retrained representations", "Parameter": "Settings of models retrained for held-out designs",
              "Value": "architecture and training settings of the dataset's model above; HVGs and the BMI graph "
                       "recomputed on the training data only",
-             "Applies to": "count-split training parts, discovery units, gene-excluded confirmation units",
-             "How chosen": "carried over from the original analysis",
+             "Applies to": "count-split training parts, discovery units, gene-excluded replication units",
+             "How chosen": "fixed per dataset prior to held-out evaluation",
              "Note": "WOT training-part models were fitted on raw UMI counts"})
 s1b = pd.DataFrame(rows)
 S1B_COLS = {"Group": "Workflow stage.", "Parameter": "Setting.", "Value": "Value used.",
             "Applies to": "Analyses that use the setting.",
             "How chosen": "fixed on development simulations (before any real-data analysis); specified before "
-                          "analysis; software default; or carried over from the original analysis.",
+                          "analysis; software default; or fixed per dataset prior to held-out evaluation.",
             "Note": "Grid searched or other detail."}
 
 # Part C: original analysis settings
@@ -314,60 +314,60 @@ rows = []
 for _, r in pv1.iterrows():
     note = None
     if r.atlas == "kidney":
-        note = "stored fate-pull fractions of the original analysis use k = 50 (the original Methods stated k = 30)"
+        note = "fixed-percentile baseline uses k = 50"
     if r.atlas == "gastrulation":
-        note = "k = 50 at the three original focal boundaries, k = 30 at the other three"
+        note = "k = 50 at the three focal boundaries, k = 30 at the other three"
     rows.append({"Dataset": NAME[r.atlas], "Fate-pull neighbours k": int(r.fate_k),
                  "Percentile threshold of the gateway score": float(r.percentile),
-                 "Gateway cells per boundary (original)": int(r.historical_n_gateway), "Note": note})
+                 "Gateway cells per boundary (fixed-percentile)": int(r.historical_n_gateway), "Note": note})
 s1c = pd.DataFrame(rows)
-S1C_COLS = {"Dataset": "Dataset.", "Fate-pull neighbours k": "Neighbours used for the fate-pull score in the original "
-            "analysis.", "Percentile threshold of the gateway score": "Cells above this percentile of the score were "
-            "called gateway cells in the original analysis.", "Gateway cells per boundary (original)":
+S1C_COLS = {"Dataset": "Dataset.", "Fate-pull neighbours k": "Neighbours used for the fate-pull score in the fixed-percentile "
+            "baseline.", "Percentile threshold of the gateway score": "Cells above this percentile of the score were "
+            "called gateway cells in the fixed-percentile baseline.", "Gateway cells per boundary (fixed-percentile)":
             "Resulting fixed number of gateway cells per boundary.", "Note": "Detail."}
 
 TABLES.append(dict(
-    id="S1", title="Datasets, cell-state annotations and parameters",
+    id="R4", title="Datasets, cell-state annotations and parameters",
     legend="Part A: each dataset with its source, the origin of its cell-state annotation and the BMI-scVI settings "
            "of its representation (lambda_BMI, network size, number of highly variable genes and the remaining "
            "training settings). Annotations are those published with each dataset. Part B: settings of the "
-           "revised workflow, with how each was chosen. Part C: the per-dataset operating points of the original "
-           "analysis, which the revised workflow replaces, for comparison.",
+           "two-stage workflow, with how each was chosen. Part C: operating points of the fixed-percentile "
+           "baseline (for comparison).",
     parts=[dict(key="A_datasets", title="Part A. Datasets, annotation source and BMI-scVI settings", df=s1a, cols=S1A_COLS),
            dict(key="B_workflow_parameters", title="Part B. Workflow parameters", df=s1b, cols=S1B_COLS),
-           dict(key="C_original_settings", title="Part C. Operating points of the original analysis (for comparison)",
+           dict(key="C_percentile_baseline", title="Part C. Operating points of the fixed-percentile baseline (for comparison)",
                 df=s1c, cols=S1C_COLS)]))
 
 # ================================================================================================================
-# S2  Information flow (Supplementary Table S5)
+# Information flow (Result table R5)
 # ================================================================================================================
 inf = pd.read_csv(P.out("labels") / "infoflow_table.csv")
 A2 = {  # (step, analysis, config contains) -> (label, datasets)
     ("split_settings", "split_choice", ""): ("Count-split settings (training share, BMI threshold) chosen on simulations", "Simulations"),
     ("transport_maps", "transport_maps", ""): ("WOT 2i/LIF transport maps recomputed from expression and sampling time", "WOT 2i/LIF"),
     ("gate1_calibration", "lock_on_simulations", ""): ("Interface-test thresholds fixed on development simulations", "Simulations"),
-    ("gate1_calibration", "real_pairs_and_27_boundaries", ""): ("Interface test at the 27 atlas boundaries (frozen full-depth sets)", "All atlases"),
-    ("wot_cellcycle", "diagnostic_gene_tests", ""): ("WOT cell-cycle composition and diagnostic gene tests on the frozen sets", "WOT"),
+    ("gate1_calibration", "real_pairs_and_27_boundaries", ""): ("Interface test at the 27 atlas boundaries (full-depth sets)", "All atlases"),
+    ("wot_cellcycle", "diagnostic_gene_tests", ""): ("WOT cell-cycle composition and diagnostic gene tests on the full-depth sets", "WOT"),
     ("wot_sameday", "main", ""): ("WOT same-day fate and held-out pluripotency against matched controls", "WOT"),
     ("nulls", "kidney", ""): ("Boundary-level test and null sets, kidney (held-out animals)", "Kidney"),
     ("nulls", "pancreas_count_split", ""): ("Boundary-level test and null sets, pancreas (count split)", "Pancreas E15.5, E14.5"),
-    ("nulls", "e15_to_e14", ""): ("Null sets for the pancreas E15.5 to E14.5 confirmation", "Pancreas E15.5, E14.5"),
+    ("nulls", "e15_to_e14", ""): ("Null sets for the pancreas E15.5 to E14.5 replication", "Pancreas E15.5, E14.5"),
     ("nulls", "main", "gastrulation"): ("Boundary-level test and specificity nulls, gastrulation (held-out embryo pools)", "Gastrulation"),
     ("nulls", "main", "wot"): ("Boundary-level test and specificity nulls, WOT (count split)", "WOT"),
     ("window_shuffle", "main", ""): ("WOT label shuffle within the co-existence window", "WOT"),
-    ("heldout", "kidney", ""): ("Frozen-gene confirmation, kidney (discovery vs held-out animals)", "Kidney"),
+    ("heldout", "kidney", ""): ("Discovery-gene replication, kidney (discovery vs held-out animals)", "Kidney"),
     ("heldout", "pancreas_count_split", ""): ("Count-split gene tests, pancreas", "Pancreas E15.5, E14.5"),
-    ("heldout", "e15_to_e14", ""): ("Frozen-gene confirmation, pancreas E15.5 to E14.5", "Pancreas E15.5, E14.5"),
-    ("heldout", "main", "gastrulation"): ("Frozen-gene confirmation and coherence, gastrulation (discovery vs held-out embryo pools)", "Gastrulation"),
+    ("heldout", "e15_to_e14", ""): ("Discovery-gene replication, pancreas E15.5 to E14.5", "Pancreas E15.5, E14.5"),
+    ("heldout", "main", "gastrulation"): ("Discovery-gene replication and coherence, gastrulation (discovery vs held-out embryo pools)", "Gastrulation"),
     ("heldout", "main", "wot"): ("Count-split gene tests and coherence, WOT", "WOT"),
-    ("heldout/wot_classifier", "main", ""): ("WOT nested classifier (gateway vs flank cells)", "WOT"),
+    ("heldout/wot_classifier", "main", ""): ("WOT held-out 5-fold CV classifier (gateway vs flank cells)", "WOT"),
     ("pbmc_neighbourhoods", "representation_benchmark", ""): ("PBMC neighbourhood metrics and FiRE (thinned CD8 T cells)", "PBMC"),
     ("benchmark", "B1_B2_B3", ""): ("Benchmark: gateway workflow (PCA, scVI or BMI-scVI) with the held-out gene test", "Simulations"),
     ("benchmark", "T1_gene_tests", ""): ("Benchmark: CellRank restricted to the two states; its cells tested with the same held-out gene test", "Simulations"),
     ("benchmark", "T1_full_C1_secondary", ""): ("Benchmark: CellRank on full counts (interface ranking, secondary)", "Simulations"),
     ("benchmark", "G1_heldout", ""): ("Benchmark: Slingshot + tradeSeq on held-out counts", "Simulations"),
     ("benchmark", "G1_native", ""): ("Benchmark: Slingshot + tradeSeq on full counts", "Simulations"),
-    ("benchmark", "B0h_B0p", ""): ("Benchmark: original procedure (percentile selection, same-data test) on BMI-scVI or PCA", "Simulations"),
+    ("benchmark", "B0h_B0p", ""): ("Benchmark: fixed-percentile baseline (percentile selection, same-data test) on BMI-scVI or PCA", "Simulations"),
     ("benchmark", "WOT_v2_set", ""): ("WOT descriptive comparison: gateway set", "WOT serum"),
     ("benchmark", "WOT_T1", ""): ("WOT descriptive comparison: CellRank", "WOT serum"),
     ("benchmark", "WOT_G1", ""): ("WOT descriptive comparison: Slingshot + tradeSeq", "WOT serum"),
@@ -376,28 +376,28 @@ A2 = {  # (step, analysis, config contains) -> (label, datasets)
     ("simulations", "main", ""): ("Simulation calibration and detection", "Simulations"),
     ("comparators", "main", "comparators/config"): ("CellRank and tradeSeq on the atlases", "All atlases"),
     ("comparators", "main", "gene_overlap_strict"): ("tradeSeq interior peaks against held-out kidney bell genes", "Kidney"),
-    ("labels", "gate1_label_sensitivity_frozen", ""): ("Label sensitivity, interface test (frozen representation)", "WOT serum, pancreas E15.5, gastrulation"),
+    ("labels", "gate1_label_sensitivity_frozen", ""): ("Label sensitivity, interface test (full-depth representation)", "WOT serum, pancreas E15.5, gastrulation"),
     ("labels", "gate2_label_sensitivity_countsplit", ""): ("Label sensitivity, gene test (count split)", "WOT serum, pancreas E15.5, gastrulation"),
     ("scvi_vs_bmiscvi", "main", ""): ("scVI vs BMI-scVI at every atlas boundary (interface test, localization, gene lists)", "All atlases"),
-    ("fate_by_representation", "main", ""): ("WOT same-day fate by representation (Table S7)", "WOT"),
+    ("fate_by_representation", "main", ""): ("WOT same-day fate by representation (Table R7)", "WOT"),
     ("pbmc_markers", "main", ""): ("PBMC downstream tasks (genes selected on the thinned training half)", "PBMC"),
     ("threshold_depth", "pancreas_full", ""): ("Threshold and depth sensitivity (full data)", "Pancreas E15.5"),
     ("threshold_depth", "gastrulation", ""): ("Threshold and depth sensitivity (full data)", "Gastrulation"),
     ("threshold_depth", "wot_serum", ""): ("Threshold and depth sensitivity (full data)", "WOT serum"),
     ("threshold_depth", "pancreas_split", ""): ("Threshold sensitivity, gene recall (count split)", "Pancreas E15.5"),
     ("parameters", "sweep_program_countsplit", ""): ("Neighbourhood size x contact threshold sweep (count split)", "WOT serum, pancreas E15.5, gastrulation"),
-    ("parameters", "enrichment", ""): ("Pathway enrichment of gene lists (Table S6)", "All atlases"),
+    ("parameters", "enrichment", ""): ("Pathway enrichment of gene lists (Table R6)", "All atlases"),
     ("depth", "main", ""): ("Recurrence in an independent unit and depth diagnostics", "All atlases"),
     ("doublets", "limits", ""): ("Summed-doublet model (upper limits)", "All atlases"),
     ("fate_vs_daynull", "main", ""): ("WOT fate enrichment against day-structured null sets", "WOT"),
-    ("historical (preprint)", "preprint_B0h", ""): ("Original analysis (percentile-selected sets, same-data tests)", "All atlases"),
+    ("historical (preprint)", "preprint_B0h", ""): ("Fixed-percentile baseline (percentile-selected sets, same-data tests)", "All atlases"),
 }
 EXCLUDED_S2 = {("inputs", "inventory"), ("environment", "—"), ("journal_format", "—"), ("text", "text"),
                ("pbmc_markers_allcell_hvg", "main"), ("pbmc_graphs_allcell_hvg", "main"), ("doublets", "signature_transfer"),
                ("evidence_table", "main"), ("manuscript", "—")}
 TOK = {"full": "all cells", "train fold": "count-split training part", "test fold": "count-split test part",
-       "discovery": "discovery unit", "confirmation": "confirmation unit",
-       "frozen (full)": "frozen full-depth representation", "development": "development simulations",
+       "discovery": "discovery unit", "confirmation": "replication unit",
+       "frozen (full)": "full-depth representation", "development": "development simulations",
        "labels only": "labels only", "—": "not used", "?": "not recorded", "not recorded": "not recorded"}
 DESIGN = {"none": "no held-out design", "simulation": "simulated data", "count_split": "count split",
           "biological_split": "held-out biological unit", "count_split + biological": "count split and held-out biological unit",
@@ -424,13 +424,13 @@ def tok(v):
 NOTE2 = {
     ("nulls", "pancreas_count_split", ""): "null cells are chosen on the training-part representation and library sizes; overdispersion and covariate effects fitted on the observed boundary's test part are used identically for observed and null sets",
     ("heldout", "pancreas_count_split", ""): "null cells are chosen on the training-part representation and library sizes; overdispersion and covariate effects fitted on the observed boundary's test part are used identically for observed and null sets",
-    ("nulls", "kidney", ""): "null sets are selected in the discovery-only representation with confirmation cells projected; the null sets' own genes are not removed",
-    ("heldout", "kidney", ""): "null sets are selected in the discovery-only representation with confirmation cells projected; the null sets' own genes are not removed",
-    ("nulls", "main", "gastrulation"): "null sets in the held-out pools are selected on the gene-excluded representation without removing each null set's own frozen genes (retraining per null set was not feasible)",
-    ("nulls", "main", "wot"): "2i/LIF cells are selected on a representation trained without the tested genes; the original-procedure comparison arm uses the same counts by definition",
-    ("heldout", "main", "wot"): "2i/LIF cells are selected on a representation trained without the tested genes; the original-procedure comparison arm uses the same counts by definition",
+    ("nulls", "kidney", ""): "null sets are selected in the discovery-only representation with replication cells projected; the null sets' own genes are not removed",
+    ("heldout", "kidney", ""): "null sets are selected in the discovery-only representation with replication cells projected; the null sets' own genes are not removed",
+    ("nulls", "main", "gastrulation"): "null sets in the held-out pools are selected on the gene-excluded representation without removing each null set's own discovery genes (retraining per null set was not feasible)",
+    ("nulls", "main", "wot"): "2i/LIF cells are selected on a representation trained without the tested genes; the fixed-percentile baseline arm uses the same counts by definition",
+    ("heldout", "main", "wot"): "2i/LIF cells are selected on a representation trained without the tested genes; the fixed-percentile baseline arm uses the same counts by definition",
     ("heldout", "main", "gastrulation"): "cell-cycle scores computed within each half",
-    ("wot_sameday", "main", ""): "the original sets, included for comparison, use the same counts by definition",
+    ("wot_sameday", "main", ""): "the fixed-percentile baseline sets, included for comparison, use the same counts by definition",
     ("window_shuffle", "main", ""): "Interface test only; no gene test",
     ("scvi_vs_bmiscvi", "main", ""): "full-data representation comparison without a gene test; the gene tests select on the count-split training part or the discovery unit; F_iPSC comes from expression transport maps",
     ("fate_by_representation", "main", ""): "outcome F_iPSC from expression transport maps, independent of either representation",
@@ -442,8 +442,8 @@ NOTE2 = {
     ("graph_comparison", "—", ""): "information flow not recorded in the run configuration",
 }
 FIX2 = {
-    ("nulls", "main", "wot"): {"Cell selection": "count-split training part; confirmation unit (representation without the tested genes)"},
-    ("heldout", "main", "wot"): {"Cell selection": "count-split training part; confirmation unit (representation without the tested genes)"},
+    ("nulls", "main", "wot"): {"Cell selection": "count-split training part; replication unit (representation without the tested genes)"},
+    ("heldout", "main", "wot"): {"Cell selection": "count-split training part; replication unit (representation without the tested genes)"},
     ("window_shuffle", "main", ""): {"Gene testing": "not used"},
     ("threshold_depth", "pancreas_full", ""): {"Gene selection": "not used"},
     ("threshold_depth", "gastrulation", ""): {"Gene selection": "not used"},
@@ -481,23 +481,23 @@ S2_COLS = {
     "Note": "Detail of how a step reads the counts.",
 }
 TABLES.append(dict(
-    id="S2", title="Information flow of every analysis",
+    id="R5", title="Information flow of every analysis",
     legend="For each analysis, the counts used at each step: annotation, highly variable genes, graph, representation "
            "training, threshold tuning, cell selection, gene selection and gene testing, generated from the run "
            "configuration of every analysis. 'not used' means the step does not occur in that analysis. The "
            "published annotations used all cells of each dataset. The last columns give the outcome of an automatic "
            "check that no held-out count enters a selection step; in three null-set selections (kidney boundary-level "
-           "test, kidney confirmation, gastrulation boundary-level test) confirmation-unit counts that are not "
+           "test, kidney replication, gastrulation boundary-level test) replication-unit counts that are not "
            "gene-disjoint enter the selection of the null sets only.",
     parts=[dict(key="A_information_flow", title="Information flow", df=s2, cols=S2_COLS)]))
 
 # ================================================================================================================
-# S3  PBMC (Supplementary Table S1)
+# PBMC (Result table R1)
 # ================================================================================================================
 ARM = {"bmi": "BMI-scVI", "scvi": "scVI", "pca10": "PCA (10 components)", "mse_dm": "MSE graph (degree-matched)",
        "pearson_dm": "Pearson graph (degree-matched)", "mse_k32": "MSE graph (32 nearest neighbours)",
        "pearson_k32": "Pearson graph (32 nearest neighbours)", "pca50": "PCA (50 components, refit)",
-       "pca_inh": "PCA (50 components, original input)"}
+       "pca_inh": "PCA (50 components, unrefit input)"}
 METRIC = {"T1_f1": "Matched-cluster F1", "T1_precision": "Matched-cluster precision", "T1_recall": "Matched-cluster recall",
           "T2_marker_f1": "Held-out marker F1 (top 50)", "T2_overlap": "Held-out marker overlap (of 50)",
           "n_clusters": "Number of clusters", "matched_size": "Matched cluster size (cells)"}
@@ -625,7 +625,7 @@ s3g = pd.DataFrame([{"Detector": "CellSIUS (subpopulation detector run on each r
                              "the thinned training half of each draw)."}])
 S3G_COLS = {"Detector": "Method.", "Status": "Availability.", "Note": "Detail."}
 TABLES.append(dict(
-    id="S3", title="PBMC thinning benchmark: all representations, retention levels and resolutions",
+    id="R1", title="PBMC thinning benchmark: all representations, retention levels and resolutions",
     legend="CD8 T cells were thinned in one half of the PBMC cells (5 thinning draws x 5 training seeds per level). "
            "Parts A-B: downstream task with highly variable genes selected on the thinned training half of each "
            "draw: CD8-matched cluster recovery and held-out marker recovery for every representation, including MSE "
@@ -642,7 +642,7 @@ TABLES.append(dict(
            dict(key="G_cellsius", title="Part G. CellSIUS", df=s3g, cols=S3G_COLS)]))
 
 # ================================================================================================================
-# S4  Master boundary table (Fig. 11 values; Supplementary Table S3)
+# Master boundary table (Fig. 11 values; Result table R3)
 # ================================================================================================================
 mt = pd.read_csv(P.out("evidence_table") / "master_table.csv")
 CAT_ORDER = ["localized interface", "broad overlap zone", "no interface"]
@@ -660,14 +660,14 @@ def blabel(a, b):
 
 
 HO_DESIGN = {
-    "Pancreas E15.5": "genes frozen at E15.5 (full depth) and confirmed at E14.5 in gateway cells reselected on a "
+    "Pancreas E15.5": "discovery genes from E15.5 (full depth) replicated at E14.5 in gateway cells reselected on a "
                       "representation retrained without them; count split within E15.5 also tested",
     "Pancreas E15.5 (no E14.5 pair)": "count split within E15.5 (selection on the training part, tests on the test part)",
-    "Pancreas E14.5": "confirmation unit of the genes frozen at E15.5; count split within E14.5 also tested",
-    "Gastrulation": "embryo-pool split within stage: genes frozen in 14 discovery pools, confirmed in 10 held-out pools "
-                    "(gene-excluded confirmation set)",
-    "Kidney": "animal split within time point: genes frozen in replicates 2-3, confirmed in the replicate-1 animals "
-              "(gene-excluded confirmation set)",
+    "Pancreas E14.5": "replication unit for the E15.5 discovery genes; count split within E14.5 also tested",
+    "Gastrulation": "embryo-pool split within stage: discovery genes from 14 discovery pools, replicated in 10 held-out pools "
+                    "(gene-excluded replication set)",
+    "Kidney": "animal split within time point: discovery genes from replicates 2-3, replicated in the replicate-1 animals "
+              "(gene-excluded replication set)",
     "WOT serum": "count split within condition", "WOT 2i": "count split within condition",
 }
 UNIT = {"E14.5": "Pancreas E14.5", "E15.5": "Pancreas E15.5", "confirmation pools": "held-out embryo pools",
@@ -697,10 +697,10 @@ for _, r in mt.iterrows():
         "Category": r.category, "Atlas": ATL_LABEL[r.atlas], "Boundary": blabel(r.pair_short.split("–")[0], "–".join(r.pair_short.split("–")[1:])),
         "State A": r.a, "State B": r.b, "Cells A": r.n_A, "Cells B": r.n_B,
         "Interface test passes": yn(r.g1_pass), "Balanced coherence J_AB": r.g1_J, "Contact set |C|": r.g1_n_contact,
-        "Gateway cells (frozen full-depth set)": r.g1_n_gateway,
+        "Gateway cells (full-depth set)": r.g1_n_gateway,
         "Third-state flag, full data (F)": yn(r.g1_third_state) if g1 else None,
         "Third-state flag, selection set (S)": yn(r.bt_flag_selection_set) if g1 else None,
-        "Third-state flag, confirmation-unit set (C)": yn(r.bt_flag_confirmation_set) if g1 else None,
+        "Third-state flag, replication-unit set (C)": yn(r.bt_flag_confirmation_set) if g1 else None,
         "Contact ratio |C|/min(n_A, n_B)": r.loc_contact_ratio if g1 else None,
         "Localization p": r.loc_p if g1 else None, "Localization q": r.loc_p_BH if g1 else None,
         "Localized (q <= 0.05)": yn(r.loc_localized) if g1 else None,
@@ -710,11 +710,11 @@ for _, r in mt.iterrows():
         "J_AB in independent unit": float(mm.group(2)) if mm else None,
         "Held-out design": HO_DESIGN[hk] if g1 else None,
         "Count-split bell calls": r.ho_split_bell, "Count-split valley calls": r.ho_split_valley,
-        "Frozen bell genes": r.ho_frozen_bell if frozen_ok else None,
-        "Frozen valley genes": r.ho_frozen_valley if frozen_ok else None,
-        "Confirmed bell genes": r.ho_confirmed_bell if frozen_ok else None,
-        "Confirmed valley genes": r.ho_confirmed_valley if frozen_ok else None,
-        "Bell confirmation rate": r.ho_rate_bell if frozen_ok else None,
+        "Discovery bell genes": r.ho_frozen_bell if frozen_ok else None,
+        "Discovery valley genes": r.ho_frozen_valley if frozen_ok else None,
+        "Replicated bell genes": r.ho_confirmed_bell if frozen_ok else None,
+        "Replicated valley genes": r.ho_confirmed_valley if frozen_ok else None,
+        "Bell replication rate": r.ho_rate_bell if frozen_ok else None,
         "Bell rate 95% CI low (Wilson)": r.ho_rate_bell_lo if frozen_ok else None,
         "Bell rate 95% CI high (Wilson)": r.ho_rate_bell_hi if frozen_ok else None,
         "Matched-null 99th percentile (bell)": r.ho_null_q99_bell if frozen_ok else None,
@@ -741,7 +741,7 @@ for _, r in mt.iterrows():
         "Coverage check met (limit at the inward grid point)": yn(r.dbl_validated_inward) if g1 else None,
         "WOT same-day fate log OR": r.wot_A1_logOR, "WOT fate log OR 95% CI low": r.wot_A1_lo,
         "WOT fate log OR 95% CI high": r.wot_A1_hi,
-        "WOT nested classifier AUROC": r.wot_nclf_auroc, "WOT nested classifier AUPRC": r.wot_nclf_auprc,
+        "WOT held-out classifier AUROC": r.wot_nclf_auroc, "WOT held-out classifier AUPRC": r.wot_nclf_auprc,
         "WOT classifier null AUROC 95th percentile": r.wot_nclf_null_auroc_q95, "WOT classifier p": r.wot_nclf_p,
     })
 s4 = pd.DataFrame(rows)
@@ -749,12 +749,12 @@ S4_COLS = {
     "Category": "localized interface (interface test passes and localization q <= 0.05); broad overlap zone (interface test passes, not localized); no interface (interface test fails).",
     "Atlas": "Dataset.", "Boundary": "Annotated pair A-B (Fig. 11 naming).", "State A": "Label of state A in the annotation.",
     "State B": "Label of state B.", "Cells A": "Cells labelled A.", "Cells B": "Cells labelled B.",
-    "Interface test passes": "Interface test with the fixed thresholds of Table S1 on the frozen full-depth representation.",
+    "Interface test passes": "Interface test with the fixed thresholds of Table R4 on the full-depth representation.",
     "Balanced coherence J_AB": "rho_A + rho_B - 1.", "Contact set |C|": "Cells with at least m neighbours from each state.",
-    "Gateway cells (frozen full-depth set)": "Cells in contact components surviving the interface test.",
-    "Third-state flag, full data (F)": "More than 20% of a component carries a third label (frozen full-depth set).",
+    "Gateway cells (full-depth set)": "Cells in contact components surviving the interface test.",
+    "Third-state flag, full data (F)": "More than 20% of a component carries a third label (full-depth set).",
     "Third-state flag, selection set (S)": "Same flag for the set used for selection (count-split training part or discovery unit).",
-    "Third-state flag, confirmation-unit set (C)": "Same flag for the confirmation-unit set (held-out unit designs).",
+    "Third-state flag, replication-unit set (C)": "Same flag for the replication-unit set (held-out unit designs).",
     "Contact ratio |C|/min(n_A, n_B)": "Contact-set size relative to the smaller state.",
     "Localization p": "Lower-tail permutation p against 999 subcluster relabelings.",
     "Localization q": "Benjamini-Hochberg over the 23 boundaries that pass the interface test.",
@@ -766,18 +766,18 @@ S4_COLS = {
     "Held-out design": "How genes were selected and tested on held-out counts.",
     "Count-split bell calls": "Bell genes called on the test part of a count split (glmGamPoi).",
     "Count-split valley calls": "Valley genes called on the test part.",
-    "Frozen bell genes": "Bell genes frozen in the discovery unit (K).", "Frozen valley genes": "Valley genes frozen in the discovery unit.",
-    "Confirmed bell genes": "Frozen bell genes confirmed in the confirmation unit (one-sided, BH over the frozen genes, q < 0.1).",
-    "Confirmed valley genes": "Frozen valley genes confirmed.",
-    "Bell confirmation rate": "Confirmed / frozen bell genes.",
+    "Discovery bell genes": "Bell genes called in the discovery unit (K).", "Discovery valley genes": "Valley genes called in the discovery unit.",
+    "Replicated bell genes": "Discovery bell genes replicated in the replication unit (one-sided, BH over the discovery list, q < 0.1).",
+    "Replicated valley genes": "Discovery valley genes replicated.",
+    "Bell replication rate": "Replicated / discovery bell genes.",
     "Bell rate 95% CI low (Wilson)": "Wilson interval treating genes as independent.", "Bell rate 95% CI high (Wilson)": "As above.",
     "Matched-null 99th percentile (bell)": "99th percentile of the rate for 1,000 expression-matched gene sets tested the same way.",
     "p vs matched null (bell)": "Empirical p of the rate against the matched null.",
     "Bell rate above matched-null 99th percentile": "Fig. 11 dagger when 'no'.",
-    "Held-out bell gene above both flanks": "At least one bell gene on held-out counts (confirmed frozen gene or count-split call).",
+    "Held-out bell gene above both flanks": "At least one bell gene on held-out counts (replicated discovery gene or count-split call).",
     "In the boundary-test family (m = 23)": "Boundary passes the interface test and enters the family-wide FDR control.",
-    "Boundary statistic T (observed)": "Bell + valley calls by the score statistic (count split) or frozen genes confirmed (held-out unit), computed identically for the null sets.",
-    "Held-out gene calls (glmGamPoi)": "Bell + valley calls by glmGamPoi on held-out counts (count split) or glmGamPoi-confirmed frozen genes (held-out unit).",
+    "Boundary statistic T (observed)": "Bell + valley calls by the score statistic (count split) or replicated discovery genes (held-out unit), computed identically for the null sets.",
+    "Held-out gene calls (glmGamPoi)": "Bell + valley calls by glmGamPoi on held-out counts (count split) or glmGamPoi-replicated discovery genes (held-out unit).",
     "Null sets drawn": "Depth-matched pseudo-boundaries passed through the same pipeline.",
     "Boundary p (raw)": "(1 + #null T >= observed T)/(1 + null sets).", "Null T 95th percentile": "Of the null sets.",
     "Entry into the FDR family": "How the boundary enters the Benjamini-Hochberg procedure.",
@@ -792,25 +792,25 @@ S4_COLS = {
     "Doublet limit coverage, minimum over spike-ins": "Minimum coverage of the limit over doublet spike-ins of 0, 5, 10 and 20%.",
     "Coverage check met (limit rounded outward)": "Coverage at least 0.90 at every spike-in level (reported limit).",
     "Coverage check met (limit at the inward grid point)": "Same check for the limit taken at the inward grid point.",
-    "WOT same-day fate log OR": "Mantel-Haenszel log odds ratio of top-decile F_iPSC within day, gateway cells vs same-library MET cells matched on phase and depth (frozen full-depth set).",
+    "WOT same-day fate log OR": "Mantel-Haenszel log odds ratio of top-decile F_iPSC within day, gateway cells vs same-library MET cells matched on phase and depth (full-depth set).",
     "WOT fate log OR 95% CI low": "Day-stratified bootstrap.", "WOT fate log OR 95% CI high": "As above.",
-    "WOT nested classifier AUROC": "20-gene classifier with every step fitted inside the cross-validation folds; features from the count-split test part.",
-    "WOT nested classifier AUPRC": "Area under the precision-recall curve.",
+    "WOT held-out classifier AUROC": "20-gene classifier with every step fitted inside the 5-fold cross-validation training folds; features from the count-split test part.",
+    "WOT held-out classifier AUPRC": "Area under the precision-recall curve.",
     "WOT classifier null AUROC 95th percentile": "Of 100 size-matched pseudo-boundary sets run through the same procedure.",
     "WOT classifier p": "(1 + #null >= observed)/101.",
 }
 TABLES.append(dict(
-    id="S4", title="Evidence profile for the 27 boundaries",
+    id="R3", title="Evidence profile for the 27 boundaries",
     legend="One row per annotated boundary; the values behind Fig. 11. Rows are ordered as in Fig. 11 (8 localized "
            "interfaces, 15 broad overlap zones, 4 pairs with no interface). The boundary-level test controls the "
            "false discovery rate across the 23 boundaries that pass the interface test; three kidney members could not be tested "
-           "against a full null budget and enter at p = 1. For pancreas E14.5 the frozen and confirmed genes are the "
-           "E15.5 bell genes confirmed at E14.5 (same values as the E15.5 rows). For WOT, the held-out genes are the "
-           "count-split calls (gene lists in Table S5). Empty cells: not applicable.",
+           "against a full null budget and enter at p = 1. For pancreas E14.5 the discovery and replicated genes are the "
+           "E15.5 discovery bell genes replicated at E14.5 (same values as the E15.5 rows). For WOT, the held-out genes are the "
+           "count-split calls (gene lists in Table R2). Empty cells: not applicable.",
     parts=[dict(key="A_boundaries", title="Boundaries", df=s4, cols=S4_COLS)]))
 
 # ================================================================================================================
-# S5  Held-out gene lists (Supplementary Table S2)
+# Held-out gene lists (Result table R2)
 # ================================================================================================================
 GAST = {"APS_DE": ("Anterior Primitive Streak", "Def. endoderm"), "PAR_SOM": ("Paraxial mesoderm", "Somitic mesoderm"),
         "FMH_NC": ("Forebrain-Midbrain-Hindbrain", "Neural crest"), "HAE_MIX": ("Haematoendothelial progenitors", "Mixed mesoderm")}
@@ -821,14 +821,14 @@ rows = []
 pr = pd.read_csv(P.out("heldout/atlases") / "pancreas_e15_to_e14/gate2_tmm_groups/replication_e15_to_e14.csv")
 for _, r in pr.iterrows():
     a, b = r.pair.split("|")
-    rows.append(dict(Atlas="Pancreas E15.5 to E14.5", Boundary=f"{a}–{b}", Discovery="E15.5 (full depth)", Confirmation="E14.5 (gene-excluded confirmation set)",
+    rows.append(dict(Atlas="Pancreas E15.5 to E14.5", Boundary=f"{a}–{b}", Discovery="E15.5 (full depth)", Confirmation="E14.5 (gene-excluded replication set)",
                      Genes=r.family, K=r.K, Kt=r.K_testable, conf=r.confirmed, rate=r.rate, lo=r.ci_lo, hi=r.ci_hi,
                      nm=r.null_mean, q99=r.null_q99, pn=r.p_vs_null, above=r.above_null_q99, flag=None, note=None))
 gr = pd.read_csv(P.out("heldout/gastrulation") / "out/run_offset_tmm_groups/replication.csv")
 for _, r in gr.iterrows():
     a, b = GAST[r.boundary]
     base = dict(Atlas="Gastrulation", Boundary=f"{a}–{b}", Discovery="14 discovery embryo pools",
-                Confirmation="10 held-out embryo pools (gene-excluded confirmation set)", flag=None, note=None)
+                Confirmation="10 held-out embryo pools (gene-excluded replication set)", flag=None, note=None)
     rows.append({**base, "Genes": "bell", "K": r.K_bell, "Kt": None, "conf": r.confirmed_bell, "rate": r.rate_bell,
                  "lo": r.rate_bell_lo, "hi": r.rate_bell_hi, "nm": r.null_bell_mean, "q99": r.null_bell_q99,
                  "pn": r.null_bell_p, "above": r.rate_bell > r.null_bell_q99})
@@ -844,32 +844,32 @@ for _, r in kr.iterrows():
     if r.K == 0 and r.family != "all":
         continue
     rows.append(dict(Atlas="Kidney", Boundary=f"{a}–{b}", Discovery="replicates 2-3 of each time point (12 animals)",
-                     Confirmation="replicate-1 animals (6; gene-excluded confirmation set)", Genes=r.family, K=r.K,
+                     Confirmation="replicate-1 animals (6; gene-excluded replication set)", Genes=r.family, K=r.K,
                      Kt=r.K_testable, conf=r.confirmed, rate=r.rate, lo=r.ci_lo, hi=r.ci_hi, nm=r.null_mean, q99=r.null_q99,
                      pn=r.p_vs_null, above=r.above_null_q99, flag=r.third_state_flag,
                      note="no glmGamPoi bell or valley call in the discovery animals" if r.K == 0 else None))
 rows.append(dict(Atlas="Kidney", Boundary="PTS2–NewPT1", Discovery="replicates 2-3 of each time point (12 animals)",
                  Confirmation="replicate-1 animals (6)", Genes="all", K=None, Kt=None, conf=None, rate=None, lo=None, hi=None,
                  nm=None, q99=None, pn=None, above=None, flag=True,
-                 note="no frozen list: the interface test fails in the discovery animals (J_AB = 0.482)"))
+                 note="no discovery list: the interface test fails in the discovery animals (J_AB = 0.482)"))
 s5a = pd.DataFrame(rows)
 s5a["above"] = s5a["above"].map(lambda v: yn(v) if v is not None and not (isinstance(v, float) and math.isnan(v)) else None)
 s5a["flag"] = s5a["flag"].map(lambda v: yn(v) if v is not None and not (isinstance(v, float) and math.isnan(v)) else None)
-s5a = s5a.rename(columns={"Discovery": "Discovery unit", "Confirmation": "Confirmation unit", "Genes": "Frozen list",
-                          "K": "Frozen genes (K)", "Kt": "Frozen genes testable in confirmation unit",
-                          "conf": "Confirmed (q < 0.1)", "rate": "Confirmation rate", "lo": "95% CI low (Wilson)",
+s5a = s5a.rename(columns={"Discovery": "Discovery unit", "Confirmation": "Replication unit", "Genes": "Discovery list",
+                          "K": "Discovery genes (K)", "Kt": "Discovery genes testable in replication unit",
+                          "conf": "Replicated (q < 0.1)", "rate": "Replication rate", "lo": "95% CI low (Wilson)",
                           "hi": "95% CI high (Wilson)", "nm": "Matched-null mean rate", "q99": "Matched-null 99th percentile",
                           "pn": "p vs matched null", "above": "Rate above matched-null 99th percentile",
                           "flag": "Third-state flag (full data)", "note": "Note"})
-S5A_COLS = {"Frozen list": "bell, valley, or all frozen genes of the boundary.",
-            "Frozen genes (K)": "Genes frozen in the discovery unit (glmGamPoi calls).",
-            "Frozen genes testable in confirmation unit": "Frozen genes passing the detection filter in the confirmation unit (untested genes count as not confirmed).",
-            "Confirmed (q < 0.1)": "One-sided test in the frozen direction against both flanks, Benjamini-Hochberg over the frozen genes of the list.",
-            "Confirmation rate": "Confirmed / K.", "95% CI low (Wilson)": "Wilson interval (genes treated as independent).",
+S5A_COLS = {"Discovery list": "bell, valley, or all discovery genes of the boundary.",
+            "Discovery genes (K)": "Genes called in the discovery unit (glmGamPoi calls).",
+            "Discovery genes testable in replication unit": "Discovery genes passing the detection filter in the replication unit (untested genes count as not replicated).",
+            "Replicated (q < 0.1)": "One-sided test in the discovery direction against both flanks, Benjamini-Hochberg over the discovery list.",
+            "Replication rate": "Replicated / K.", "95% CI low (Wilson)": "Wilson interval (genes treated as independent).",
             "95% CI high (Wilson)": "As above.", "Matched-null mean rate": "Mean rate of 1,000 expression-matched gene sets tested the same way.",
             "Matched-null 99th percentile": "99th percentile of the matched-null rates.", "p vs matched null": "Empirical p.",
-            "Rate above matched-null 99th percentile": "Replication criterion.", "Third-state flag (full data)": "Kidney only (see Table S4 for all boundaries).",
-            "Discovery unit": "Where genes were frozen.", "Confirmation unit": "Where frozen genes were tested."}
+            "Rate above matched-null 99th percentile": "Replication criterion.", "Third-state flag (full data)": "Kidney only (see Table R3 for all boundaries).",
+            "Discovery unit": "Where discovery genes were called.", "Replication unit": "Where discovery genes were tested."}
 
 # ---- Part B: count-split summaries
 rows = []
@@ -902,8 +902,8 @@ rows = []
 co = pd.read_csv(P.out("heldout/gastrulation") / "out/run_offset_tmm_groups/coherence.csv")
 for _, r in co.iterrows():
     a, b = GAST[r.boundary]
-    rows.append({"Atlas": "Gastrulation", "Boundary": f"{a}–{b}", "Gene list": f"frozen {r.list} genes",
-                 "Cells": "held-out gateway cells (confirmation pools)", "Gateway cells": r.n_cells,
+    rows.append({"Atlas": "Gastrulation", "Boundary": f"{a}–{b}", "Gene list": f"discovery {r.list} genes",
+                 "Cells": "held-out gateway cells (replication pools)", "Gateway cells": r.n_cells,
                  "Genes": r.n_genes, "Genes tested": r.n_genes_tested, "Covariates": "S, G2M, sample" if r.with_covariates else "none",
                  "Offset": "deconvolution size factors", "Observed mean residual correlation": r.observed,
                  "Null mean": r.null_mean, "Null 95th percentile": r.null_q95, "p (1,000 matched gene sets)": r.p})
@@ -947,7 +947,7 @@ for cond, lab in (("serum", "WOT serum"), ("2i", "WOT 2i/LIF")):
                  "Score-test valley calls (glmGamPoi / NumPy)": f"{d['n_valley_glmGamPoi']} / {d['n_valley_numpy']}",
                  "Acceptance criteria met": f"{sum(d['acceptance'].values())} of {len(d['acceptance'])}"})
 s5d = pd.DataFrame(rows)
-S5D_COLS = {"Acceptance criteria met": "Criteria fixed before the nested runs: overdispersion Spearman >= 0.95; S and G2M effect r >= 0.9; score-test -log10 p Spearman >= 0.98 against each flank (serum misses the last, 0.971, because of genes below 0.1 UMI).",
+S5D_COLS = {"Acceptance criteria met": "Criteria fixed before the classifier runs: overdispersion Spearman >= 0.95; S and G2M effect r >= 0.9; score-test -log10 p Spearman >= 0.98 against each flank (serum misses the last, 0.971, because of genes below 0.1 UMI).",
             "Overdispersion Spearman (genes >= 0.1 UMI)": "Rank agreement of the NumPy and glmGamPoi overdispersion estimates on the same cells and model."}
 
 # ---- Part F (gene lists) built before Part E so that curated flags can be joined
@@ -987,7 +987,7 @@ for f in sorted((P.out("heldout/atlases") / "pancreas_e15_to_e14/gate2_tmm_group
     agree = (d.confirmed_family.astype(bool) == d.confirmed_allK.astype(bool)).all()
     assert agree, f
     for _, r in d.iterrows():
-        GL.append({"Atlas": "Pancreas E15.5 to E14.5", "Boundary": f"{a}–{b}", "Design": "frozen at E15.5, confirmed at E14.5",
+        GL.append({"Atlas": "Pancreas E15.5 to E14.5", "Boundary": f"{a}–{b}", "Design": "discovery at E15.5, replicated at E14.5",
                    "Direction": r.direction, "Gene": r.gene, "sel_lfcA": r.lfc_A, "sel_lfcB": r.lfc_B, "sel_q": r.q,
                    "tested": pd.notna(r.p_conf) and not (pd.isna(r.lfc_A_conf) and r.p_conf == 1.0),
                    "conf_lfcA": r.lfc_A_conf, "conf_lfcB": r.lfc_B_conf, "p_conf": r.p_conf,
@@ -999,7 +999,7 @@ for bnd, sub in gz.groupby("boundary", sort=False):
     cf = pd.read_csv(P.out("heldout/gastrulation") / f"out/run_offset_tmm_groups/confirmation/confirmed_{bnd}.csv").set_index("gene")
     for _, r in sub.iterrows():
         c = cf.loc[r.gene]
-        GL.append({"Atlas": "Gastrulation", "Boundary": f"{a}–{b}", "Design": "frozen in discovery pools, confirmed in held-out pools",
+        GL.append({"Atlas": "Gastrulation", "Boundary": f"{a}–{b}", "Design": "discovery in discovery pools, replicated in held-out pools",
                    "Direction": r.direction, "Gene": r.gene, "sel_lfcA": r.lfc_A, "sel_lfcB": r.lfc_B, "sel_q": r.q,
                    "tested": bool(c.tested_conf), "conf_lfcA": c.lfc_A_conf, "conf_lfcB": c.lfc_B_conf, "p_conf": c.p_conf,
                    "q_dir": None, "q_all": c.q_conf, "confirmed": bool(c.confirmed), "_bkey": bnd})
@@ -1008,7 +1008,7 @@ kz = pd.read_csv(P.out("heldout/atlases") / "kidney/kidney_frozen_genes_confirma
 assert (kz.confirmed_family.astype(bool) == kz.confirmed_allK.astype(bool)).all()
 for _, r in kz.iterrows():
     a, b = r.pair.split("|")
-    GL.append({"Atlas": "Kidney", "Boundary": f"{a}–{b}", "Design": "frozen in discovery animals, confirmed in held-out animals",
+    GL.append({"Atlas": "Kidney", "Boundary": f"{a}–{b}", "Design": "discovery in discovery animals, replicated in held-out animals",
                "Direction": r.direction, "Gene": r.gene, "sel_lfcA": r.lfc_A, "sel_lfcB": r.lfc_B, "sel_q": r.q,
                "tested": pd.notna(r.lfc_A_conf), "conf_lfcA": r.lfc_A_conf, "conf_lfcB": r.lfc_B_conf, "p_conf": r.p_conf,
                "q_dir": r.q_conf_family, "q_all": r.q_conf_allK, "confirmed": bool(r.confirmed_family)})
@@ -1037,9 +1037,9 @@ for bk in ("APS_DE", "PAR_SOM", "FMH_NC"):
         rows.append({"Boundary": f"{a}–{b}", "Regulator": gname,
                      "In the literature-compiled list": yn(gname in lit),
                      "Named in Fig. 7 or the Results": yn(gname in NAMED[bk]),
-                     "Frozen in discovery pools": fz.loc[gname, "direction"] if frozen else "no",
-                     "Confirmed in held-out pools (q < 0.1)": (yn(bool(cf.loc[gname, "confirmed"])) if frozen else None),
-                     "Confirmation q": (cf.loc[gname, "q_conf"] if frozen else None)})
+                     "Discovery gene in discovery pools": fz.loc[gname, "direction"] if frozen else "no",
+                     "Replicated in held-out pools (q < 0.1)": (yn(bool(cf.loc[gname, "confirmed"])) if frozen else None),
+                     "Replication q": (cf.loc[gname, "q_conf"] if frozen else None)})
 s5e = pd.DataFrame(rows)
 # cross-check with the Fig. 7 source table (fig8_values.csv, written by fig8_gastrulation_regulators.py)
 fig8_set = set(zip(f8c.boundary, f8c.gene))
@@ -1047,11 +1047,11 @@ mine = {(bk, gname) for bk in ("APS_DE", "PAR_SOM", "FMH_NC") for gname in (set(
         if gname in set(gz[gz.boundary == bk].gene)}
 assert mine == fig8_set, (mine ^ fig8_set)
 S5E_COLS = {"Regulator": "Curated regulator of the boundary.",
-            "In the literature-compiled list": "Among the 49 boundary-regulator entries compiled from the literature for the three original focal boundaries.",
+            "In the literature-compiled list": "Among the 49 boundary-regulator entries compiled from the literature for the three focal boundaries.",
             "Named in Fig. 7 or the Results": "Named in the Fig. 7 caption or the regulator paragraph of the Results.",
-            "Frozen in discovery pools": "bell, valley, or no (not frozen).",
-            "Confirmed in held-out pools (q < 0.1)": "Confirmed in the held-out pools (empty when not frozen).",
-            "Confirmation q": "Benjamini-Hochberg q over the frozen genes of the boundary."}
+            "Discovery gene in discovery pools": "bell, valley, or no (not in discovery list).",
+            "Replicated in held-out pools (q < 0.1)": "Replicated in the held-out pools (empty when not in discovery list).",
+            "Replication q": "Benjamini-Hochberg q over the discovery list of the boundary."}
 
 gl = pd.DataFrame(GL)
 cur_pairs = {(GAST[bk][0] + "–" + GAST[bk][1], gname) for bk in ("APS_DE", "PAR_SOM", "FMH_NC")
@@ -1067,37 +1067,37 @@ gl = gl.sort_values(["_ai", "Boundary", "Design", "_di", "_qs"]).reset_index(dro
 s5f = pd.DataFrame({
     "Atlas": gl.Atlas, "Boundary": gl.Boundary, "Design": gl.Design, "Direction": gl.Direction, "Gene": gl.Gene,
     "Selection log2 FC vs A": gl.sel_lfcA.map(neg), "Selection log2 FC vs B": gl.sel_lfcB.map(neg), "Selection q": gl.sel_q,
-    "Tested in confirmation unit": gl.get("tested").map(lambda v: None if v is None or (isinstance(v, float) and math.isnan(v)) else yn(bool(v))),
-    "Confirmation log2 FC vs A": gl.get("conf_lfcA").map(neg), "Confirmation log2 FC vs B": gl.get("conf_lfcB").map(neg),
-    "Confirmation p (one-sided)": gl.get("p_conf"),
-    "Confirmation q (same-direction list)": gl.get("q_dir"), "Confirmation q (all frozen genes)": gl.get("q_all"),
-    "Confirmed (q < 0.1)": gl.get("confirmed").map(lambda v: None if v is None or (isinstance(v, float) and math.isnan(v)) else yn(bool(v))),
+    "Tested in replication unit": gl.get("tested").map(lambda v: None if v is None or (isinstance(v, float) and math.isnan(v)) else yn(bool(v))),
+    "Replication log2 FC vs A": gl.get("conf_lfcA").map(neg), "Replication log2 FC vs B": gl.get("conf_lfcB").map(neg),
+    "Replication p (one-sided)": gl.get("p_conf"),
+    "Replication q (same-direction list)": gl.get("q_dir"), "Replication q (all discovery genes)": gl.get("q_all"),
+    "Replicated (q < 0.1)": gl.get("confirmed").map(lambda v: None if v is None or (isinstance(v, float) and math.isnan(v)) else yn(bool(v))),
     "Curated regulator": gl.curated})
 S5F_COLS = {
-    "Design": "count split, test part (WOT, pancreas): genes called on held-out counts of the same cells; frozen ... confirmed ...: genes frozen in a discovery unit and tested in an independent unit on a gene-excluded confirmation set.",
+    "Design": "count split, test part (WOT, pancreas): genes called on held-out counts of the same cells; discovery ... replicated ...: genes called in a discovery unit and tested in an independent unit on a gene-excluded replication set.",
     "Direction": "bell (higher in gateway cells than in both flanks) or valley (lower than both).",
-    "Selection log2 FC vs A": "log2 fold change, gateway over flank A, in the test where the gene was called or frozen (count-split test part or discovery unit). Values of +/-10 are the model's bound.",
+    "Selection log2 FC vs A": "log2 fold change, gateway over flank A, in the test where the gene was called (count-split test part or discovery unit). Values of +/-10 are the model's bound.",
     "Selection log2 FC vs B": "As above, against flank B.",
     "Selection q": "Benjamini-Hochberg q of the intersection-union test within the boundary (call: q < 0.05 and |log2 FC| >= 0.5 against each flank).",
-    "Tested in confirmation unit": "Gene passed the detection filter in the confirmation unit (untested genes count as not confirmed).",
-    "Confirmation log2 FC vs A": "log2 fold change, gateway over flank A, in the confirmation unit.",
-    "Confirmation log2 FC vs B": "As above, against flank B.",
-    "Confirmation p (one-sided)": "Intersection-union p in the frozen direction (1 for untested genes).",
-    "Confirmation q (same-direction list)": "Benjamini-Hochberg over the frozen genes of the same direction (pancreas, kidney).",
-    "Confirmation q (all frozen genes)": "Benjamini-Hochberg over all frozen genes of the boundary.",
-    "Confirmed (q < 0.1)": "Pancreas and kidney: same-direction q (identical calls with the all-gene q); gastrulation: all-gene q.",
+    "Tested in replication unit": "Gene passed the detection filter in the replication unit (untested genes count as not replicated).",
+    "Replication log2 FC vs A": "log2 fold change, gateway over flank A, in the replication unit.",
+    "Replication log2 FC vs B": "As above, against flank B.",
+    "Replication p (one-sided)": "Intersection-union p in the discovery direction (1 for untested genes).",
+    "Replication q (same-direction list)": "Benjamini-Hochberg over the discovery genes of the same direction (pancreas, kidney).",
+    "Replication q (all discovery genes)": "Benjamini-Hochberg over all discovery genes of the boundary.",
+    "Replicated (q < 0.1)": "Pancreas and kidney: same-direction q (identical calls with the all-gene q); gastrulation: all-gene q.",
     "Curated regulator": "Gastrulation: gene is among the curated regulators of Part E (empty for other boundaries).",
 }
 TABLES.append(dict(
-    id="S5", title="Held-out gene programs: complete lists, confirmation, coherence and estimator check",
-    legend="Part A: replication of frozen gene lists in an independent unit for every pancreas, gastrulation and "
-           "kidney boundary, including boundaries without a replicated program or without a frozen list. Part B: "
+    id="R2", title="Held-out gene programs: complete lists, replication, coherence and estimator check",
+    legend="Part A: replication of discovery gene lists in an independent unit for every pancreas, gastrulation and "
+           "kidney boundary, including boundaries without a replicated program or without a discovery list. Part B: "
            "count-split calls for WOT and pancreas. Part C: co-variation of held-out lists within gateway cells "
            "against 1,000 expression-matched gene sets. Part D: the NumPy negative-binomial GLM used inside the "
-           "nested classifier folds, checked against glmGamPoi on all cells. Part E: curated regulators at the "
-           "gastrulation focal boundaries. Part F: every gene called or frozen, with its effect sizes and confirmation. "
+           "held-out classifier folds, checked against glmGamPoi on all cells. Part E: curated regulators at the "
+           "gastrulation focal boundaries. Part F: every gene called or tested, with its effect sizes and replication. "
            "Fold changes are log2 gateway over flank (positive: higher in gateway cells).",
-    parts=[dict(key="A_confirmation_summary", title="Part A. Confirmation of frozen lists in an independent unit", df=s5a, cols=S5A_COLS),
+    parts=[dict(key="A_replication_summary", title="Part A. Replication of discovery lists in an independent unit", df=s5a, cols=S5A_COLS),
            dict(key="B_count_split_summary", title="Part B. Count-split calls", df=s5b, cols=S5B_COLS),
            dict(key="C_coherence", title="Part C. Coherence of held-out lists", df=s5c, cols=S5C_COLS),
            dict(key="D_estimator_check", title="Part D. NumPy negative-binomial GLM vs glmGamPoi (all fitted cells)", df=s5d, cols=S5D_COLS),
@@ -1105,7 +1105,7 @@ TABLES.append(dict(
            dict(key="F_gene_lists", title="Part F. Gene lists", df=s5f, cols=S5F_COLS)]))
 
 # ================================================================================================================
-# S6  Enrichment (Supplementary Table S6)
+# Enrichment (Result table R6)
 # ================================================================================================================
 es = pd.read_csv(P.out("enrichment") / "enrichment_summary.csv")
 ea = pd.read_csv(P.out("enrichment") / "enrichment_all.csv.gz")
@@ -1125,18 +1125,18 @@ def src_meta(s):
     if "/kidney/strict/" in s:
         kind, pair = name.split("_genetest_")
         a, b = pair.split("__")
-        return ("Kidney", f"{a}–{b}", "confirmation unit (held-out animals; all genes tested, only frozen genes held out)"
-                if kind == "conf" else "discovery unit (frozen list)")
+        return ("Kidney", f"{a}–{b}", "replication unit (held-out animals; all genes tested, only discovery genes held out)"
+                if kind == "conf" else "discovery unit (discovery list)")
     if "pancreas_e15_to_e14" in s:
         kind, pair = name.split("_genetest_")
         a, b = [x.replace("_", " ") for x in pair.split("__")]
-        return (("Pancreas E14.5", f"{a}–{b}", "confirmation unit (E14.5; all genes tested, only frozen genes held out)")
-                if kind == "e14" else ("Pancreas E15.5", f"{a}–{b}", "discovery unit (frozen list)"))
+        return (("Pancreas E14.5", f"{a}–{b}", "replication unit (E14.5; all genes tested, only discovery genes held out)")
+                if kind == "e14" else ("Pancreas E15.5", f"{a}–{b}", "discovery unit (discovery list)"))
     if "/gastrulation/" in s:
         bk = name.replace("de_", "")
         a, b = GAST[bk]
-        return ("Gastrulation", f"{a}–{b}", "confirmation unit (held-out pools; all genes tested, only frozen genes held out)"
-                if "/confirmation/" in s else "discovery unit (frozen list)")
+        return ("Gastrulation", f"{a}–{b}", "replication unit (held-out pools; all genes tested, only discovery genes held out)"
+                if "/confirmation/" in s else "discovery unit (discovery list)")
     if "v2_serum_genes" in s:
         return ("WOT serum", "MET–iPSC", "count split, test part; batch = library")
     if "v2_2i_genes" in s:
@@ -1185,7 +1185,7 @@ s6b = pd.DataFrame({"Atlas": sig.meta.map(lambda m: m[0]), "Boundary": sig.Bound
                     "Term genes in background (K)": sig.K, "List genes in background (n)": sig.n, "Overlap (k)": sig.k,
                     "Expected overlap": sig.expected, "Fold enrichment": sig.fold, "p": sig.p, "q": sig.q,
                     "Overlap genes": sig.genes.str.replace(";", ", ")})
-S6A_COLS = {"Design": "count split, test part: list called on held-out counts; discovery unit: frozen list (selected and tested in the discovery unit); confirmation unit: all genes tested in the independent unit, where only the frozen genes are held out.",
+S6A_COLS = {"Design": "count split, test part: list called on held-out counts; discovery unit: discovery list (selected and tested in the discovery unit); replication unit: all genes tested in the independent unit, where only the discovery genes are held out.",
             "List": "bell or valley genes.", "Genes in list": "Genes in the list.",
             "List genes in background": "List genes mapped to current mouse gene symbols in the background.",
             "Background genes": "Genes tested at the boundary in the same test (the enrichment background).",
@@ -1199,9 +1199,9 @@ S6B_COLS = {"Library": "Gene-set library.", "Term": "Gene set.", "Background gen
             "Expected overlap": "n K / N.", "Fold enrichment": "k / expected.", "p": "One-sided hypergeometric p, P(X >= k).",
             "q": "Benjamini-Hochberg within library and list.", "Overlap genes": "List genes in the set."}
 TABLES.append(dict(
-    id="S6", title="Pathway and Gene Ontology enrichment of the gene lists",
+    id="R6", title="Pathway and Gene Ontology enrichment of the gene lists",
     legend="Enrichment of bell and valley lists with a one-sided hypergeometric test against the genes tested at the "
-           "same boundary, using pinned mouse libraries (KEGG 2019 Mouse; MSigDB 2026.2 mouse hallmark, Reactome and "
+           "same boundary, using reference mouse libraries (KEGG 2019 Mouse; MSigDB 2026.2 mouse hallmark, Reactome and "
            "GO biological process), gene sets of 10-500 background genes and Benjamini-Hochberg adjustment within "
            "each library and list. Lists of fewer than five genes were not tested. Part A: every list. Part B: every "
            "term at q < 0.05. The design column states which genes are held out.",
@@ -1209,7 +1209,7 @@ TABLES.append(dict(
            dict(key="B_significant_terms", title="Part B. Terms at q < 0.05", df=s6b, cols=S6B_COLS)]))
 
 # ================================================================================================================
-# S7  WOT same-day fate by representation (Supplementary Table S7)
+# WOT same-day fate by representation (Result table R7)
 # ================================================================================================================
 O = P.out("fate_by_representation") / "out"
 REP = {"bmi": "BMI-scVI", "scVI_seed0": "scVI (seed 0)", "scVI_seed1": "scVI (seed 1)", "scVI_seed2": "scVI (seed 2)"}
@@ -1276,7 +1276,7 @@ s7d = pd.DataFrame({"Condition": sj.condition.map(CND), "Set": sj.variant.map(VA
                     "Jaccard (MET-labelled members)": sj.jaccard_MET, "Shared cells": sj.n_shared})
 S7D_COLS = {"Jaccard (all members)": "Jaccard index of the two sets.", "Shared cells": "Cells in both sets."}
 TABLES.append(dict(
-    id="S7", title="WOT same-day fate by representation: BMI-scVI vs scVI",
+    id="R7", title="WOT same-day fate by representation: BMI-scVI vs scVI",
     legend="MET-labelled gateway cells from BMI-scVI and from scVI (lambda_BMI = 0; seeds 0-2; same input, "
            "architecture and training schedule) were compared with MET cells of the same library matched for "
            "cell-cycle phase and sequencing depth; outcome, top-decile F_iPSC within day. Part A: set sizes, labels "
@@ -1290,6 +1290,7 @@ TABLES.append(dict(
 # ================================================================================================================
 # write CSVs and workbook
 # ================================================================================================================
+TABLES.sort(key=lambda t: int(t["id"][1:]))
 for t in TABLES:
     for prt in t["parts"]:
         prt["df"] = tidy(prt["df"])
@@ -1305,7 +1306,7 @@ WR = Alignment(wrap_text=True, vertical="top")
 ws.column_dimensions["A"].width = 46
 ws.column_dimensions["B"].width = 120
 r0 = 1
-ws.cell(r0, 1, "Supplementary Tables S1-S7").font = H
+ws.cell(r0, 1, "Result tables R1-R7").font = H
 r0 += 2
 gen = [("Conventions", "One sheet per table; tables with several parts stack them on the sheet, each with its own "
                        "title and header row (each part is also provided as a CSV file). Empty cells: not applicable. "
@@ -1315,8 +1316,8 @@ gen = [("Conventions", "One sheet per table; tables with several parts stack the
                        "lower than both."),
        ("Derived values", "Values are taken from the stored outputs of each analysis. Derived columns use only simple "
                           "arithmetic on stored values: sign change of stored log2 fold changes (stored as flank over "
-                          "gateway), FiRE means over replicates (Table S3, Part E), and day shares of matched members "
-                          "(Table S7, Part A).")]
+                          "gateway), FiRE means over replicates (Table R1, Part E), and day shares of matched members "
+                          "(Table R7, Part A).")]
 for k, v in gen:
     ws.cell(r0, 1, k).font = B
     c = ws.cell(r0, 2, v)

@@ -38,7 +38,7 @@ B = [("wot_MET_IPS", "WOT serum", "MET–iPSC", 66, 81),
      ("panc_PE_Alpha", "Pancreas E15.5", "Pre-endocrine–Alpha", 159, 211),
      ("panc_PE_Beta", "Pancreas E15.5", "Pre-endocrine–Beta", 162, 168),
      ("gast_APS_DE", "Gastrulation", "APS–DE", 1005, 1226)]
-SENS = {"wot_MET_IPS": "annotation-sensitive\n(frozen full-depth)", "gast_APS_DE": "annotation-sensitive\n(training part)"}
+SENS = {"wot_MET_IPS": "annotation-sensitive\n(full-depth)", "gast_APS_DE": "annotation-sensitive\n(training part)"}
 
 FIG_H = 155
 fig = figure(FIG_H)
@@ -51,7 +51,7 @@ XA = {("flip", 0.05): 0, ("flip", 0.10): 1, ("flip", 0.20): 2,
       ("majority", 0.05): 7, ("majority", 0.10): 8, ("majority", 0.20): 9,
       ("leiden_r0.5", 0.5): 10.5, ("leiden_r1", 1.0): 11.5, ("leiden_r2", 2.0): 12.5}
 XAL = ["5", "10", "20", "5", "10", "20", "5", "10", "20", "0.5", "1", "2"]
-GRP = [(1, "random"), (4.5, "top-ranked"), (8, "majority"), (11.5, "Leiden")]
+GRP = [(1, "rand."), (4.5, "top"), (8, "maj."), (11.5, "Leiden")]
 letter(fig, 0, 2, "a")
 for j, (bk, dlab, blab, n0, n0t) in enumerate(B):
     ax = ax_mm(fig, X0[j], 14, WD, 30)
@@ -80,17 +80,17 @@ for j, (bk, dlab, blab, n0, n0t) in enumerate(B):
     ax.axhspan(-0.36, -0.02, color=NEUTRAL, lw=0, zorder=0)
     ax.set_yticks([0, 0.5, 1.0])
     ax.set_xticks(list(XA.values()))
-    ax.set_xticklabels(XAL, fontsize=FS_SMALL)
+    ax.set_xticklabels(XAL, fontsize=5.1)
     ax.tick_params(axis="x", length=1.5, pad=1)
     for xv in (2.75, 6.25, 9.75):
         ax.axvline(xv, color=GRID, lw=0.5, zorder=0)
     ax.axhline(0, color=GRID, lw=0.5, zorder=0)
     for xg, g in GRP:
-        ax.text(xg, -0.11, g, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=FS_SMALL, color=INK2)
+        ax.text(xg, -0.13, g, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=5.4, color=INK2)
     if j == 0:
         ax.set_ylabel("Jaccard with published-label set")
         ax.set_yticks([-0.25, -0.10, 0, 0.5, 1.0])
-        ax.set_yticklabels(["training", "frozen", "0", "0.5", "1.0"])
+        ax.set_yticklabels(["training", "full-depth", "0", "0.5", "1.0"])
         ax.get_yticklabels()[0].set_color(INK2)
         ax.get_yticklabels()[1].set_color(INK2)
     else:
@@ -173,7 +173,7 @@ for j, (bk, dlab, blab, n0, n0t) in enumerate(B):
     ax.xaxis.set_ticks_position("top")
     ax.set_title(f"{dlab} {blab}", fontsize=FS, color=INK, loc="left", pad=11)
 
-leg = [Line2D([], [], marker="o", ls="", ms=2.6, mfc=BLUE, mec=BLUE, label="frozen full-depth representation (a)"),
+leg = [Line2D([], [], marker="o", ls="", ms=2.6, mfc=BLUE, mec=BLUE, label="full-depth representation (a)"),
        Line2D([], [], marker="s", ls="", ms=2.6, mfc=SURF, mec=BLUE, mew=0.7,
               label="training-part representation (a)"),
        Patch(facecolor=BLUE, label="Interface test passed in both representations (c)"),

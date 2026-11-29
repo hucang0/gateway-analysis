@@ -276,7 +276,7 @@ def panel_d(fig, y0, src, letter="d"):
     assert (kb0, n0, kb3, n3) == (16, 20, 0, 20)
     ax = S.ax_mm(fig, 22, y0 + 43.5, 19, 7.5)
     ax.barh([0, 1], [kb0 / n0, kb3 / n3], height=0.55, color=[S.M_ORIGINAL, S.M_BMI], zorder=2)
-    ax.set_yticks([0, 1], ["original percentile", "two-stage workflow"], fontsize=S.FS_SMALL)
+    ax.set_yticks([0, 1], ["fixed-percentile", "two-stage workflow"], fontsize=S.FS_SMALL)
     ax.tick_params(axis="y", length=0)
     ax.text(kb0 / n0 + 0.04, 0, f"{kb0}/{n0}", va="center", fontsize=S.FS_SMALL, color=S.INK)
     ax.text(0.04, 1, f"{kb3}/{n3}", va="center", fontsize=S.FS_SMALL, color=S.INK)

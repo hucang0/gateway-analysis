@@ -122,7 +122,7 @@ def main():
 
     # (d) replicated genes only
     S.letter(fig, 92, 50.0, "d")
-    text_fig(fig, 98, 50.6, "Genes confirmed in held-out animals", fontweight="bold")
+    text_fig(fig, 98, 50.6, "Genes replicated in held-out animals", fontweight="bold")
     keep = [gname for gname in gen.gene if gname in set(conf.gene)]
     assert set(keep) == {"Jun", "Havcr1"}, keep
     dropped = [gname for gname in gen.gene if gname not in set(keep)]

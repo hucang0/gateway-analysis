@@ -236,7 +236,7 @@ for c in [0.35, 0.5, 0.65]:
     axd.plot(x, d.detection, color=cen_col[c], marker=cen_mk[c], ms=2.6, lw=0.8, mfc="white", mew=0.7)
     axr.errorbar(x, d.peak_recall, yerr=[d.peak_recall - d.recall_lo, d.recall_hi - d.peak_recall],
                  color=cen_col[c], marker=cen_mk[c], ms=2.6, mfc="white", mew=0.7, lw=0.8, elinewidth=0.6, capsize=0,
-                 label=f"pulse centre {c}")
+                 label=f"center {c}")
     for _, r in d.iterrows():
         rec("d", f"S7 centre {c}, corruption {r.label_noise:.0%}",
             f"detection {r.detection:.3f}; recall {r.peak_recall:.3f} [{r.recall_lo:.3f}, {r.recall_hi:.3f}]; "
@@ -253,8 +253,8 @@ axr.set_ylim(0.3, 0.8)
 axr.set_yticks([0.3, 0.5, 0.7])
 axr.set_ylabel("Peak-gene recall")
 axr.set_xlabel("Corrupted bridge labels (%)")
-axr.legend(loc="upper left", bbox_to_anchor=(-0.32, -0.42), ncol=2, frameon=False, fontsize=FS_SMALL,
-           handlelength=1.4, labelspacing=0.2)
+axr.legend(loc="upper left", bbox_to_anchor=(-0.36, -0.40), ncol=3, frameon=False, fontsize=FS_SMALL,
+           handlelength=1.2, columnspacing=0.7)
 
 # ------------------------------------------------------------------ (e) S8 hubs
 letter(fig, 51, Y3, "e")
@@ -356,8 +356,7 @@ lo, hi = wilson(tot_k, tot_n)
 lines.append(f"all: {tot_k}/{tot_n:,} (≤ {hi * 100:.3f}%)")
 rec("g", "monotone-gene calls, pooled", f"{tot_k}/{tot_n} (Wilson upper {hi:.5f})", "summary_gillespie.csv",
     "sum(mono_calls), sum(mono_tests)", "Wilson upper bound 0.016% as reported")
-txt(139, Y3 + 36, f"Monotone genes: {tot_k} of {tot_n:,}\nbell or valley calls", fontsize=FS_SMALL, color=INK,
-    linespacing=1.25)   # per-tercile counts are in the caption
+txt(139, Y3 + 38, f"Monotone: {tot_k} / {tot_n:,} calls", fontsize=FS_SMALL, color=INK2)
 
 # composition of the programs reported without a pulse (per-replicate table)
 rr = pd.read_csv(D / "results_replicates.csv", low_memory=False)

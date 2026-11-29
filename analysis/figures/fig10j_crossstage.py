@@ -69,7 +69,7 @@ def main():
     ax.spines["left"].set_visible(False)
     ax.set_xlim(-0.02, 1.03)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", "0.25", "0.5", "0.75", "1"])
-    ax.set_xlabel("Bell genes confirmed at E14.5 (share)", labelpad=1)
+    ax.set_xlabel("Bell genes replicated at E14.5 (share)", labelpad=1)
     S.xgrid(ax)
     lg = S.ax_mm(fig, 1, 52.5, 90, 3.5)
     lg.axis("off")

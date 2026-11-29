@@ -88,7 +88,7 @@ def main():
         lg.text(xx + 2.6, 0.5, lab, fontsize=S.FS_SMALL, va="center", color=S.INK)
         xx += 6 + 1.25 * len(lab)
     lg.scatter([xx + 4], [0.5], s=12, marker="x", c=S.GATEWAY, lw=0.8)
-    lg.text(xx + 5.8, 0.5, "gateway cells (original set)", fontsize=S.FS_SMALL, va="center", color=S.INK)
+    lg.text(xx + 5.8, 0.5, "gateway cells (top-percentile)", fontsize=S.FS_SMALL, va="center", color=S.INK)
     lg.scatter([xx + 38], [0.5], s=12, marker="x", c=S.INK, lw=0.8)
     lg.text(xx + 39.8, 0.5, "comparator top-entropy cells", fontsize=S.FS_SMALL, va="center", color=S.INK)
 

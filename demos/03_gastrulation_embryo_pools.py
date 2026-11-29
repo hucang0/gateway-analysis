@@ -449,7 +449,7 @@ def stage_confirmation():
         base = {"boundary": key, "K": K, "K_bell": Kb, "K_valley": Kv, "conf_gate1_passed": bool(res[key].passed),
                 "n_gateway_conf": int(res[key].n_gateway)}
         if key not in tests or K == 0:
-            rep.append({**base, "note": "confirmation Gate 1 failed" if key not in tests else "no frozen genes"})
+            rep.append({**base, "note": "interface test failed in the replication unit" if key not in tests else "no discovery genes"})
             continue
         called, fit, _ = tests[key]
         called.to_csv(OUT / f"conf_genetest_{key}.csv.gz", index=False)
@@ -514,7 +514,7 @@ def stage_boundary():
     for bi, (key, a, b) in enumerate(BOUNDARIES):
         f_d, f_c = OUT / f"disc_fit_{key}.csv.gz", OUT / f"conf_fit_{key}.csv.gz"
         if not (f_d.exists() and f_c.exists()):
-            rows.append({"boundary": key, "T_obs": 0, "p_boundary": 1.0, "note": "no discovery or confirmation set"})
+            rows.append({"boundary": key, "T_obs": 0, "p_boundary": 1.0, "note": "no discovery or replication set"})
             continue
         fd = gate2.FixedFit.from_fit_table(pd.read_csv(f_d), var)
         fc = gate2.FixedFit.from_fit_table(pd.read_csv(f_c), var)

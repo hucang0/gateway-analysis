@@ -47,17 +47,17 @@ def mean(cfg, arm, metric):
 # rows coloured by method identity (style.M_*); variants of one method share its colour and are told
 # apart by their row labels. Gateway-analysis rows take the colour of their representation.
 ROWS = [  # arm, label, colour, marker
-    ("B3", "Gateway analysis, BMI-scVI", M_BMI, "D"),
-    ("B1", "Gateway analysis, PCA", M_PCA, "o"),
-    ("B2", "Gateway analysis, scVI", M_SCVI, "s"),
-    ("T1conn_matched", "CellRank, connectivity, contact-set size", M_CELLRANK, "o"),
-    ("T1conn_fixed", "CellRank, connectivity, top 50", M_CELLRANK, "o"),
-    ("T1pt_matched", "CellRank, pseudotime, contact-set size", M_CELLRANK, "o"),
-    ("T1pt_fixed", "CellRank, pseudotime, top 50", M_CELLRANK, "o"),
-    ("G1native", "Slingshot + tradeSeq, full counts", M_SLINGSHOT, "o"),
-    ("G1heldout", "Slingshot + tradeSeq, held-out counts", M_SLINGSHOT, "o"),
-    ("B0h", "Original percentile procedure, BMI-scVI*", M_ORIGINAL, "o"),
-    ("B0p", "Original percentile procedure, PCA*", M_ORIGINAL, "o"),
+    ("B3", "Gateway (BMI-scVI)", M_BMI, "D"),
+    ("B1", "Gateway (PCA)", M_PCA, "o"),
+    ("B2", "Gateway (scVI)", M_SCVI, "s"),
+    ("T1conn_matched", "CellRank conn. (|C|)", M_CELLRANK, "o"),
+    ("T1conn_fixed", "CellRank conn. (top 50)", M_CELLRANK, "o"),
+    ("T1pt_matched", "CellRank pt. (|C|)", M_CELLRANK, "o"),
+    ("T1pt_fixed", "CellRank pt. (top 50)", M_CELLRANK, "o"),
+    ("G1native", "tradeSeq (full counts)", M_SLINGSHOT, "o"),
+    ("G1heldout", "tradeSeq (count split)", M_SLINGSHOT, "o"),
+    ("B0h", "Percentile baseline (BMI-scVI)*", M_ORIGINAL, "o"),
+    ("B0p", "Percentile baseline (PCA)*", M_ORIGINAL, "o"),
 ]
 NR = len(ROWS)
 
@@ -225,13 +225,13 @@ fig.legend(handles=hd, loc="upper left", bbox_to_anchor=(40 / 180, 1 - (Y2 + 47.
 # ------------------------------------------------------------------ (e) interface-cell AUPRC, every score
 letter(fig, 120, Y2, "e")
 txt(126, Y2 + 0.3, "Interface-cell AUPRC", fontweight="bold")
-SC = [("B3", "auprc_s", "Gateway score s, BMI-scVI"), ("B1", "auprc_s", "Gateway score s, PCA"),
-      ("B2", "auprc_s", "Gateway score s, scVI"), ("B3", "auprc_s0", "Unsmoothed score, BMI-scVI"),
-      ("B1", "auprc_s0", "Unsmoothed score, PCA"), ("B2", "auprc_s0", "Unsmoothed score, scVI"),
-      ("V2full_bmi", "auprc_s", "s at full depth, BMI-scVI"), ("V2full_pca", "auprc_s", "s at full depth, PCA"),
-      ("T1conn_tr", "auprc", "CellRank conn., training part"), ("T1conn_full", "auprc", "CellRank conn., full depth"),
-      ("T1pt_tr", "auprc", "CellRank pt, training part"), ("T1pt_full", "auprc", "CellRank pt, full depth"),
-      ("G1native", "auprc_cell", "Slingshot, full counts"), ("G1heldout", "auprc_cell", "Slingshot, training part")]
+SC = [("B3", "auprc_s", "Gateway s (BMI-scVI)"), ("B1", "auprc_s", "Gateway s (PCA)"),
+      ("B2", "auprc_s", "Gateway s (scVI)"), ("B3", "auprc_s0", "Unsmoothed (BMI-scVI)"),
+      ("B1", "auprc_s0", "Unsmoothed (PCA)"), ("B2", "auprc_s0", "Unsmoothed (scVI)"),
+      ("V2full_bmi", "auprc_s", "Full-depth s (BMI-scVI)"), ("V2full_pca", "auprc_s", "Full-depth s (PCA)"),
+      ("T1conn_tr", "auprc", "CellRank conn. (split)"), ("T1conn_full", "auprc", "CellRank conn. (full)"),
+      ("T1pt_tr", "auprc", "CellRank pt. (split)"), ("T1pt_full", "auprc", "CellRank pt. (full)"),
+      ("G1native", "auprc_cell", "Slingshot (full)"), ("G1heldout", "auprc_cell", "Slingshot (split)")]
 ax = ax_mm(fig, 157, Y2 + 9, 22, 43)
 ax.set_xlim(-0.5, 2.5)
 ax.set_ylim(len(SC) - 0.5, -0.5)
@@ -285,8 +285,8 @@ ax = ax_mm(fig, 70, Y3 + 8, 40, 26)
 GL = [("B3", "Gateway analysis, BMI-scVI", M_BMI, "D", "-"),
       ("T1conn_matched", "CellRank, contact-set size", M_CELLRANK, "o", "-"),
       ("G1native", "Slingshot + tradeSeq, full counts", M_SLINGSHOT, "s", (0, (2, 1.2))),
-      ("B0h", "Original procedure, BMI-scVI*", M_ORIGINAL, "^", "-"),
-      ("B0p", "Original procedure, PCA*", M_ORIGINAL, "v", (0, (2, 1.2)))]
+      ("B0h", "Percentile baseline, BMI-scVI*", M_ORIGINAL, "^", "-"),
+      ("B0p", "Percentile baseline, PCA*", M_ORIGINAL, "v", (0, (2, 1.2)))]
 for arm, lab, col, mk, ls in GL:
     f_ = [mean(c, arm, "nominal_peak_fdp") for c in ["P1_nT10", "P1_nT30", "P1_nT100"]]
     ax.plot(x, f_, color=col, marker=mk, ms=2.8, lw=1.0, ls=ls, mfc=col, mec=col, label=lab)

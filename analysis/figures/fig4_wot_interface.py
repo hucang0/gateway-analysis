@@ -29,7 +29,7 @@ from adjustText import adjust_text
 
 import style as S
 
-# F_iPSC set as in Extended Data Fig. 6: Arial, italic F, subscript iPSC at >= 6 pt (0.93 x a 6.5-pt label)
+# F_iPSC set as in the WOT same-day figures: Arial, italic F, subscript iPSC at >= 6 pt (0.93 x a 6.5-pt label)
 import matplotlib as _mpl  # noqa: E402
 import matplotlib._mathtext as _mathtext  # noqa: E402
 _mathtext.SHRINK_FACTOR = 0.93
@@ -254,7 +254,7 @@ def main():
         x0 = 68 + k * 57
         ax = S.ax_mm(fig, x0, r3 + 5, 50, 22)
         ax.bar(days, tot, width=0.42, color=S.GATEWAY, zorder=2, label="gateway cells")
-        ax.bar(days, met, width=0.22, color=S.FLANK_A, zorder=3, label="MET-labelled")
+        ax.bar(days, met, width=0.22, color=S.FLANK_A, zorder=3, label="MET-labeled")
         ax.set_xlim(6.5, 18.2)
         ax.set_xticks([8, 10, 12, 14, 16, 18])
         ax.set_xlabel("Day", labelpad=1)

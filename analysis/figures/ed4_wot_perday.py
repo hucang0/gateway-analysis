@@ -47,7 +47,7 @@ AX_X, AX_W = 13.0, 57.0          # axis left edge (mm from the panel origin) and
 COL = {"day": 10.0, "mark": 71.5, "pooled": 71.5}
 AX_Y = 11.0
 XLIM = (0.1, 1e4)
-PANELS = [("a", "serum", "serum_hist", "edfig6_per_day_serum_hist.csv", "Serum, original maps",
+PANELS = [("a", "serum", "serum_hist", "edfig6_per_day_serum_hist.csv", "Serum, published maps",
            (26.4, 9.9, 70.6), 83),
           ("b", "2i", "2i_new", "edfig6_per_day_2i_new.csv", "2i/LIF, recomputed maps",
            (45.8, 7.9, 266.0), 85)]

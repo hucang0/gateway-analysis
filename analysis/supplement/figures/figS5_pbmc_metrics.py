@@ -288,7 +288,7 @@ def panel_f(fig):
     ax.set_yticks([0, 0.5, 1.0])
     ax.set_ylabel("F1 (mean of 25)", labelpad=1)
     ygrid(ax)
-    label(ax, "Matched cluster number", x=0.5, ha="center")
+    ax.set_title("Matched cluster count", fontsize=FS, color=INK, pad=5, loc="center")
     ax.text(0.5, -0.36, "clusters, retention", transform=ax.transAxes, ha="center", va="top", fontsize=FS_SMALL,
             color=INK2)
     lg = ax_mm(fig, 79, 168.5, 28, 6)
@@ -303,7 +303,7 @@ def panel_f(fig):
 
 # ---------------------------------------------------------------- (g)
 def panel_g(fig):
-    letter(fig, 111, 122.0, "g")
+    letter(fig, 114, 122.0, "g")
     pdf = pd.read_csv(P25C / "paired_differences_T1T2.csv")
     pdf = pdf[(pdf.resolution == 1.0) & (pdf.metric == "T2_marker_f1")]
     rowsdef = [("bmi-scvi", "BMI-scVI", M_BMI, 0), ("mse_dm-scvi", "MSE, m.d.", M_MSE, 0),

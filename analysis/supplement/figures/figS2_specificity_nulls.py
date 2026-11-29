@@ -87,12 +87,12 @@ def panel_a(fig, y0):
     rows = []  # (label, values, kind, pass_text)
     r_pub = real[real.pair == "MET|IPS"].iloc[0]
     r_shf = real[real.pair.str.startswith("MET|IPS shuffled")].iloc[0]
-    rows.append(("WOT serum, published labels", [r_pub.coh_J], "real", "pass"))
-    rows.append(("WOT serum, MET/iPSC labels shuffled (all cells)", [r_shf.coh_J], "null", "0/1"))
+    rows.append(("WOT serum: published", [r_pub.coh_J], "real", "pass"))
+    rows.append(("WOT serum: global shuffle", [r_shf.coh_J], "null", "0/1"))
     add("a", "WOT serum published labels J (frozen)", round(r_pub.coh_J, 4), REAL, "coh_J (pair MET|IPS)")
     add("a", "WOT serum shuffled MET+IPS J", f"{r_shf.coh_J:.2e}", REAL, "coh_J (MET|IPS shuffled seed 0)",
         f"99th pct of permutation null {r_shf.coh_J_null_q:.4f}")
-    rows.append(("Gastrulation, A/B permuted within stage", list(gd.disc_J), "null",
+    rows.append(("Gastrulation: within-stage", list(gd.disc_J), "null",
                  f"{int(gd.gate1_disc_passed.sum())}/{len(gd)}"))
     add("a", "gastrulation within-stage permutations: Gate 1 passed / n", f"{int(gd.gate1_disc_passed.sum())}/{len(gd)}",
         GD, "gate1_disc_passed")
@@ -101,18 +101,18 @@ def panel_a(fig, y0):
             GD, "disc_J", "25 permutations")
     for c in ("serum", "2i"):
         d = pd.read_csv(WD[c])
-        rows.append((f"WOT {COND[c]}, all labels permuted within day", list(d.coh_J), "null",
+        rows.append((f"WOT {COND[c]}: within-day (all)", list(d.coh_J), "null",
                      f"{int(d.passed.sum())}/{len(d)}"))
         add("a", f"WOT {c} within-day permutation: coherence passed / Gate 1 passed / n",
             f"{int(d.coherence_pass.sum())}/{int(d.passed.sum())}/{len(d)}", WD[c], "coherence_pass, passed",
             "serum: the failing permutation kept no component")
         add("a", f"WOT {c} within-day permutation J range", f"{d.coh_J.min():.3f}-{d.coh_J.max():.3f}", WD[c], "coh_J")
-    vlab = {"P": "MET/iPSC shuffled, window days", "S1": "MET/iPSC shuffled, all co-existence days",
-            "S2": "MET/iPSC shuffled within each co-existence day"}
+    vlab = {"P": "window days", "S1": "all co-existence days",
+            "S2": "within co-existence day"}
     for v in ("P", "S1", "S2"):
         for c, cc in (("serum", "wot_serum"), ("2i", "wot_2i")):
             g = win[(win.condition == cc) & (win.variant == v)]
-            rows.append((f"WOT {COND[c]}, {vlab[v]}", list(g.coh_J), "null", f"{int(g.passed.sum())}/{len(g)}"))
+            rows.append((f"WOT {COND[c]}: {vlab[v]}", list(g.coh_J), "null", f"{int(g.passed.sum())}/{len(g)}"))
             add("a", f"WOT {c} window shuffle {v}: Gate 1 passed / n; J range", f"{int(g.passed.sum())}/{len(g)}; "
                 f"{g.coh_J.min():.3f}-{g.coh_J.max():.3f}", WIN, "passed, coh_J")
 
@@ -253,7 +253,7 @@ def panel_c(fig, ytop):
     ax2.axis("off")
     ax2.set_xlim(0, 118)
     ax2.set_ylim(4, 0)
-    for xx, mk, fc, ec, t in ((1, "s", ORIG_C, ORIG_C, "original percentile pipeline"),
+    for xx, mk, fc, ec, t in ((1, "s", ORIG_C, ORIG_C, "fixed-percentile baseline"),
                               (40, "o", TWO_C, TWO_C, "two-stage workflow"),
                               (70, "o", SURF, G2_C, "Program test applied directly")):
         ax2.scatter([xx], [2], s=10, marker=mk, facecolor=fc, edgecolor=ec, lw=0.7, clip_on=False)

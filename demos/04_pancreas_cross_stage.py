@@ -59,7 +59,7 @@ ap.add_argument("--e15", default=None, help="E15.5 h5ad (default <data-dir>/prep
 ap.add_argument("--e14", default=None, help="E14.5 h5ad (default <data-dir>/prepared/pancreas_e14.h5ad)")
 ap.add_argument("--e15-latent", default=None,
                 help="frozen E15.5 latent file (default: X_bmi_joint of data/frozen/pancreas_e15.npz)")
-ap.add_argument("--retrain-e15", action="store_true", help="train BMI-scVI on E15.5 instead of using the frozen latent")
+ap.add_argument("--retrain-e15", action="store_true", help="train BMI-scVI on E15.5 instead of using the shipped latent")
 ap.add_argument("--retrain-e14", action="store_true",
                 help="retrain the gene-excluded E14.5 representation instead of using the shipped one")
 ap.add_argument("--frozen-dir", default=None, help="folder with the shipped latents (default: data/frozen of the repository)")
@@ -221,7 +221,7 @@ def main():
     res_rows, genes_out = [], []
     for i, k in enumerate(SHARED):
         if k not in called14:
-            res_rows.append({"pair": f"{k[0]}|{k[1]}", "note": "Gate 1 found no E14.5 interface"})
+            res_rows.append({"pair": f"{k[0]}|{k[1]}", "note": "interface test found no E14.5 interface"})
             continue
         called14[k].to_csv(OUT / f"e14_genetest_{tag(*k)}.csv.gz", index=False)
         summ, genes = heldout.confirm_frozen(frozen[k], called14[k], bins[k], seed=11100 + i, n_sets=n_sets)
@@ -240,7 +240,7 @@ def main():
     summary["cell_cycle_genes"] = {"e15": cc15, "e14": cc14}
     summary["runtime_s"] = round(time.time() - t_start, 1)
     io.write_json(OUT / "summary.json", summary)
-    print("\nBell genes frozen at E15.5 and confirmed at E14.5:")
+    print("\nDiscovery bell genes (E15.5) replicated at E14.5:")
     for p, v in summary["bell_confirmed"].items():
         print(f"  {p}: {v}")
     print(f"[{summary['runtime_s']} s] summary: {OUT / 'summary.json'}")
