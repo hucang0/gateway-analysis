@@ -1,6 +1,6 @@
 """Supplementary Fig. S7: scVI and BMI-scVI.
 
-(a)-(f) WOT fate panels, letters fixed by the figure legend (Supplementary Note 4):
+(a)-(f) WOT fate panels, letters fixed by the figure legend (Supplementary Note 3):
   (a,d) log-OR of top-decile F_iPSC, MET-labelled gateway cells vs same-library matched MET   fate_by_representation/out/figure_source.csv
   (b,e) paired differences BMI-scVI minus each scVI seed                                        fate_by_representation/out/figure_source.csv
   (c,f) day distribution of matched MET-labelled interface-test members                         fate_by_representation/out/day_distribution.csv

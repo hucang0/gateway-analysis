@@ -1,4 +1,4 @@
-"""The WOT CellRank/Palantir comparison rebuilt from one script (pinned versions; Supplementary Note 5,
+"""The WOT CellRank/Palantir comparison rebuilt from one script (pinned versions; Supplementary Note 4,
 Extended Data Fig. 8, Supplementary Fig. S10).
 
 Usage: GW_THREADS=2 python s5_wot_rebuild.py serum|2i [--skip-h] [--skip-rt]

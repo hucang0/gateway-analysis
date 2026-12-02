@@ -356,7 +356,7 @@ All files were scanned for absolute paths, user and machine names, e-mail addres
 character and a list of internal project terms, including the string arrays inside the `.npz` files
 and the decompressed cell-set table. The only hits are Python decorators (`@dataclass`,
 `@classmethod`, `@property`, `@lru_cache`, `@pytest.fixture`), the matrix-product operator and the
-repository's public GitHub address. The repository holds 332 files (as tracked by git), 55 MB in total, of which
+repository's public GitHub address. The repository holds 333 files (as tracked by git), 55 MB in total, of which
 `data/frozen/` (the shipped latents and cell sets) is 52.6 MB and `analysis/` (265 files) 2.4 MB.
 
 ## Not run
@@ -397,7 +397,7 @@ reporting and drawing steps were rerun on the stored inputs and outputs of the o
 (main, Extended Data and supplementary figures pixel-identical except the gene-label placement of Fig. 8, the pancreas figure drawn by `figures/fig9_pancreas.py`;
 supplementary table CSVs; the boundary table behind Fig. 11; the doublet-limit report; label,
 parameter, comparator and enrichment summaries), as were the WOT window shuffles, the day-structured
-fate nulls, the 2i/LIF transport-map statistics and the lineage-feasibility counts. The scripts of the original (preprint) analysis that compute the tables behind ED Figs. 6, 12 and 15, Fig. 9a–h and the additional WOT and hilltop figure scripts listed
+fate nulls, and the 2i/LIF transport-map statistics. The scripts of the original (preprint) analysis that compute the tables behind ED Figs. 6, 12 and 15, Fig. 9a–h and the additional WOT and hilltop figure scripts listed
 in `analysis/README.md` are in `analysis/original_analysis/{pbmc,pancreas,wot,kidney}/`; they read the archive of the
 original analysis (not distributed) and write the tables that the scripts in `analysis/figures/` draw (ED Fig. 6 is drawn by `analysis/figures/ed_lambda_sweep.py` from the sweep table that
 `render_bv_lambda_sweep.py` writes). Not separately scripted in the repository: the

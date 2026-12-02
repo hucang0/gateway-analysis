@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Driver of the WOT fate comparison by representation: comparability check, ranking scores + set checks, analysis,
-figure (Supplementary Note 4; Supplementary Fig. S7 a-f; Supplementary Table S7).
+figure (Supplementary Note 3; Supplementary Fig. S7 a-f; Supplementary Table S7).
 
     nice python run.py
 """

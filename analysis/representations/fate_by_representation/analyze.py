@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """A1 statistic of the WOT same-day analysis (MET-labelled members) per arm, paired BMI - scVI contrasts, sensitivities,
-diagnostics (Supplementary Note 4; Supplementary Fig. S7 a-f; Supplementary Table S7).
+diagnostics (Supplementary Note 3; Supplementary Fig. S7 a-f; Supplementary Table S7).
 
     python analyze.py      (needs out/scores_<cond>.npz from prep_scores.py)
 """

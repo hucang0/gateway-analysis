@@ -468,15 +468,24 @@ def compute_classifier_projection(bundle: PancreasBundle, force: bool = False) -
             "barcode": bundle.cell_ids,
             "cell_type": bundle.cell_types,
             "is_hilltop": hilltop_mask.astype(int),
+            "in_training": train_mask.astype(int),
             "p_alpha": p_alpha,
         }
     )
+    # Hilltop means by label over cells outside the 39-cell training set (Section 2.5; Fig. 9g,h; Methods).
+    out_of_training = projection[(projection["is_hilltop"] == 1) & (projection["in_training"] == 0)]
+    hilltop_oot = {
+        str(label): {"n": int(len(grp)), "mean_p_alpha": float(grp["p_alpha"].mean())}
+        for label, grp in out_of_training.groupby("cell_type")
+    }
     metrics = {
         "n_alpha_exit": int(alpha_exit.sum()),
         "n_beta_exit": int(beta_exit.sum()),
         "n_genes_used": int(keep.sum()),
         "cv_accuracy_mean": float(cv_accuracy.mean()),
         "cv_accuracy_sd": float(cv_accuracy.std(ddof=1)) if len(cv_accuracy) > 1 else 0.0,
+        "n_hilltop_in_training": int(((projection["is_hilltop"] == 1) & (projection["in_training"] == 1)).sum()),
+        "hilltop_out_of_training": hilltop_oot,
     }
     projection.to_csv(proj_path, index=False)
     metrics_path.write_text(json.dumps(metrics, indent=2))

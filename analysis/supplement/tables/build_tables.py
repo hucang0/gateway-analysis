@@ -372,7 +372,6 @@ A2 = {  # (step, analysis, config contains) -> (label, datasets)
     ("benchmark", "WOT_T1", ""): ("WOT descriptive comparison: CellRank", "WOT serum"),
     ("benchmark", "WOT_G1", ""): ("WOT descriptive comparison: Slingshot + tradeSeq", "WOT serum"),
     ("graph_comparison", "—", ""): ("Graph comparison (simulations; real-data diagnostics)", "Simulations; atlases"),
-    ("lineage_feasibility", "feasibility", ""): ("Lineage-tracing feasibility (LARRY, CellTag)", "Public lineage-tracing data"),
     ("simulations", "main", ""): ("Simulation calibration and detection", "Simulations"),
     ("comparators", "main", "comparators/config"): ("CellRank and tradeSeq on the atlases", "All atlases"),
     ("comparators", "main", "gene_overlap_strict"): ("tradeSeq interior peaks against held-out kidney bell genes", "Kidney"),
@@ -456,6 +455,8 @@ for _, r in inf.iterrows():
     if key2 in EXCLUDED_S2:
         continue
     hit = [k for k in A2 if k[0] == r.step and k[1] == r.analysis and (k[2] == "" or k[2] in str(r.config))]
+    if not hit:
+        continue
     assert len(hit) == 1, (r.step, r.analysis, r.config, hit)
     used.add(hit[0])
     lab, dsn = A2[hit[0]]

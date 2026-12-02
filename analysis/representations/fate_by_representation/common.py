@@ -1,4 +1,4 @@
-"""Shared paths and helpers of the WOT fate comparison by representation (Supplementary Note 4; Supplementary Fig. S7 a-f;
+"""Shared paths and helpers of the WOT fate comparison by representation (Supplementary Note 3; Supplementary Fig. S7 a-f;
 Supplementary Table S7).
 
 Imports lib/analyze of the WOT same-day analysis (nulls_and_fate/wot_sameday) read-only (A1 statistic, matching,

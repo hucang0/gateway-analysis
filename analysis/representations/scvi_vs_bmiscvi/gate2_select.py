@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Held-out gene comparison, selection part (offset-independent): locked interface test on the scVI latents of the selection
-units (Supplementary Note 4).
+units (Supplementary Note 3).
 
   python gate2_select.py wot_serum_train|pancreas_train|gastrulation_disc [--seeds 42 0 1 2]
 

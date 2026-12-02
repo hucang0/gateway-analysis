@@ -1,4 +1,4 @@
-"""Multi-timescale Gillespie simulation (Methods, "Simulations"; Supplementary Note 3; Supplementary Fig. S1).
+"""Multi-timescale Gillespie simulation (Methods, "Simulations"; Supplementary Note 2; Supplementary Fig. S1).
 
 Exact stochastic simulation (thinning for the time-varying burst frequency) of bursty mRNA in single
 cells observed at time tau_i relative to a monotone switch of their input u(t). Time unit: hours.

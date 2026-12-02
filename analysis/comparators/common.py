@@ -1,5 +1,5 @@
 """Shared helpers for the comparator analysis (CellRank, Slingshot + tradeSeq; Methods, "Reference methods";
-Supplementary Fig. S10) and the WOT CellRank/Palantir rebuild (Supplementary Note 5; Extended Data Fig. 8).
+Supplementary Fig. S10) and the WOT CellRank/Palantir rebuild (Supplementary Note 4; Extended Data Fig. 14).
 
 Paths, dataset metadata, thread caps, v2 contact-set loading, terminal cores, restricted
 fate entropy and overlap metrics. Imports the v2 library (``_lib.core``) unchanged.

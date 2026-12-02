@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Locked interface test + contact ratio + localization test on the 27 historical boundaries, for one atlas and one
-representation (Supplementary Note 4; Supplementary Fig. S7 g-j).
+representation (Supplementary Note 3; Supplementary Fig. S7 g-j).
 
   python gate1_loc.py <atlas> <rep> [--threads 1]      rep = bmi | scVI_seed0 | scVI_seed1 | scVI_seed2 | <name of a latent file>
 

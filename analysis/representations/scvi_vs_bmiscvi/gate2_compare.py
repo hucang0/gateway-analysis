@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Held-out gene comparison: bell/valley lists with scVI-selected cells vs the BMI-selected lists of the held-out
-analyses (same unit/fold, same gene-test code, same offset; Supplementary Note 4, Supplementary Fig. S7 l). Writes gate2/list_comparison.csv and gate2/lfc_concordance.csv."""
+analyses (same unit/fold, same gene-test code, same offset; Supplementary Note 3, Supplementary Fig. S7 l). Writes gate2/list_comparison.csv and gate2/lfc_concordance.csv."""
 from __future__ import annotations
 
 import itertools

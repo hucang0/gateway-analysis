@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lambda BMI penalty sweep for PBMC8k dataset (Extended Data Fig. 2; Supplementary Note 8).
+Lambda BMI penalty sweep for PBMC8k dataset (Extended Data Fig. 6; Supplementary Note 7).
 
 Figure showing how lambda_BMI affects:
   a) Reconstruction loss vs BMI penalty trade-off (L-curve)

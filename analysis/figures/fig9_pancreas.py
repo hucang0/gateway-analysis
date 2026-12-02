@@ -3,7 +3,7 @@
 Sources:
   (a)    original/bmi_paper/exp/pancreas/results/pancreas/trained/embeddings.h5ad (X_umap, clusters)
   (b-d)  smoothed gateway score: analysis/exp/pancreas/results/gateway/pancreas/<pair>/bridge_diffused.npy (stored score
-         of the original pipeline on the frozen X_bmi_joint; display only, Supplementary Note 6); gateway cells of the
+         of the original pipeline on the frozen X_bmi_joint; display only, Supplementary Note 5); gateway cells of the
          frozen full-depth sets: comparators/contact_sets/pancreas__<pair>_cells.csv (86/159/162)
   (e-h)  heldout/atlases/pancreas_e15_to_e14/gate2_tmm_groups/
          e15_genetest_<pair>.csv.gz (E15.5 glmGamPoi on the frozen set; all tested genes),

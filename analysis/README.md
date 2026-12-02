@@ -56,7 +56,7 @@ kernels of the BMI graph are shared (`_lib/bmi_model/bmi_cuda.py` imports `gatew
 the same code).
 
 `original_analysis/` holds the code of the original (preprint) analysis behind the earlier results that the paper
-shows again: `pbmc/render_bv_lambda_sweep.py` (λ_BMI sweep, ED Fig. 6; Supplementary Note 8), `pancreas/` (hilltop
+shows again: `pbmc/render_bv_lambda_sweep.py` (λ_BMI sweep, ED Fig. 6; Supplementary Note 7), `pancreas/` (hilltop
 tables and hilltop classifier, Fig. 9a–h and the hilltop values in the pancreas Results; driver `build_pancreas_derived_tables.py`), `wot/`
 (scVI comparison, technical covariates and matched-control stress tests; technical covariates are ED Fig. 12) and
 `kidney/kidney_time_matched.py` (time-matched controls, ED Fig. 15). The functions that compute these tables are kept
@@ -77,8 +77,7 @@ Three kinds of inputs appear in the table below.
   the cell-cycle reference files (`raw/cellcycle_refs/`) and FiRE's `utils/preprocess.py` (commit 5e08283, GPL-3.0, not redistributed here; set
   `FIRE_PREPROCESS`). The pinned gene-set libraries of the enrichment go to
   `work_dir/enrichment/genesets/` and the transcription-factor/receptor lists of the graph comparison to
-  `work_dir/graph_comparison/refs/`. The GEO (GSE140802) and figshare (25503773) files of the lineage-tracing
-  test are passed to `lineage_feasibility/run.py` as arguments.
+  `work_dir/graph_comparison/refs/`.
 * **`<name>`**: outputs of another analysis in this folder (`work_dir/<name>`).
 
 ## Order
@@ -88,7 +87,7 @@ Each analysis writes to `work_dir/<name>`; later analyses read from there. Run t
 
 1. `gate1_calibration` (its `boundaries27.csv` lists the 27 boundaries used everywhere) · `wot_cellcycle`
    (WOT raw UMIs, S/G2M scores) · `nulls_and_fate/transport_maps` · `representations/graph_comparison`
-   (writes `sim_levels.yaml`, which the simulations read) · `lineage_feasibility` · `original_analysis/` (pbmc,
+   (writes `sim_levels.yaml`, which the simulations read) · `original_analysis/` (pbmc,
    pancreas, wot, kidney; archive only)
 2. `simulations` · `benchmark` · `heldout/wot` · `heldout/gastrulation` · `nulls_and_fate/atlas_nulls`
    (localization of the 23 boundaries; pancreas and kidney held-out tests, written to `heldout/atlases`)
@@ -221,12 +220,11 @@ column defined) and are rebuilt by `supplement/tables/build_tables.py`, which wr
 | Curated stress and apoptosis/senescence gene sets | `original_analysis/wot/render_wot_weighted_mixtures.py` (WOT), `original_analysis/kidney/kidney_time_matched.py` (kidney) |
 | Pathway and Gene Ontology enrichment | `enrichment/enrich.py` (< 1 min) |
 | Supplementary Note 1 | `gate1_calibration/`, `simulations/`, `nulls_and_fate/window_shuffle/` (~2 min) |
-| Supplementary Note 2 | `lineage_feasibility/run.py` (< 1 min) |
-| Supplementary Note 3 | `simulations/gillespie.py` (with `pipeline.py`) |
-| Supplementary Note 4 | `representations/scvi_vs_bmiscvi/` (about one day; WOT gene tests 2–13 h per arm), `representations/fate_by_representation/` (~2 min) |
-| Supplementary Note 5 | `comparators/s5_wot_rebuild.py`, `comparators/s2_cellrank.py`, `benchmark/run_wot.py` (~1.5 h) |
-| Supplementary Note 6 | `_lib/core/score.py` (`ppr_rank`) |
-| Supplementary Note 8 | `original_analysis/pbmc/render_bv_lambda_sweep.py` (sweep), `figures/ed_lambda_sweep.py` (ED Fig. 6) |
+| Supplementary Note 2 | `simulations/gillespie.py` (with `pipeline.py`) |
+| Supplementary Note 3 | `representations/scvi_vs_bmiscvi/` (about one day; WOT gene tests 2–13 h per arm), `representations/fate_by_representation/` (~2 min) |
+| Supplementary Note 4 | `comparators/s5_wot_rebuild.py`, `comparators/s2_cellrank.py`, `benchmark/run_wot.py` (~1.5 h) |
+| Supplementary Note 5 | `_lib/core/score.py` (`ppr_rank`) |
+| Supplementary Note 7 | `original_analysis/pbmc/render_bv_lambda_sweep.py` (sweep), `figures/ed_lambda_sweep.py` (ED Fig. 6) |
 
 ## Not included
 
@@ -241,7 +239,7 @@ column defined) and are rebuilt by `supplement/tables/build_tables.py`, which wr
   (`inputs/inventory.json`: cells, genes, label columns and count layers of each input) are curated
   documentation tables assembled from the run records of the analyses; no script for them is part of this
   repository. `build_tables.py` reads them as inputs (`labels/infoflow_table.csv`, `inputs/inventory.json`).
-* **Gastrulation replication with scVI-selected cells** (ED Fig. 10, Supplementary Note 4): its two halves
+* **Gastrulation replication with scVI-selected cells** (ED Fig. 10, Supplementary Note 3): its two halves
   are computed by `representations/scvi_vs_bmiscvi/gastr_confirm.py` (scVI, `replication_scvi_seed42.csv`)
   and `heldout/gastrulation/` (BMI-scVI, `replication.csv`); the step that joined them into
   `scvi_vs_bmiscvi/gate2/gastrulation_replication_bmi_vs_scvi.csv` (rates, Wilson and Newcombe intervals)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Agreement of the interface test and localization calls between frozen BMI-scVI and scVI seeds 0-2 (Supplementary Note 4;
+"""Agreement of the interface test and localization calls between frozen BMI-scVI and scVI seeds 0-2 (Supplementary Note 3;
 Supplementary Fig. S7 g-j).
 
 Reads gate1/<atlas>__<rep>.csv, localization/<atlas>__<rep>.csv, sets/<atlas>__<rep>.npz.

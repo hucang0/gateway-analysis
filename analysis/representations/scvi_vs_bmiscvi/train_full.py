@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""scVI (vendor BmiSCVI, lambda 0) on the full atlas, historical input/profile, seeds 0-2 (Supplementary Note 4).
+"""scVI (vendor BmiSCVI, lambda 0) on the full atlas, historical input/profile, seeds 0-2 (Supplementary Note 3).
 
   python train_full.py <atlas> [--seeds 0 1 2] [--threads 1]
 """

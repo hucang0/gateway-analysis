@@ -1,4 +1,4 @@
-"""Shared helpers for the matched comparison of scVI with the frozen BMI-scVI on all atlases (Supplementary Note 4;
+"""Shared helpers for the matched comparison of scVI with the frozen BMI-scVI on all atlases (Supplementary Note 3;
 Supplementary Fig. S7).
 
 scVI = the unmodified vendor BmiSCVI with lambda_bmi = 0 (plain scVI ELBO; the neighbour graph is never used).
