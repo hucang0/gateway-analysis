@@ -75,6 +75,7 @@ The locked defaults (interface test: k = 30, m = 3, J_min = 0.5, ρ_min = 0.6, n
 | `gateway.split` | negative-binomial count splitting, regularized overdispersion |
 | `gateway.gate2` (+ `r/glmgampoi.R`) | glmGamPoi gene test, intersection–union test, BH, boundary statistic, fixed-overdispersion score test |
 | `gateway.nulls` | depth-matched pseudo-boundaries, boundary-level test, BH across boundaries, remote sets, label permutations |
+| `gateway.label_sensitivity` | label perturbations of the paper (flips, neighbour-majority relabeling, Leiden re-clustering) rerun through the interface test, for any representation and annotation |
 | `gateway.heldout` | discovery-gene replication in a held-out unit, expression-matched gene null, program coherence |
 | `gateway.doublets` | summed A+B doublet model (upper limit of the doublet fraction of a gateway set) |
 | `gateway.simulate` | negative-binomial generator, scenarios S1–S8 |
@@ -98,8 +99,9 @@ barcodes and float32 latents, and `gateway_sets.tsv.gz`). With them the demos re
 sets and counts without retraining BMI-scVI.
 
 The complete result tables that the paper refers to (per-boundary gene lists, the evidence profile behind Fig. 11,
-the PBMC and benchmark metrics, enrichment, information flow, and the full version of Table 1) are in
+the PBMC thinning benchmark, enrichment, information flow, and the full version of Table 1) are in
 [`results/tables/result_tables.xlsx`](results/tables/result_tables.xlsx) (tables R1–R7; [`analysis/README.md`](analysis/README.md#result-tables) lists their sources).
+The synthetic comparator benchmark (Fig. 2b, Extended Data Fig. 4) is run by [`analysis/benchmark/`](analysis/benchmark/).
 
 ## Demos
 

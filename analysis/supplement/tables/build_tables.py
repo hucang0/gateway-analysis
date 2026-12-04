@@ -448,7 +448,27 @@ FIX2 = {
     ("threshold_depth", "gastrulation", ""): {"Gene selection": "not used"},
     ("threshold_depth", "wot_serum", ""): {"Gene selection": "not used"},
     ("threshold_depth", "pancreas_split", ""): {"Cell selection": "count-split training part"},
+    # the run configurations did not record the graph and representation-training steps of these designs;
+    # the values below follow the scripts (atlas_nulls/kidney.py, pancreas_split.py, pancreas_rep.py;
+    # gastrulation_nulls/nulllib.py)
+    ("nulls", "kidney", ""): {"Graph": "discovery unit"},
+    ("heldout", "kidney", ""): {"Graph": "discovery unit"},
+    ("nulls", "pancreas_count_split", ""): {"Graph": "count-split training part", "Representation training": "count-split training part",
+                                            "Cell selection": "count-split training part"},
+    ("heldout", "pancreas_count_split", ""): {"Graph": "count-split training part", "Representation training": "count-split training part",
+                                              "Cell selection": "count-split training part"},
+    ("nulls", "e15_to_e14", ""): {"Graph": "replication unit", "Representation training": "replication unit",
+                                  "Held-out counts in selection": "no count of a tested gene enters any selection step (gene-disjoint)"},
+    ("heldout", "e15_to_e14", ""): {"Graph": "replication unit", "Representation training": "replication unit",
+                                    "Held-out counts in selection": "no count of a tested gene enters any selection step (gene-disjoint)"},
+    ("nulls", "main", "gastrulation"): {"HVG selection": "discovery unit", "Graph": "discovery unit",
+                                        "Representation training": "discovery unit"},
 }
+E15_E14_NOTE = ("E14.5 counts of the genes other than the E15.5 discovery genes are used for HVG selection, the BMI graph, "
+                "representation training and cell selection; E14.5 counts of the excluded discovery genes are used only "
+                "for the gene test")
+NOTE2[("nulls", "e15_to_e14", "")] = E15_E14_NOTE
+NOTE2[("heldout", "e15_to_e14", "")] = E15_E14_NOTE
 rows, used = [], set()
 for _, r in inf.iterrows():
     key2 = (r.step, r.analysis)
@@ -762,7 +782,9 @@ S4_COLS = {
     "Localized (q <= 0.05)": "Localization call.",
     "Independent unit": "Independent biological unit in which the interface test was rerun.",
     "Interface test in independent unit": "pass; or not testable (no independent unit).",
-    "Gateway cells in independent unit": "Gateway cells in that unit.",
+    "Gateway cells in independent unit": "Gateway cells in that unit: WOT, the full-depth set of the other condition; pancreas, "
+                                         "the full-depth set of the other stage (full-gene representation); gastrulation and "
+                                         "kidney, the gene-excluded replication set in the held-out pools or animals.",
     "J_AB in independent unit": "Balanced coherence in that unit.",
     "Held-out design": "How genes were selected and tested on held-out counts.",
     "Count-split bell calls": "Bell genes called on the test part of a count split (glmGamPoi).",
@@ -806,7 +828,10 @@ TABLES.append(dict(
            "interfaces, 15 broad overlap zones, 4 pairs with no interface). The boundary-level test controls the "
            "false discovery rate across the 23 boundaries that pass the interface test; three kidney members could not be tested "
            "against a full null budget and enter at p = 1. For pancreas E14.5 the discovery and replicated genes are the "
-           "E15.5 discovery bell genes replicated at E14.5 (same values as the E15.5 rows). For WOT, the held-out genes are the "
+           "E15.5 discovery bell genes replicated at E14.5 (same values as the E15.5 rows). The pancreas recurrence counts "
+           "(gateway cells in the independent unit) are on the full-gene E14.5 representation; the gene-excluded E14.5 "
+           "replication sets used for the gene tests have 224, 180 and 219 cells at hub entry, the alpha exit and the beta "
+           "exit (data/frozen/README.md). For WOT, the held-out genes are the "
            "count-split calls (gene lists in Table R2). Empty cells: not applicable.",
     parts=[dict(key="A_boundaries", title="Boundaries", df=s4, cols=S4_COLS)]))
 
@@ -1310,7 +1335,8 @@ r0 = 1
 ws.cell(r0, 1, "Result tables R1-R7").font = H
 r0 += 2
 gen = [("Conventions", "One sheet per table; tables with several parts stack them on the sheet, each with its own "
-                       "title and header row (each part is also provided as a CSV file). Empty cells: not applicable. "
+                       "title and header row (the table builder, analysis/supplement/tables/build_tables.py, also writes each "
+                       "part as a CSV file from the stored analysis outputs). Empty cells: not applicable. "
                        "Non-integer values are rounded to four significant digits. 'Inf' marks an unbounded "
                        "confidence limit. log2 fold changes are gateway over flank (positive: higher in gateway "
                        "cells). Bell genes are higher in gateway cells than in both flanking states; valley genes are "
@@ -1334,7 +1360,7 @@ for t in TABLES:
     for prt in t["parts"]:
         ws.cell(r0, 1, prt["title"]).font = B
         ws.cell(r0, 1).fill = FILL
-        ws.cell(r0, 2, f"{len(prt['df'])} rows x {prt['df'].shape[1]} columns; file {t['id']}_{prt['key']}.csv").fill = FILL
+        ws.cell(r0, 2, f"{len(prt['df'])} rows x {prt['df'].shape[1]} columns; CSV written by the builder: {t['id']}_{prt['key']}.csv").fill = FILL
         r0 += 1
         for col in prt["df"].columns:
             ws.cell(r0, 1, col).alignment = WR

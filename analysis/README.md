@@ -209,7 +209,7 @@ column defined) and are rebuilt by `supplement/tables/build_tables.py`, which wr
 | Program test | `_lib/core/de.py`, `_lib/core/de_glmgampoi.R` |
 | Boundary-level test and specificity nulls | `nulls_and_fate/gastrulation_nulls/` (~8.5 h, 6 workers), `nulls_and_fate/wot_nulls/` (fixed-percentile baseline ~5 h, two-stage-workflow nulls 1–7 h per null type and condition), `nulls_and_fate/atlas_nulls/` (pancreas split ~2 h per dataset); adjustment across the 23 boundaries in `evidence_table/build_table.py` |
 | Summed-doublet model and depth diagnostics | `doublets/` (~15 min, CPU) |
-| Label and parameter sensitivity | `robustness/labels/` (0.8–4.6 h per atlas), `robustness/parameters/` |
+| Label and parameter sensitivity | `robustness/labels/` (0.8–4.6 h per atlas), `robustness/parameters/`; for a new dataset, `gateway.label_sensitivity` (same perturbations and seeds, any representation and labels) |
 | WOT same-day comparisons | `nulls_and_fate/wot_sameday/`, `nulls_and_fate/fate_vs_daynull/` (~1 min), `nulls_and_fate/transport_maps/s4_claims.py`; matched-control analysis of the top-percentile sets also `original_analysis/wot/render_wot_weighted_mixtures.py`; kidney time-matched controls `original_analysis/kidney/kidney_time_matched.py` |
 | Classifiers | `heldout/wot_classifier/` (WOT); pancreas hilltop classifier in `original_analysis/pancreas/pancreas_figures.py` |
 | Hilltop analyses | `original_analysis/pancreas/` (tables; driver `build_pancreas_derived_tables.py`) |

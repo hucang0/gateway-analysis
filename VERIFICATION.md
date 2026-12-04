@@ -15,8 +15,8 @@ repository with nothing but its tracked files plus the prepared inputs built fro
 ## Unit tests
 
 ```bash
-GATEWAY_RSCRIPT=$(which Rscript) pytest -q          # 39 passed in 9-28 s
-GATEWAY_RSCRIPT=/nonexistent pytest -q -rs          # 38 passed, 1 skipped (glmGamPoi wrapper: "R with glmGamPoi not available")
+GATEWAY_RSCRIPT=$(which Rscript) pytest -q          # 41 passed in 9-28 s
+GATEWAY_RSCRIPT=/nonexistent pytest -q -rs          # 40 passed, 1 skipped (glmGamPoi wrapper: "R with glmGamPoi not available")
 ```
 
 Synthetic tests of the interface test (locked profile values, interface on a bridge, shuffled labels fail
@@ -24,8 +24,8 @@ coherence, disconnected states have no contact, third-state flag, localization),
 (parts add up, uncorrelated on homogeneous NB data, binomial thinning is not), the program test (IUT/BH/lfc
 rules, TMM factors, score test and the glmGamPoi wrapper recover planted bell/valley genes), nulls
 (pseudo-boundary depth matching, p-value, p = 1 for a missing budget, permutations, remote sets),
-held-out replication, the summed-doublet model, the simulator, the dense PBMC BMI variant, and the
-fate/classifier helpers. `tests/test_frozen.py` checks the shipped files in `data/frozen/` (SHA-256 against
+held-out replication, the summed-doublet model, the simulator, the dense PBMC BMI variant, the label
+perturbations (`gateway.label_sensitivity`), and the fate/classifier helpers. `tests/test_frozen.py` checks the shipped files in `data/frozen/` (SHA-256 against
 `data/sources.json`, latent shapes and dtype, the paper's set sizes, every set inside its own unit and
 inside its contact set).
 
@@ -335,7 +335,7 @@ A copy of the repository in a new folder, with a new environment created from `e
 ```bash
 conda env create -p $ENV -f environment.yml && conda activate $ENV     # 2 min
 pip install -e .
-pytest -q -rs                                                          # 35 passed in 7 s (run before tests/test_io.py and tests/test_frozen.py were added; 39 now)
+pytest -q -rs                                                          # 35 passed in 7 s (run before tests/test_io.py, tests/test_frozen.py and tests/test_label_sensitivity.py were added; 41 now)
 python demos/00_quickstart_simulation.py --out-dir $OUT/00              # 86 s; identical output to Demo 00
 python demos/00_quickstart_simulation.py --out-dir $OUT/00 --null       # 17 s; no program
 ```
@@ -343,12 +343,35 @@ python demos/00_quickstart_simulation.py --out-dir $OUT/00 --null       # 17 s; 
 ## Final check of the release folder
 
 A fresh copy of the complete folder, installed into an environment built from `environment.yml`:
-39 tests passed (38 passed, 1 skipped without R); every `.py` file, including `analysis/`, byte-compiles;
+39 tests passed (38 passed, 1 skipped without R; the two label-sensitivity tests were added later, see below); every `.py` file, including `analysis/`, byte-compiles;
 every demo and data script prints `--help`; `download.py --verify-only frozen` verifies all shipped files.
 Demo 00 and demo 06 `--quick` gave the values above. For demo 04, the E15.5 file was downloaded from its
 public URL and the combined E14.5/E15.5 file (the release asset) was placed manually and verified by
 checksum; with the shipped latents and no other options the run took 173 s and replicated 12/16, 34/45
 and 3/3 bell genes at E14.5.
+
+## Label sensitivity on a new dataset
+
+`gateway.label_sensitivity` packages the label perturbations of `analysis/robustness/labels/` (uniform flips,
+neighbour-majority relabeling and ranked flips of 5%, 10% and 20% of the boundary zone, ten seeds each, and
+Leiden re-clustering of A u B at resolutions 0.5, 1 and 2) for any representation and annotation. Run on the
+shipped E15.5 pancreas latent (`data/frozen/pancreas_e15.npz`) with the published labels at
+Pre-endocrine|Alpha (`boundary_index=1`, the driver's seed scheme), it reproduced all 103 runs of the paper's
+analysis exactly (gateway cells and Jaccard index with the unperturbed set; 7 s on CPU).
+
+## Result-table corrections
+
+Result table R5 (information flow) now follows the scripts for the pancreas and kidney designs and the
+gastrulation null sets: the pancreas count split builds the BMI graph, trains the representation and selects
+cells on the training part only (`atlas_nulls/pancreas_split.py`); the E15.5 to E14.5 replication uses E14.5
+counts of the genes other than the discovery genes for HVG selection, the BMI graph, training and cell selection,
+and the E14.5 counts of the discovery genes only for the gene test (`atlas_nulls/pancreas_rep.py`); the kidney
+BMI graph and the gastrulation gene-excluded representation are built on the discovery unit
+(`atlas_nulls/kidney.py`, `gastrulation_nulls/nulllib.py`). The R3 legend states that the pancreas recurrence
+counts are on the full-gene E14.5 representation (the gene-excluded E14.5 replication sets have 224, 180 and
+219 cells), and the README sheet states that the per-part CSV files are written by the table builder. These
+are text changes in `build_tables.py` applied to the same cells of the workbook; every other cell and every
+style is unchanged.
 
 ## Content scan
 

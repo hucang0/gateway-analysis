@@ -10,6 +10,7 @@ split          Negative-binomial count splitting and overdispersion estimation.
 gate2          Bell / valley gene test (glmGamPoi through Rscript, intersection-union test, BH),
                boundary statistic T and the fixed-overdispersion score test used for nulls.
 nulls          Depth-matched pseudo-boundaries, boundary-level test, remote sets, label permutations.
+label_sensitivity  Label perturbations rerun through the interface test, for any representation and annotation.
 heldout        Frozen-gene confirmation in a held-out unit, expression-matched gene null, coherence.
 doublets       Summed A+B doublet model (upper limit of the doublet fraction of a gateway set).
 simulate       Negative-binomial simulation generator (scenarios S1-S8).
