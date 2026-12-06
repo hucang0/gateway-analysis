@@ -1,0 +1,12 @@
+# Program-test offset (Methods, "Program test: bell and valley genes"): log total counts plus the log TMM factor
+# of the cell's group (gateway, A-flank, B-flank pseudo-bulks over all genes). Chosen on development
+# simulations only.
+offset: tmm_groups
+how_to_call:
+  gene_test: de.gene_test(counts, genes, groups, covars, cfg, offset="tmm_groups")
+  run_glmgampoi_jobs: 'de.run_glmgampoi_jobs(..., offset="tmm_groups")  # also mode="fit"
+    for score-test parameters'
+  score_test: 'de.score_test(counts, genes, groups, phi, "tmm_groups", gamma=gamma,
+    covars=covars)  # phi/gamma from a fit with the same offset'
+  note: counts must contain all genes used for normalisation (pass the full gene set,
+    not a test subset)

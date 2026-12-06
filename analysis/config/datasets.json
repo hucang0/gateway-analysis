@@ -1,0 +1,1001 @@
+[
+ {
+  "name": "pancreas",
+  "embedding": "original/bmi_paper/exp/pancreas/results/pancreas/trained/embeddings.h5ad",
+  "reference_root": "original/bmi_paper/exp/pancreas/results/gateway/pancreas",
+  "label_key": "clusters",
+  "fate_k": 30,
+  "percentile": 99,
+  "pairs": [
+   {
+    "fate_a": "Ductal",
+    "fate_b": "Ngn3 low EP",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Ductal_Ngn3 low EP",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 0,
+     "n_valley": 17,
+     "threshold": 0.41757037895724264,
+     "top_bell": [],
+     "top_valley": [
+      "Tuba1b",
+      "Hmgb2",
+      "2810417H13Rik",
+      "Tubb5",
+      "Birc5",
+      "Ran",
+      "Ranbp1",
+      "Srsf3",
+      "Cdca3",
+      "Snrpb",
+      "Atp5g1",
+      "Srsf7"
+     ]
+    }
+   },
+   {
+    "fate_a": "Ngn3 low EP",
+    "fate_b": "Ngn3 high EP",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Ngn3 low EP_Ngn3 high EP",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 16,
+     "n_valley": 1,
+     "threshold": 0.19107583888908608,
+     "top_bell": [
+      "Ttr",
+      "Cdkn1a",
+      "Id1",
+      "Gadd45g",
+      "Eva1b",
+      "Tmem171",
+      "Aldh1b1",
+      "Fam101a",
+      "Dll1",
+      "Amer1",
+      "Dusp10",
+      "Atoh8"
+     ],
+     "top_valley": [
+      "Jun"
+     ]
+    }
+   },
+   {
+    "fate_a": "Ngn3 high EP",
+    "fate_b": "Pre-endocrine",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Ngn3 high EP_Pre-endocrine",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 5,
+     "n_valley": 19,
+     "threshold": 0.20331135993656174,
+     "top_bell": [
+      "Cck",
+      "Rgs17",
+      "Krt7",
+      "Dll3",
+      "Myt1"
+     ],
+     "top_valley": [
+      "Ttr",
+      "S100a11",
+      "Dynll1",
+      "Ier2",
+      "Npepl1",
+      "Hspa5",
+      "Hspe1",
+      "Vim",
+      "Csrp2",
+      "Dap",
+      "Sepp1",
+      "Hsd17b10"
+     ]
+    }
+   },
+   {
+    "fate_a": "Pre-endocrine",
+    "fate_b": "Alpha",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Pre-endocrine_Alpha",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 19,
+     "n_valley": 7,
+     "threshold": 0.2973507992154754,
+     "top_bell": [
+      "Gch1",
+      "Fam183b",
+      "Anxa4",
+      "Glud1",
+      "Id2",
+      "Cd200",
+      "Tmem163",
+      "Tsc22d1",
+      "Usp18",
+      "Pax6",
+      "0610011F06Rik",
+      "Gde1"
+     ],
+     "top_valley": [
+      "Tmsb4x",
+      "Camk2n1",
+      "Acly",
+      "Cotl1",
+      "Mapk3",
+      "App",
+      "Insm1"
+     ]
+    }
+   },
+   {
+    "fate_a": "Pre-endocrine",
+    "fate_b": "Beta",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Pre-endocrine_Beta",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 3,
+     "n_valley": 2,
+     "threshold": 0.27649298810895057,
+     "top_bell": [
+      "Lrpprc",
+      "Vim",
+      "Gch1"
+     ],
+     "top_valley": [
+      "Ppib",
+      "Rpl39"
+     ]
+    }
+   },
+   {
+    "fate_a": "Pre-endocrine",
+    "fate_b": "Epsilon",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Pre-endocrine_Epsilon",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 3,
+     "n_valley": 0,
+     "threshold": 0.13667698407213363,
+     "top_bell": [
+      "Mid1ip1",
+      "Foxa2",
+      "Acadl"
+     ],
+     "top_valley": []
+    }
+   },
+   {
+    "fate_a": "Alpha",
+    "fate_b": "Epsilon",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Alpha_Epsilon",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 3,
+     "n_valley": 0,
+     "threshold": 0.21404033982006823,
+     "top_bell": [
+      "Rbp4",
+      "Mageh1",
+      "Rap1gapos"
+     ],
+     "top_valley": []
+    }
+   },
+   {
+    "fate_a": "Alpha",
+    "fate_b": "Beta",
+    "expected_summary": {
+     "dataset_name": "pancreas",
+     "pair": "Alpha_Beta",
+     "n_cells": 3696,
+     "n_gateway": 37,
+     "n_bell": 3,
+     "n_valley": 0,
+     "threshold": 0.2501295543229978,
+     "top_bell": [
+      "Lrpprc",
+      "Rbm8a",
+      "Lsm6"
+     ],
+     "top_valley": []
+    }
+   }
+  ],
+  "historical_training": {
+   "dataset_name": "pancreas",
+   "input_h5ad": "original/bmi_paper/exp/pancreas/results/inputs/pancreas_hvg_2000.h5ad",
+   "bmi_input_h5ad": "original/bmi_paper/exp/pancreas/results/inputs/pancreas_full.h5ad",
+   "output_dir": "original/bmi_paper/exp/pancreas/results/pancreas",
+   "n_latent": 10,
+   "n_hidden": 128,
+   "n_layers": 2,
+   "epochs": 400,
+   "batch_size": 512,
+   "learning_rate": 0.001,
+   "early_stopping": true,
+   "early_stopping_patience": 45,
+   "random_seed": 42,
+   "n_neighbors": 32,
+   "gene_det_lo": 0.01,
+   "gene_det_hi": 0.75,
+   "bmi_tau_absolute": 1,
+   "bmi_null_percentile": 25.0,
+   "bmi_null_n_permutations": 50,
+   "lambda_bmi": 1000.0,
+   "softmax_temp": 0.25,
+   "softmax_alpha": 1.0,
+   "umap_n_neighbors": 30,
+   "umap_min_dist": 0.3,
+   "accelerator": "auto",
+   "devices": "auto"
+  }
+ },
+ {
+  "name": "pancreas_e14",
+  "embedding": "original/bmi_paper/exp/pancreas/results/pancreas_e14/trained/embeddings.h5ad",
+  "reference_root": "original/bmi_paper/exp/pancreas/results/gateway/pancreas_e14",
+  "label_key": "clusters",
+  "fate_k": 30,
+  "percentile": 99,
+  "pairs": [
+   {
+    "fate_a": "Ngn3 high EP",
+    "fate_b": "Pre-endocrine",
+    "expected_summary": {
+     "dataset_name": "pancreas_e14",
+     "pair": "Ngn3 high EP_Pre-endocrine",
+     "n_cells": 5385,
+     "n_gateway": 54,
+     "n_bell": 32,
+     "n_valley": 7,
+     "threshold": 0.26260249358575927,
+     "top_bell": [
+      "Cck",
+      "Igfbpl1",
+      "Cacna2d1",
+      "Adgrb3",
+      "Tubb3",
+      "Cotl1",
+      "Kcnb2",
+      "Dbn1",
+      "Hpca",
+      "Olfm1",
+      "Igsf8",
+      "Mfng"
+     ],
+     "top_valley": [
+      "Ttr",
+      "S100a11",
+      "Vim",
+      "Eva1b",
+      "Krt18",
+      "Kif12",
+      "Slc44a3"
+     ]
+    }
+   },
+   {
+    "fate_a": "Pre-endocrine",
+    "fate_b": "Alpha",
+    "expected_summary": {
+     "dataset_name": "pancreas_e14",
+     "pair": "Pre-endocrine_Alpha",
+     "n_cells": 5385,
+     "n_gateway": 54,
+     "n_bell": 18,
+     "n_valley": 14,
+     "threshold": 0.24201968879555133,
+     "top_bell": [
+      "Entpd3",
+      "Gch1",
+      "Cldn4",
+      "Cd200",
+      "Vim",
+      "Glud1",
+      "Rap1b",
+      "Dnajc12",
+      "Usp18",
+      "Kcnmb2",
+      "Alcam",
+      "Krt18"
+     ],
+     "top_valley": [
+      "Tmsb4x",
+      "Mdk",
+      "Srsf3",
+      "Tubb5",
+      "Tuba4a",
+      "Sh3bgrl3",
+      "Tubb2b",
+      "Ftl1",
+      "Rpl12",
+      "Zfand3",
+      "Acly",
+      "Ewsr1"
+     ]
+    }
+   },
+   {
+    "fate_a": "Pre-endocrine",
+    "fate_b": "Beta",
+    "expected_summary": {
+     "dataset_name": "pancreas_e14",
+     "pair": "Pre-endocrine_Beta",
+     "n_cells": 5385,
+     "n_gateway": 54,
+     "n_bell": 15,
+     "n_valley": 5,
+     "threshold": 0.27239886478035136,
+     "top_bell": [
+      "Nrg1",
+      "Chgb",
+      "Vim",
+      "Chga",
+      "Cldn4",
+      "Cryba2",
+      "Gch1",
+      "Ankrd44",
+      "Hmgn3",
+      "Pam",
+      "Gm2694",
+      "Cdk14"
+     ],
+     "top_valley": [
+      "Auts2",
+      "Spint2",
+      "Lsr",
+      "Rps12",
+      "Laptm4a"
+     ]
+    }
+   }
+  ],
+  "historical_training": {
+   "dataset_name": "pancreas_e14",
+   "input_h5ad": "original/bmi_paper/exp/pancreas/results/inputs/pancreas_e14_hvg_2000.h5ad",
+   "bmi_input_h5ad": "original/bmi_paper/exp/pancreas/results/inputs/pancreas_e14_full.h5ad",
+   "output_dir": "original/bmi_paper/exp/pancreas/results/pancreas_e14",
+   "n_latent": 10,
+   "n_hidden": 128,
+   "n_layers": 2,
+   "epochs": 400,
+   "batch_size": 512,
+   "learning_rate": 0.001,
+   "early_stopping": true,
+   "early_stopping_patience": 45,
+   "random_seed": 42,
+   "n_neighbors": 32,
+   "gene_det_lo": 0.01,
+   "gene_det_hi": 0.75,
+   "bmi_tau_absolute": 1,
+   "bmi_null_percentile": 25.0,
+   "bmi_null_n_permutations": 50,
+   "lambda_bmi": 1000.0,
+   "softmax_temp": 0.25,
+   "softmax_alpha": 1.0,
+   "batch_key": null,
+   "umap_method": "umap",
+   "umap_n_neighbors": 30,
+   "umap_min_dist": 0.3,
+   "require_gpu": true,
+   "accelerator": "auto",
+   "devices": "auto"
+  }
+ },
+ {
+  "name": "gastrulation",
+  "embedding": "original/bmi_paper/exp/gastrulation/results/gastrulation/trained/embeddings.h5ad",
+  "reference_root": "original/bmi_paper/exp/gastrulation/results/gateway/gastrulation",
+  "label_key": "celltype_gateway",
+  "fate_k": 50,
+  "percentile": 99.9,
+  "pairs": [
+   {
+    "fate_a": "Anterior Primitive Streak",
+    "fate_b": "Def. endoderm",
+    "expected_summary": {
+     "dataset_name": "gastrulation",
+     "pair": "Anterior Primitive Streak_Def. endoderm",
+     "n_cells": 89267,
+     "n_gateway": 90,
+     "n_bell": 22,
+     "n_valley": 9,
+     "threshold": 0.36446273425207815,
+     "top_bell": [
+      "Cer1",
+      "Sox17",
+      "Trh",
+      "Dkk1",
+      "Slc2a3",
+      "Bambi",
+      "Cd24a",
+      "Ctsc",
+      "Fam213a",
+      "Lrpap1",
+      "Cfc1",
+      "Sfrp1"
+     ],
+     "top_valley": [
+      "T",
+      "Itm2b",
+      "Actb",
+      "Ccdc34",
+      "Mns1",
+      "Itm2c",
+      "Ift74",
+      "Ypel3",
+      "Cetn2"
+     ]
+    }
+   },
+   {
+    "fate_a": "Paraxial mesoderm",
+    "fate_b": "Somitic mesoderm",
+    "expected_summary": {
+     "dataset_name": "gastrulation",
+     "pair": "Paraxial mesoderm_Somitic mesoderm",
+     "n_cells": 89267,
+     "n_gateway": 90,
+     "n_bell": 26,
+     "n_valley": 6,
+     "threshold": 0.362769293956235,
+     "top_bell": [
+      "Tcf15",
+      "Meox1",
+      "Aldh1a2",
+      "Arg1",
+      "Cer1",
+      "Ppp1r1a",
+      "Foxc2",
+      "Aldoc",
+      "Ptn",
+      "Tfpi",
+      "Wfdc21",
+      "Apip"
+     ],
+     "top_valley": [
+      "Ccnd2",
+      "Id1",
+      "S100a10",
+      "Npm3",
+      "Igfbp2",
+      "Lin28a"
+     ]
+    }
+   },
+   {
+    "fate_a": "Forebrain-Midbrain-Hindbrain",
+    "fate_b": "Neural crest",
+    "expected_summary": {
+     "dataset_name": "gastrulation",
+     "pair": "Forebrain-Midbrain-Hindbrain_Neural crest",
+     "n_cells": 89267,
+     "n_gateway": 90,
+     "n_bell": 17,
+     "n_valley": 7,
+     "threshold": 0.29591912598981224,
+     "top_bell": [
+      "Gadd45a",
+      "Sox9",
+      "Msx1",
+      "Msx2",
+      "Foxd3",
+      "Id2",
+      "Nkd1",
+      "Wnt1",
+      "Tfap2a",
+      "Emb",
+      "Larp7",
+      "Glul"
+     ],
+     "top_valley": [
+      "Tmsb4x",
+      "Sox4",
+      "Nnat",
+      "Ccnd2",
+      "Cd81",
+      "Fabp5",
+      "Mfap2"
+     ]
+    }
+   },
+   {
+    "fate_a": "Intermediate mesoderm",
+    "fate_b": "Somitic mesoderm",
+    "fate_k": 30,
+    "expected_summary": {
+     "dataset_name": "gastrulation",
+     "pair": "Intermediate mesoderm_Somitic mesoderm",
+     "n_cells": 89267,
+     "n_gateway": 90,
+     "n_bell": 8,
+     "n_valley": 27,
+     "threshold": 0.43546522718590575,
+     "top_bell": [
+      "Aldh1a2",
+      "Gal",
+      "Cdx1",
+      "Car3",
+      "Fabp7",
+      "Ldhb",
+      "Tubb3",
+      "Igfbp2"
+     ],
+     "top_valley": [
+      "Msx1",
+      "Hoxaas3",
+      "Cdx4",
+      "Aldoa",
+      "Ccnd2",
+      "Slc16a3",
+      "Fam162a",
+      "Slc25a4",
+      "Ppp4c",
+      "Ncl",
+      "Ldha",
+      "Hoxb8"
+     ]
+    }
+   },
+   {
+    "fate_a": "Forebrain-Midbrain-Hindbrain",
+    "fate_b": "Rostral neurectoderm",
+    "fate_k": 30,
+    "expected_summary": {
+     "dataset_name": "gastrulation",
+     "pair": "Forebrain-Midbrain-Hindbrain_Rostral neurectoderm",
+     "n_cells": 89267,
+     "n_gateway": 90,
+     "n_bell": 23,
+     "n_valley": 1,
+     "threshold": 0.4289377541833209,
+     "top_bell": [
+      "Hesx1",
+      "Lmo1",
+      "Shisa2",
+      "Rax",
+      "Ube2k",
+      "Foxd4",
+      "Ehbp1",
+      "Tubb3",
+      "Fezf1",
+      "Otx2",
+      "Lhx2",
+      "Malat1"
+     ],
+     "top_valley": [
+      "Rbp1"
+     ]
+    }
+   },
+   {
+    "fate_a": "Haematoendothelial progenitors",
+    "fate_b": "Mixed mesoderm",
+    "fate_k": 30,
+    "expected_summary": {
+     "dataset_name": "gastrulation",
+     "pair": "Haematoendothelial progenitors_Mixed mesoderm",
+     "n_cells": 89267,
+     "n_gateway": 90,
+     "n_bell": 18,
+     "n_valley": 0,
+     "threshold": 0.30040762962921586,
+     "top_bell": [
+      "Etv2",
+      "Car4",
+      "Ctsc",
+      "Pmp22",
+      "Ccnd1",
+      "E2f4",
+      "Ckb",
+      "Krt18",
+      "Ccnd2",
+      "Krt8",
+      "Ppic",
+      "Mad2l1"
+     ],
+     "top_valley": []
+    }
+   }
+  ],
+  "historical_training": {
+   "dataset_name": "gastrulation",
+   "input_h5ad": "original/bmi_paper/exp/gastrulation/results/inputs/gastrulation_hvg_4000.h5ad",
+   "bmi_input_h5ad": "original/bmi_paper/exp/gastrulation/results/inputs/gastrulation_full.h5ad",
+   "output_dir": "original/bmi_paper/exp/gastrulation/results/gastrulation",
+   "n_latent": 10,
+   "n_hidden": 256,
+   "n_layers": 4,
+   "epochs": 400,
+   "batch_size": 4096,
+   "learning_rate": 0.001,
+   "early_stopping": true,
+   "early_stopping_patience": 30,
+   "random_seed": 42,
+   "n_neighbors": 32,
+   "gene_det_lo": 0.01,
+   "gene_det_hi": 0.75,
+   "bmi_tau_absolute": 1,
+   "bmi_null_percentile": 25.0,
+   "bmi_null_n_permutations": 50,
+   "lambda_bmi": 1000.0,
+   "softmax_temp": 0.25,
+   "softmax_alpha": 1.0,
+   "batch_key": "sample",
+   "umap_method": "umap",
+   "umap_n_neighbors": 30,
+   "umap_min_dist": 0.3,
+   "require_gpu": true,
+   "accelerator": "auto",
+   "devices": "auto"
+  }
+ },
+ {
+  "name": "kidney",
+  "embedding": "original/bmi_paper/exp/kidney/results/kidney/trained/embeddings.h5ad",
+  "reference_root": "original/bmi_paper/exp/kidney/results/gateway/kidney",
+  "label_key": "cell_type",
+  "fate_k": 50,
+  "percentile": 99.95,
+  "pairs": [
+   {
+    "fate_a": "PTS3",
+    "fate_b": "NewPT1",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "PTS3_NewPT1",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 82,
+     "n_valley": 4,
+     "threshold": 0.3704566213282012,
+     "top_bell": [
+      "Ubc",
+      "Hsp90aa1",
+      "Mast4",
+      "Dnaja1",
+      "Hspa8",
+      "Nmbr",
+      "Cryab",
+      "Jun",
+      "Sdc4",
+      "Btbd2",
+      "Krt20",
+      "Myo5b"
+     ],
+     "top_valley": [
+      "Esrrg",
+      "Fhit",
+      "Nhs",
+      "Dab2"
+     ]
+    }
+   },
+   {
+    "fate_a": "PTS2",
+    "fate_b": "PTS1",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "PTS2_PTS1",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 57,
+     "n_valley": 1,
+     "threshold": 0.4147748483104814,
+     "top_bell": [
+      "Acsm1",
+      "Zfp568",
+      "Gm14216",
+      "Dab2",
+      "Slc4a4",
+      "Acsm2",
+      "Slc34a1",
+      "Ptprk",
+      "Fbxl13",
+      "Col4a3",
+      "Trabd2b",
+      "Ahcyl2"
+     ],
+     "top_valley": [
+      "Sec22b"
+     ]
+    }
+   },
+   {
+    "fate_a": "PTS2",
+    "fate_b": "NewPT1",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "PTS2_NewPT1",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 28,
+     "n_valley": 0,
+     "threshold": 0.3997598684245158,
+     "top_bell": [
+      "Malat1",
+      "Hspa8",
+      "Hsp90aa1",
+      "Nmbr",
+      "Pck1",
+      "Trpm7",
+      "Slc12a8",
+      "Adk",
+      "Jun",
+      "Dnaja1",
+      "Rock2",
+      "Cyr61"
+     ],
+     "top_valley": []
+    }
+   },
+   {
+    "fate_a": "NewPT1",
+    "fate_b": "NewPT2",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "NewPT1_NewPT2",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 2,
+     "n_valley": 0,
+     "threshold": 0.39438463815991537,
+     "top_bell": [
+      "Ltn1",
+      "Malat1"
+     ],
+     "top_valley": []
+    }
+   },
+   {
+    "fate_a": "PTS1",
+    "fate_b": "NewPT1",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "PTS1_NewPT1",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 8,
+     "n_valley": 7,
+     "threshold": 0.2775009762457083,
+     "top_bell": [
+      "Abcc2",
+      "Tmem108",
+      "Abcc4",
+      "Bmp6",
+      "Cachd1",
+      "Lonrf3",
+      "Gm27177",
+      "Gsta2"
+     ],
+     "top_valley": [
+      "Sec22b",
+      "Ghr",
+      "Zrsr1",
+      "Dmxl1",
+      "Them7",
+      "Nkain2",
+      "Erc2"
+     ]
+    }
+   },
+   {
+    "fate_a": "PTS2",
+    "fate_b": "NewPT2",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "PTS2_NewPT2",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 22,
+     "n_valley": 0,
+     "threshold": 0.2646860075998573,
+     "top_bell": [
+      "Malat1",
+      "Neat1",
+      "Btbd2",
+      "Bmp6",
+      "Rbpms",
+      "Magi2",
+      "Prkch",
+      "Nrg1",
+      "Fgfr2",
+      "Rere",
+      "Immp2l",
+      "Sat1"
+     ],
+     "top_valley": []
+    }
+   },
+   {
+    "fate_a": "PC1",
+    "fate_b": "PC2",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "PC1_PC2",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 0,
+     "n_valley": 10,
+     "threshold": 0.41566564409951595,
+     "top_bell": [],
+     "top_valley": [
+      "Malat1",
+      "Gm26917",
+      "Btbd2",
+      "Efna5",
+      "Phactr2",
+      "Arl15",
+      "Fgfr2",
+      "Prkch",
+      "Shroom3",
+      "Carmil1"
+     ]
+    }
+   },
+   {
+    "fate_a": "DCT",
+    "fate_b": "DCT-CNT",
+    "expected_summary": {
+     "dataset_name": "kidney",
+     "pair": "DCT_DCT-CNT",
+     "n_cells": 126578,
+     "n_gateway": 64,
+     "n_bell": 0,
+     "n_valley": 0,
+     "threshold": 0.36086123946907367,
+     "top_bell": [],
+     "top_valley": []
+    }
+   }
+  ],
+  "historical_training": {
+   "dataset_name": "kidney",
+   "input_h5ad": "original/bmi_paper/exp/kidney/results/inputs/kidney_hvg_4000.h5ad",
+   "bmi_input_h5ad": "original/bmi_paper/exp/kidney/results/inputs/kidney_full.h5ad",
+   "output_dir": "original/bmi_paper/exp/kidney/results/kidney",
+   "n_latent": 10,
+   "n_hidden": 256,
+   "n_layers": 4,
+   "epochs": 400,
+   "batch_size": 4096,
+   "learning_rate": 0.001,
+   "early_stopping": true,
+   "early_stopping_patience": 30,
+   "random_seed": 42,
+   "n_neighbors": 32,
+   "gene_det_lo": 0.01,
+   "gene_det_hi": 0.75,
+   "bmi_tau_absolute": 1,
+   "bmi_null_percentile": 25.0,
+   "bmi_null_n_permutations": 50,
+   "lambda_bmi": 100.0,
+   "softmax_temp": 0.25,
+   "softmax_alpha": 1.0,
+   "batch_key": "sample",
+   "umap_method": "scanpy",
+   "umap_n_neighbors": 15,
+   "umap_min_dist": 0.3,
+   "require_gpu": true,
+   "accelerator": "auto",
+   "devices": "auto"
+  },
+  "parameter_note": "Archived pull fractions use k=50. Published Methods state k=30; k=50 is required to reproduce stored numerical results."
+ },
+ {
+  "name": "wot_serum",
+  "embedding": "original/binary_mi_2026_gone/github/wot_gateway_demo copy/outputs/wot_serum/trained/embeddings.h5ad",
+  "reference_root": "original/binary_mi_2026_gone/github/wot_gateway_demo copy/outputs/results/wot_serum",
+  "label_key": "wot_fine",
+  "fate_k": 30,
+  "percentile": 99.95,
+  "pairs": [
+   {
+    "fate_a": "MET",
+    "fate_b": "IPS",
+    "expected_summary": {
+     "dataset_name": "wot_serum",
+     "pair": "MET_IPS",
+     "n_cells": 165892,
+     "n_gateway": 83,
+     "n_bell": 60,
+     "n_valley": 58,
+     "threshold": 0.04769984623031506,
+     "top_bell": [
+      "Krt8",
+      "H19",
+      "Mt1",
+      "Car2",
+      "Lgals1",
+      "Tpm1",
+      "Sfn",
+      "Wbp5",
+      "Emb",
+      "Tuba1b",
+      "H3f3b",
+      "Cnn2"
+     ],
+     "top_valley": [
+      "mt-Co2",
+      "Gsto1",
+      "mt-Co3",
+      "mt-Nd2",
+      "Ifitm3",
+      "Cdkn1a",
+      "Gm26917",
+      "Hist1h2ap",
+      "Avpi1",
+      "Gm10076",
+      "Cmtm7",
+      "Cox6b2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "wot_2i",
+  "embedding": "original/binary_mi_2026_gone/github/wot_gateway_demo copy/outputs/wot_2i/trained/embeddings.h5ad",
+  "reference_root": "original/binary_mi_2026_gone/github/wot_gateway_demo copy/outputs/results/wot_2i",
+  "label_key": "wot_fine",
+  "fate_k": 30,
+  "percentile": 99.95,
+  "pairs": [
+   {
+    "fate_a": "MET",
+    "fate_b": "IPS",
+    "expected_summary": {
+     "dataset_name": "wot_2i",
+     "pair": "MET_IPS",
+     "n_cells": 168631,
+     "n_gateway": 85,
+     "n_bell": 199,
+     "n_valley": 46,
+     "threshold": 0.17596370516577786,
+     "top_bell": [
+      "Mt2",
+      "Mt1",
+      "Mylpf",
+      "Tdh",
+      "Dppa3",
+      "Tuba1b",
+      "Tuba1a",
+      "H2afx",
+      "Trim28",
+      "Sfn",
+      "Ccnd3",
+      "Parp1"
+     ],
+     "top_valley": [
+      "Cox6b2",
+      "Uba52",
+      "Rpl10",
+      "Reep5",
+      "Fxyd6",
+      "Gsta4",
+      "Rpl15",
+      "Cd81",
+      "Ndufb8",
+      "Gm10073",
+      "Bst2",
+      "Rpl35"
+     ]
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,7 @@
+# Negative-binomial count split and BMI binarisation used for every count-split design
+# (Methods, "Count splitting and held-out designs"). Chosen on development simulations.
+split:
+  epsilon_train: 0.5
+  tau_umi: 2
+  bmi_tau_absolute: 1
+theta: split.estimate_theta (sctransform-style method of moments + LOWESS) on the full counts

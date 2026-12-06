@@ -1,0 +1,32 @@
+# PBMC marker task, all-cell HVG version: split, thinning, clustering and marker settings (read by common.py and
+# cluster_markers.py). Its split, thinning draws, truth markers and functions are reused unchanged by the fold-HVG
+# analysis (config.yaml).
+inputs:
+  full_data: "original/binary_mi_2025/pbmc/data/pbmc8k_full.h5ad"   # archive of the original analysis, read-only
+  pbmc_config: "pbmc.yaml"                                           # analysis/config/pbmc.yaml; model + bmi blocks used unchanged
+  legacy_train: "dense_train.py"                                     # train_scvi, compute_global_mi, train_bmi_scvi
+  legacy_modules: ["dense_model.py", "dense_bmi_cuda.py"]
+design:
+  rare_label: "CD8 T cells"
+  label_key: "true_celltype"
+  split_seed: 20261111
+  levels: {keep010: 0.10, keep005: 0.05}
+  thin_seeds: {keep010: [1100, 1101, 1102, 1103, 1104], keep005: [1050, 1051, 1052, 1053, 1054]}
+  train_seeds: [0, 1, 2, 3, 4]
+arms: [pca10, scvi, bmi]
+export: {device: cpu, mode: eval, repeat_check: "numpy.array_equal of two eval-mode exports"}
+pca: {pipeline: "counts -> normalize_total(1e4) -> log1p -> scale(max_value=10) -> pca(arpack, random_state=0)", n_comps: 10, per: draw}
+clustering:
+  neighbors: {n_neighbors: 15, metric: euclidean, transformer: sklearn, method: umap, random_state: 0}
+  leiden: {flavor: leidenalg, random_state: 0, n_iterations: -1, use_weights: true}
+  resolutions: {primary: 1.0, secondary: [0.5, 1.5]}
+  matched: "argmax F1 vs CD8; ties: larger overlap, smaller size, lower label"
+markers:
+  expression: ".raw.X (3,346 genes; per-cell normalize_total 1e4 + log1p)"
+  call: {method: wilcoxon, reference: rest, use_raw: false, n_genes: null, tie_correct: false, corr_method: benjamini-hochberg}
+  top_n: 50
+stats:
+  comparisons: [["bmi", "scvi"], ["bmi", "pca10"]]
+  bootstrap: {B: 20000, rng: "numpy.random.default_rng(0) per cell", type: "paired percentile over the 25 replicates"}
+  sensitivity: {cluster_bootstrap: {unit: thinning draw, B: 20000, rng: "numpy.random.default_rng(1) per cell"}, sign_count: true}
+compute: {threads: 4, gpu_mem_limit_gb: 15, nice: true}

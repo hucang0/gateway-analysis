@@ -1,0 +1,45 @@
+# data and results (fetched or generated; never committed)
+data/raw/
+data/prepared/
+data/*/
+outputs/
+*.h5ad
+*.h5
+*.loom
+*.npz
+*.mtx
+*.zip
+*.tar.gz
+*.part
+*.bad
+
+# exception: the frozen latents and cell sets shipped with the repository (data/frozen/)
+!data/frozen/
+!data/frozen/*.npz
+# local upload instructions for the release asset (not part of the repository)
+data/frozen/RELEASE_ASSETS.md
+
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+numba_cache/
+lightning_logs/
+.cache/
+*.egg-info/
+build/
+dist/
+.Rhistory
+.RData
+
+# local and editor files
+*.npy
+*.pkl
+*.pickle
+*.log
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/

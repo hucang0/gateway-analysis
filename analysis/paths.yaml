@@ -1,0 +1,40 @@
+# Locations used by the scripts in analysis/. Relative paths are resolved against this file's folder
+# (analysis/). Every key can be overridden by an environment variable GATEWAY_<KEY> (upper case), e.g.
+#   GATEWAY_WORK_DIR=/scratch/gateway python analysis/simulations/run.py status
+# and a different file can be used with GATEWAY_ANALYSIS_PATHS=/path/to/paths.yaml.
+# The scripts read these values through analysis/_lib/paths.py.
+
+# Outputs of the scripts in analysis/: every analysis writes into work_dir/<analysis name> (the name is
+# given in analysis/README.md), and later analyses and the figure scripts read from there.
+work_dir: ../outputs/analysis
+
+# Archive of the original analysis, laid out as in the original project:
+#   original/   inputs (count matrices with published labels), trained BMI-scVI models and their
+#               embeddings (frozen latents, obsm['X_bmi_joint']), original gateway sets and the WOT
+#               transport maps;
+#   analysis/   derived tables of the original figures (exp/<dataset>/results/...);
+#   reports/, data/, results/   provenance records of the original figures;
+#   wot_project/   WOT trajectory inputs (traj_hvg_*.h5ad) and growth prior used for the transport maps.
+# Paths in config/datasets.json are relative to this folder. These files are not distributed with the
+# repository (see the top-level README, "Data").
+original_root: ../original_analysis
+
+# Public data downloaded and prepared with data/download.py and data/prepare_*.py (raw/, prepared/).
+data_dir: ../data
+
+# Rendered paper figures (main, Extended Data and supplementary).
+figures_dir: ../outputs/figures
+
+# Original artwork used as input by the figure scripts: fig_principle.png, the painting of Fig. 1a, b (read by
+# figures/fig1ab_met_fix.py).
+artwork_dir: ../outputs/artwork
+
+# Scratch space for temporary files and numba caches (empty = the system temporary folder).
+scratch_dir: ""
+
+# Interpreter used by driver scripts that start other scripts (empty = the running interpreter).
+python: ""
+
+# Rscript used for glmGamPoi, scran, Slingshot/tradeSeq and dyngen (empty = GATEWAY_RSCRIPT or the
+# Rscript on PATH).
+rscript: ""
